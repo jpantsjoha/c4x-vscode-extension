@@ -196,6 +196,8 @@ describe('c4x skill', () => {
     });
 
     describe('everything the skill names exists', () => {
+        const bundleCoverage = path.join(os.tmpdir(), `c4x-skill-help-coverage-${process.pid}`);
+        after(() => fs.rmSync(bundleCoverage, { recursive: true, force: true }));
         it('every *_c4x tool is exposed by the MCP server', () => {
             const server = read(path.join(root, 'mcp/c4x-mcp-server.ts'));
             const exposed = new Set([...server.matchAll(/name:\s*"([a-z_0-9]+_c4x)"/g)].map((m) => m[1]));
@@ -220,7 +222,12 @@ describe('c4x skill', () => {
                 [['cli/c4x-lint.cjs'], lint, '--max-severity'],
                 [['cli/c4x.cjs', 'render'], render, '--animate'],
             ] as const) {
-                const help = spawnSync(process.execPath, [...args, '--help'], { cwd: root, encoding: 'utf8' });
+                // Match render-equality.test.ts. Keep subprocess coverage for
+                // generated bundles separate from the TypeScript unit report.
+                const help = spawnSync(process.execPath, [...args, '--help'], {
+                    cwd: root, encoding: 'utf8',
+                    env: { ...process.env, ...(process.env.NODE_V8_COVERAGE ? { NODE_V8_COVERAGE: bundleCoverage } : {}) },
+                });
                 assert.strictEqual(help.status, 0, help.stderr);
                 const flags = (value: string) => new Set(value.match(/--[a-z][a-z-]+/g));
                 const supported = flags(help.stdout);
