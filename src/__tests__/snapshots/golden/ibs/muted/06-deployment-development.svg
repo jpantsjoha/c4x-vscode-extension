@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 911.4000000000001 1760" role="img">
+  <rect x="0" y="0" width="911.4000000000001" height="1760" fill="#FFFFFF" />
+  
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#4A5568" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#4A5568" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#4A5568" fill-opacity="1" />
+        </marker>
+      </defs>
+  
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+
+    </g>
+    <g class="nodes">
+<g class="node" data-id="laptop" >
+    <rect x="381.40" y="40.00" width="480.00" height="1230.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="621.40" y="647.00" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Developer Laptop</text>
+    <text data-field="technology" x="621.40" y="663.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Microsoft Windows 10 or Apple macOS]</text>
+    <text data-field="description" x="621.40" y="679.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif">A developer&apos;s laptop.</text>
+  </g>
+<g class="node" data-id="browser" >
+    <rect x="120.00" y="120.00" width="320.00" height="250.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="245.00" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Web Browser</text>
+    <text data-field="technology" x="280.00" y="261.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Chrome, Firefox, Safari or Edge]</text>
+  </g>
+<g class="node" data-id="ui" >
+    <rect x="160.00" y="200.00" width="240.00" height="130.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="241.00" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">UI</text>
+    <text data-field="technology" x="280.00" y="257.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[JavaScript and Angular]</text>
+    <text data-field="description" x="280.00" y="273.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif"><tspan x="280.00" y="273.00">Single-page app that provides Internet</tspan><tspan x="280.00" y="289.00">banking functionality to customers via</tspan><tspan x="280.00" y="305.00">their web browser.</tspan></text>
+  </g>
+<g class="node" data-id="docker" >
+    <rect x="80.00" y="373.13" width="400.00" height="370.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="558.13" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Docker Container - Web Server</text>
+    <text data-field="technology" x="280.00" y="574.13" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Docker]</text>
+  </g>
+<g class="node" data-id="tomcat" >
+    <rect x="120.00" y="493.13" width="320.00" height="250.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="618.13" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Apache Tomcat</text>
+    <text data-field="technology" x="280.00" y="634.13" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Apache Tomcat 8.x]</text>
+  </g>
+<g class="node" data-id="backend" >
+    <rect x="160.00" y="590.00" width="240.00" height="130.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="639.00" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Backend</text>
+    <text data-field="technology" x="280.00" y="655.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Java and Spring Boot]</text>
+    <text data-field="description" x="280.00" y="671.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif"><tspan x="280.00" y="671.00">Provides Internet banking functionality</tspan><tspan x="280.00" y="687.00">via a JSON/HTTPS API.</tspan></text>
+  </g>
+<g class="node" data-id="dbdocker" >
+    <rect x="80.00" y="773.13" width="400.00" height="370.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="958.13" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Docker Container - Database Server</text>
+    <text data-field="technology" x="280.00" y="974.13" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Docker]</text>
+  </g>
+<g class="node" data-id="dbserver" >
+    <rect x="120.00" y="829.50" width="320.00" height="250.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="954.50" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Database Server</text>
+    <text data-field="technology" x="280.00" y="970.50" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[MySQL 5.5.x]</text>
+  </g>
+<g class="node database" data-id="db" >
+    <path d="M 160.00 961.50 L 160.00 1067.50 A 120.00 12 0 0 0 400.00 1067.50 L 400.00 961.50 A 120.00 12 0 0 0 160.00 961.50 Z" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+    <path d="M 160.00 961.50 A 120.00 12 0 0 1 400.00 961.50" fill="none" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="998.50" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Database</text>
+    <text data-field="technology" x="280.00" y="1014.50" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[MySQL Database Schema]</text>
+    <text data-field="description" x="280.00" y="1030.50" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif"><tspan x="280.00" y="1030.50">User account information, access logs,</tspan><tspan x="280.00" y="1046.50">etc.</tspan></text>
+  </g>
+<g class="node" data-id="bigbank" >
+    <rect x="70.00" y="1330.00" width="420.00" height="380.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="1520.00" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Big Bank plc</text>
+    <text data-field="technology" x="280.00" y="1536.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Big Bank plc data center]</text>
+  </g>
+<g class="node" data-id="core" >
+    <rect x="110.00" y="1410.00" width="340.00" height="260.00" rx="8" ry="8" fill="#FFFFFF" stroke="#718096" stroke-width="2" />
+<text data-field="label" x="280.00" y="1540.00" fill="#67768B" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">bigbank-api***</text>
+    <text data-field="technology" x="280.00" y="1556.00" fill="#67768B" text-anchor="middle" font-size="12" font-family="Georgia, serif" font-style="italic">[Ubuntu 16.04 LTS]</text>
+  </g>
+<g class="node" data-id="coresys" >
+    <rect x="150.00" y="1490.00" width="260.00" height="140.00" rx="8" ry="8" fill="#FFFFFF" stroke="#A0AEC0" stroke-width="2" />
+<text data-field="label" x="280.00" y="1544.00" fill="#607590" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="bold">Core Banking System</text>
+    <text data-field="description" x="280.00" y="1560.00" fill="#607590" text-anchor="middle" font-size="12" font-family="Georgia, serif"><tspan x="280.00" y="1560.00">Handles core banking functions including</tspan><tspan x="280.00" y="1576.00">customer information, bank account</tspan><tspan x="280.00" y="1592.00">management, transactions, etc.</tspan></text>
+  </g>
+    </g>
+    <g class="edges">
+<g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M280.00,330.00 L280.00,590.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M280.00,330.00 L280.00,590.00" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="280.00" y="454.00" fill="#4A5568" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Georgia, serif">Makes API calls to</text>
+    <text data-field="relationship-technology" x="280.00" y="467.00" fill="#4A5568" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Georgia, serif">[JSON/HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M280.00,720.00 L280.00,949.50" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M280.00,720.00 L280.00,949.50" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="280.00" y="828.75" fill="#4A5568" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Georgia, serif">Reads from and writes to</text>
+    <text data-field="relationship-technology" x="280.00" y="841.75" fill="#4A5568" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Georgia, serif">[MySQL protocol/TLS]</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M400.00,655.00 L434.00,655.00 L434.00,1560.00 L410.00,1560.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M400.00,655.00 L434.00,655.00 L434.00,1560.00 L410.00,1560.00" fill="none" stroke="#4A5568" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="434.00" y="1285.00" fill="#4A5568" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Georgia, serif">Makes API calls to</text>
+    <text data-field="relationship-technology" x="434.00" y="1298.00" fill="#4A5568" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Georgia, serif">[XML/HTTPS]</text>
+  </g>
+    </g>
+  </g>
+</svg>

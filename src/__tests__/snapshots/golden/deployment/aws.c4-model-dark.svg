@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 650 1862" role="img">
+  <rect x="0" y="0" width="650" height="1862" fill="#1E1E1E" />
+  
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#9C9C9C" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#9C9C9C" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#9C9C9C" fill-opacity="1" />
+        </marker>
+      </defs>
+  
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+
+    </g>
+    <g class="nodes">
+<g class="node deployment-node" data-id="customerComputer" data-label-row="bottom-left" data-icon-slot="0" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="120.00" y="40.00" width="400.00" height="320.00" rx="6" ry="6" fill="#1E1E1E" stroke="#9C9C9C" stroke-width="2" />
+    <text data-field="label" x="130.00" y="334.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Customer&apos;s computer</text>
+    <text data-field="technology" x="130.00" y="350.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Microsoft Windows or Apple macOS]</text>
+  </g>
+<g class="node deployment-node" data-id="browser" data-label-row="bottom-left" data-icon-slot="0" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="160.00" y="80.00" width="320.00" height="225.00" rx="6" ry="6" fill="#1E1E1E" stroke="#9C9C9C" stroke-width="2" />
+    <text data-field="label" x="170.00" y="279.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Web Browser</text>
+    <text data-field="technology" x="170.00" y="295.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Chrome, Firefox, Safari or Edge]</text>
+  </g>
+<g class="node" data-id="spa" data-type-label="Container" >
+    <rect x="200.00" y="120.00" width="240.00" height="130.00" rx="6" ry="6" fill="#1E1E1E" stroke="#69A0D5" stroke-width="2" />
+<text data-field="label" x="320.00" y="161.00" fill="#69A0D5" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Single-Page Application</text>
+    <text data-field="technology" x="320.00" y="177.00" fill="#69A0D5" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: JavaScript and Angular]</text>
+    <text data-field="description" x="320.00" y="193.00" fill="#69A0D5" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="320.00" y="193.00">Provides all of the Internet banking</tspan><tspan x="320.00" y="209.00">functionality to customers via their web</tspan><tspan x="320.00" y="225.00">browser.</tspan></text>
+  </g>
+<g class="node deployment-node" data-id="aws" data-label-row="bottom-left" data-icon-slot="0" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="40.00" y="420.00" width="560.00" height="1392.00" rx="6" ry="6" fill="#1E1E1E" stroke="#9C9C9C" stroke-width="2" />
+    <text data-field="label" x="50.00" y="1786.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Amazon Web Services</text>
+    <text data-field="technology" x="50.00" y="1802.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node]</text>
+  </g>
+<g class="node deployment-node" data-id="region" data-label-row="bottom-left" data-icon-slot="0" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="80.00" y="460.00" width="480.00" height="1297.00" rx="6" ry="6" fill="#1E1E1E" stroke="#9C9C9C" stroke-width="2" />
+    <text data-field="label" x="90.00" y="1731.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">US-East-1</text>
+    <text data-field="technology" x="90.00" y="1747.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node]</text>
+  </g>
+<g class="node deployment-node" data-id="dns" data-label-row="bottom-left" data-icon-slot="40" data-label-lines="11" data-type-label="Deployment Node" >
+    <rect x="170.00" y="500.00" width="300.00" height="200.00" rx="6" ry="6" fill="#1E1E1E" stroke="#8C4FFF" stroke-width="2" />
+    <g class="element-icon" data-icon-placement="label-row">
+      <g transform="translate(180.00, 660.00) scale(0.6667)"  stroke="none"><title>Icon-Resource/Networking-and-Content-Delivery/Res_Amazon-Route-53-Hosted-Zone_48</title><g id="Icon-Resource/Networking-and-Content-Delivery/Res_Amazon-Route-53-Hosted-Zone_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M33.4488,39.3643 C28.8848,40.1843 25.0338,42.5853 23.5848,43.5833 C22.1358,42.5853 18.2848,40.1843 13.7198,39.3643 C11.4398,38.9553 3.9998,37.1363 3.9998,30.9253 C3.9998,28.3293 4.9828,26.6353 6.0238,24.8433 C7.0038,23.1543 8.0158,21.4103 8.0158,19.0203 C8.0158,15.4343 6.0408,12.8533 4.9278,11.6843 C6.0608,10.3063 8.5278,7.2973 9.8918,5.5523 C11.9708,7.4423 14.3708,8.4703 16.7468,8.4703 C19.3928,8.4703 21.5918,7.4293 23.5848,5.2123 C25.5768,7.4293 27.7748,8.4703 30.4228,8.4703 C32.7988,8.4703 35.1968,7.4423 37.2758,5.5523 C38.6398,7.2963 41.1068,10.3063 42.2408,11.6843 C41.1278,12.8533 39.1518,15.4343 39.1518,19.0203 C39.1518,21.4103 40.1648,23.1543 41.1438,24.8433 C42.1848,26.6353 43.1688,28.3293 43.1688,30.9253 C43.1688,37.1363 35.7288,38.9553 33.4488,39.3643 M42.8748,23.8383 C41.9498,22.2463 41.1518,20.8713 41.1518,19.0203 C41.1518,15.1103 44.2038,12.5673 44.2328,12.5443 L45.0178,11.9093 L44.3758,11.1303 C44.3248,11.0693 39.3318,5.0173 38.1898,3.4543 L37.4768,2.4783 L36.6518,3.3613 C34.7758,5.3663 32.5638,6.4703 30.4228,6.4703 C28.0598,6.4703 26.1968,5.4123 24.3788,3.0373 L23.5848,2.0003 L22.7908,3.0363 C20.9718,5.4113 19.1078,6.4703 16.7468,6.4703 C14.6038,6.4703 12.3918,5.3663 10.5158,3.3613 L9.6898,2.4773 L8.9778,3.4553 C7.8378,5.0173 2.8448,11.0693 2.7938,11.1303 L2.1508,11.9093 L2.9358,12.5443 C2.9678,12.5693 6.0158,15.0803 6.0158,19.0203 C6.0158,20.8713 5.2188,22.2463 4.2938,23.8383 C3.2188,25.6913 1.9998,27.7913 1.9998,30.9253 C1.9998,36.1653 6.2488,40.0553 13.3668,41.3333 C18.5718,42.2673 22.9318,45.5733 22.9758,45.6063 L23.5858,46.0723 L24.1928,45.6063 C24.2368,45.5733 28.5968,42.2673 33.8028,41.3333 C40.9198,40.0553 45.1688,36.1653 45.1688,30.9253 C45.1688,27.7913 43.9498,25.6913 42.8748,23.8383" id="AWS-Amazon-Route-53-Hosted-zone_Resource-Icon_dark-bg" fill="#8C4FFF"></path></g></g>
+    </g>
+    <text data-field="label" x="220.00" y="658.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Route 53</text>
+    <text data-field="technology" x="220.00" y="674.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Amazon Route 53]</text>
+    <text data-field="description" x="220.00" y="690.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">Routes requests to the load balancer.</text>
+  </g>
+<g class="node deployment-node" data-id="lb" data-label-row="bottom-left" data-icon-slot="40" data-label-lines="11" data-type-label="Deployment Node" >
+    <rect x="170.00" y="780.00" width="300.00" height="200.00" rx="6" ry="6" fill="#1E1E1E" stroke="#8C4FFF" stroke-width="2" />
+    <g class="element-icon" data-icon-placement="label-row">
+      <g transform="translate(180.00, 940.00) scale(0.6667)"  stroke="none"><title>Icon-Resource/Networking-and-Content-Delivery/Res_Elastic-Load-Balancing_Application-Load-Balancer_48</title><g id="Icon-Resource/Networking-and-Content-Delivery/Res_Elastic-Load-Balancing_Application-Load-Balancer_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M33.69,34.375 L36.035,34.375 L36.035,32 L33.69,32 L33.69,34.375 Z M26.751,34.375 L29.126,34.375 L29.126,32 L26.751,32 L26.751,34.375 Z M18.876,34.375 L21.251,34.375 L21.251,32 L18.876,32 L18.876,34.375 Z M11.966,34.375 L14.251,34.375 L14.251,32 L11.966,32 L11.966,34.375 Z M18.001,16.875 L30.001,16.875 L30.001,11 L18.001,11 L18.001,16.875 Z M37.035,30 L35.501,30 L35.501,26.625 C35.501,26.072 35.053,25.625 34.501,25.625 L32.001,25.625 L32.001,22.25 C32.001,21.697 31.553,21.25 31.001,21.25 L25.001,21.25 L25.001,18.875 L31.001,18.875 C31.553,18.875 32.001,18.428 32.001,17.875 L32.001,10 C32.001,9.447 31.553,9 31.001,9 L17.001,9 C16.448,9 16.001,9.447 16.001,10 L16.001,17.875 C16.001,18.428 16.448,18.875 17.001,18.875 L23.001,18.875 L23.001,21.25 L17.001,21.25 C16.448,21.25 16.001,21.697 16.001,22.25 L16.001,25.625 L13.501,25.625 C12.948,25.625 12.501,26.072 12.501,26.625 L12.501,30 L10.965,30 C10.413,30 9.965,30.447 9.965,31 L9.965,35.375 C9.965,35.928 10.413,36.375 10.965,36.375 L15.251,36.375 C15.803,36.375 16.251,35.928 16.251,35.375 L16.251,31 C16.251,30.447 15.803,30 15.251,30 L14.501,30 L14.501,27.625 L18.626,27.625 L18.626,30 L17.876,30 C17.323,30 16.876,30.447 16.876,31 L16.876,35.375 C16.876,35.928 17.323,36.375 17.876,36.375 L22.251,36.375 C22.803,36.375 23.251,35.928 23.251,35.375 L23.251,31 C23.251,30.447 22.803,30 22.251,30 L20.626,30 L20.626,26.625 C20.626,26.072 20.178,25.625 19.626,25.625 L18.001,25.625 L18.001,23.25 L30.001,23.25 L30.001,25.625 L28.376,25.625 C27.823,25.625 27.376,26.072 27.376,26.625 L27.376,30 L25.751,30 C25.198,30 24.751,30.447 24.751,31 L24.751,35.375 C24.751,35.928 25.198,36.375 25.751,36.375 L30.126,36.375 C30.678,36.375 31.126,35.928 31.126,35.375 L31.126,31 C31.126,30.447 30.678,30 30.126,30 L29.376,30 L29.376,27.625 L33.501,27.625 L33.501,30 L32.69,30 C32.137,30 31.69,30.447 31.69,31 L31.69,35.375 C31.69,35.928 32.137,36.375 32.69,36.375 L37.035,36.375 C37.587,36.375 38.035,35.928 38.035,35.375 L38.035,31 C38.035,30.447 37.587,30 37.035,30 L37.035,30 Z M24.001,44 C12.972,44 4,35.028 4,24 C4,12.972 12.972,4 24.001,4 C35.029,4 44.001,12.972 44.001,24 C44.001,35.028 35.029,44 24.001,44 L24.001,44 Z M24.001,2 C11.869,2 2,11.869 2,24 C2,36.131 11.869,46 24.001,46 C36.131,46 46.001,36.131 46.001,24 C46.001,11.869 36.131,2 24.001,2 L24.001,2 Z" id="AWS-Elastic-Load-Balancing_-Application-Load-Balancer_Resource-Icon_light-bg" fill="#8C4FFF"></path></g></g>
+    </g>
+    <text data-field="label" x="220.00" y="922.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Elastic Load Balancer</text>
+    <text data-field="technology" x="220.00" y="938.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Amazon ELB]</text>
+    <text data-field="description" x="220.00" y="954.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif"><tspan x="220.00" y="954.00">Spreads requests across the API</tspan><tspan x="220.00" y="970.00">application instances.</tspan></text>
+  </g>
+<g class="node deployment-node" data-id="asg" data-label-row="bottom-left" data-icon-slot="40" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="120.00" y="1060.00" width="400.00" height="322.00" rx="6" ry="6" fill="#1E1E1E" stroke="#ED7100" stroke-width="2" />
+    <g class="element-icon" data-icon-placement="label-row">
+      <g transform="translate(130.00, 1342.00) scale(0.6667)"  stroke="none"><title>Icon-Resource/Compute/Res_Amazon-EC2_Auto-Scaling_48</title><g id="Icon-Resource/Compute/Res_Amazon-EC2_Auto-Scaling_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M45.92,23.08125 L37.912,23.08125 L41.734,19.25825 L40.32,17.84425 L34.731,23.43525 C34.34,23.82525 34.34,24.45825 34.731,24.84925 L40.32,30.43825 L41.734,29.02425 L37.791,25.08125 L45.92,25.08125 L45.92,23.08125 Z M7.597,17.84425 L6.183,19.25825 L10.006,23.08125 L2,23.08125 L2,25.08125 L10.126,25.08125 L6.183,29.02425 L7.597,30.43825 L13.187,24.84925 C13.577,24.45825 13.577,23.82525 13.187,23.43525 L7.597,17.84425 Z M18.81,29.23125 L29.108,29.23125 L29.108,18.93225 L18.81,18.93225 L18.81,29.23125 Z M30.892,17.81025 L32.743,17.81025 L32.743,19.81025 L31.108,19.81025 L31.108,21.32425 L32.743,21.32425 L32.743,23.32425 L31.108,23.32425 L31.108,24.83825 L32.743,24.83825 L32.743,26.83825 L31.108,26.83825 L31.108,28.35225 L32.743,28.35225 L32.743,30.35225 L30.892,30.35225 C30.737,30.63125 30.509,30.85925 30.23,31.01425 L30.23,32.86525 L28.23,32.86525 L28.23,31.23025 L26.717,31.23025 L26.717,32.86525 L24.717,32.86525 L24.717,31.23025 L23.203,31.23025 L23.203,32.86525 L21.203,32.86525 L21.203,31.23025 L19.69,31.23025 L19.69,32.86525 L17.69,32.86525 L17.69,31.01425 C17.411,30.85925 17.183,30.63125 17.028,30.35225 L15.176,30.35225 L15.176,28.35225 L16.811,28.35225 L16.811,26.83825 L15.176,26.83825 L15.176,24.83825 L16.811,24.83825 L16.811,23.32425 L15.176,23.32425 L15.176,21.32425 L16.811,21.32425 L16.811,19.81025 L15.176,19.81025 L15.176,17.81025 L17.028,17.81025 C17.183,17.53125 17.411,17.30325 17.69,17.14825 L17.69,15.29825 L19.69,15.29825 L19.69,16.93225 L21.203,16.93225 L21.203,15.29825 L23.203,15.29825 L23.203,16.93225 L24.717,16.93225 L24.717,15.29825 L26.717,15.29825 L26.717,16.93225 L28.23,16.93225 L28.23,15.29825 L30.23,15.29825 L30.23,17.14825 C30.509,17.30325 30.737,17.53125 30.892,17.81025 L30.892,17.81025 Z M24.961,42.74725 L24.961,34.62225 L22.961,34.62225 L22.961,42.75125 L19.075,38.86625 L17.661,40.28025 L23.251,45.87025 C23.446,46.06525 23.702,46.16325 23.958,46.16325 C24.214,46.16325 24.47,46.06525 24.665,45.87025 L30.256,40.28025 L28.842,38.86625 L24.961,42.74725 Z M19.075,9.29725 L17.661,7.88325 L23.251,2.29325 C23.642,1.90225 24.274,1.90225 24.665,2.29325 L30.256,7.88325 L28.842,9.29725 L24.961,5.41625 L24.961,13.54125 L22.961,13.54125 L22.961,5.41225 L19.075,9.29725 Z" id="Amazon-EC2-Auto-Scaling_Resource-Icon_light-bg" fill="#ED7100"></path></g></g>
+    </g>
+    <text data-field="label" x="170.00" y="1356.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Autoscaling group</text>
+    <text data-field="technology" x="170.00" y="1372.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Amazon EC2 Auto Scaling]</text>
+  </g>
+<g class="node deployment-node" data-id="ec2" data-label-row="bottom-left" data-icon-slot="40" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="160.00" y="1100.00" width="320.00" height="226.00" rx="6" ry="6" fill="#1E1E1E" stroke="#ED7100" stroke-width="2" />
+    <g class="element-icon" data-icon-placement="label-row">
+      <g transform="translate(170.00, 1286.00) scale(0.6667)"  stroke="none"><title>Icon-Resource/Compute/Res_Amazon-EC2_Instance_48</title><g id="Icon-Resource/Compute/Res_Amazon-EC2_Instance_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M9,39 L39,39 L39,9 L9,9 L9,39 Z M46,13 L46,11 L41,11 L41,8 C41,7.448 40.552,7 40,7 L37,7 L37,2 L35,2 L35,7 L31,7 L31,2 L29,2 L29,7 L25,7 L25,2 L23,2 L23,7 L19,7 L19,2 L17,2 L17,7 L13,7 L13,2 L11,2 L11,7 L8,7 C7.447,7 7,7.448 7,8 L7,11 L2,11 L2,13 L7,13 L7,17 L2,17 L2,19 L7,19 L7,23 L2,23 L2,25 L7,25 L7,29 L2,29 L2,31 L7,31 L7,35 L2,35 L2,37 L7,37 L7,40 C7,40.553 7.447,41 8,41 L11,41 L11,46 L13,46 L13,41 L17,41 L17,46 L19,46 L19,41 L23,41 L23,46 L25,46 L25,41 L29,41 L29,46 L31,46 L31,41 L35,41 L35,46 L37,46 L37,41 L40,41 C40.552,41 41,40.553 41,40 L41,37 L46,37 L46,35 L41,35 L41,31 L46,31 L46,29 L41,29 L41,25 L46,25 L46,23 L41,23 L41,19 L46,19 L46,17 L41,17 L41,13 L46,13 Z" id="Amazon-EC2-Instance_Resource-Icon_light-bg" fill="#ED7100"></path></g></g>
+    </g>
+    <text data-field="label" x="210.00" y="1300.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Amazon EC2</text>
+    <text data-field="technology" x="210.00" y="1316.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Ubuntu 22.04 LTS]</text>
+  </g>
+<g class="node" data-id="api" data-type-label="Container" >
+    <rect x="200.00" y="1140.00" width="240.00" height="130.00" rx="6" ry="6" fill="#1E1E1E" stroke="#69A0D5" stroke-width="2" />
+<text data-field="label" x="320.00" y="1189.00" fill="#69A0D5" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">API Application</text>
+    <text data-field="technology" x="320.00" y="1205.00" fill="#69A0D5" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Java and Spring Boot]</text>
+    <text data-field="description" x="320.00" y="1221.00" fill="#69A0D5" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="320.00" y="1221.00">Provides Internet banking functionality</tspan><tspan x="320.00" y="1237.00">via a JSON/HTTPS API.</tspan></text>
+  </g>
+<g class="node deployment-node" data-id="rds" data-label-row="bottom-left" data-icon-slot="40" data-label-lines="2" data-type-label="Deployment Node" >
+    <rect x="160.00" y="1462.00" width="320.00" height="240.00" rx="6" ry="6" fill="#1E1E1E" stroke="#C925D1" stroke-width="2" />
+    <g class="element-icon" data-icon-placement="label-row">
+      <g transform="translate(170.00, 1662.00) scale(0.6667)"  stroke="none"><title>Icon-Resource/Database/Res_Amazon-Aurora-MySQL-Instance_48</title><g id="Icon-Resource/Database/Res_Amazon-Aurora-MySQL-Instance_48" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><path d="M43.9636,29.9804 L43.9636,26.4504 C42.2346,27.3924 39.6146,27.8794 37.0056,27.8794 C34.3966,27.8794 31.7756,27.3924 30.0466,26.4504 L30.0466,29.9804 C30.0466,30.6084 32.4136,32.0814 37.0056,32.0814 C41.5966,32.0814 43.9636,30.6084 43.9636,29.9804 L43.9636,29.9804 Z M43.9636,36.0724 L43.9636,32.6514 C42.2346,33.5934 39.6146,34.0814 37.0056,34.0814 C34.3966,34.0814 31.7756,33.5934 30.0466,32.6514 L30.0466,36.0724 C30.0466,36.7004 32.4136,38.1724 37.0056,38.1724 C41.5966,38.1724 43.9636,36.7004 43.9636,36.0724 L43.9636,36.0724 Z M43.9636,41.5114 L43.9636,38.7434 C42.2346,39.6854 39.6146,40.1724 37.0056,40.1724 C34.3966,40.1724 31.7756,39.6854 30.0466,38.7434 L30.0466,41.5114 C30.0466,42.1394 32.4136,43.6124 37.0056,43.6124 C41.5966,43.6124 43.9636,42.1394 43.9636,41.5114 L43.9636,41.5114 Z M30.0466,23.7794 C30.0466,24.4074 32.4136,25.8794 37.0056,25.8794 C41.5966,25.8794 43.9636,24.4074 43.9636,23.7794 C43.9636,23.1514 41.5966,21.6784 37.0056,21.6784 C32.4136,21.6784 30.0466,23.1514 30.0466,23.7794 L30.0466,23.7794 Z M45.9636,23.7794 L45.9636,41.5114 C45.9636,44.2044 41.4566,45.6124 37.0056,45.6124 C32.5536,45.6124 28.0466,44.2044 28.0466,41.5114 L28.0466,23.7794 C28.0466,21.0864 32.5536,19.6784 37.0056,19.6784 C41.4566,19.6784 45.9636,21.0864 45.9636,23.7794 L45.9636,23.7794 Z M3.9996,40.1024 L3.9996,7.7504 C3.9996,5.6824 5.6826,4.0004 7.7496,4.0004 L40.1026,4.0004 C42.1696,4.0004 43.8526,5.6824 43.8526,7.7504 L43.8526,20.4384 L45.8526,20.4384 L45.8526,7.7504 C45.8526,4.5794 43.2736,2.0004 40.1026,2.0004 L7.7496,2.0004 C4.5786,2.0004 1.9996,4.5794 1.9996,7.7504 L1.9996,40.1024 C1.9996,43.2734 4.5786,45.8524 7.7496,45.8524 L27.4136,45.8524 L27.4136,43.8524 L7.7496,43.8524 C5.6826,43.8524 3.9996,42.1694 3.9996,40.1024 L3.9996,40.1024 Z M34.9776,8.3844 L34.9776,16.2404 L39.2396,16.2404 L39.2396,14.9814 L36.5656,14.9814 L36.5656,8.3844 L34.9776,8.3844 Z M32.0086,12.3064 C32.0086,11.3544 31.8836,10.6484 31.6346,10.1874 C31.3856,9.7264 31.0026,9.4964 30.4896,9.4964 C29.9766,9.4964 29.5946,9.7264 29.3446,10.1874 C29.0956,10.6484 28.9716,11.3544 28.9716,12.3064 C28.9716,13.2364 29.0986,13.9394 29.3566,14.4154 C29.6126,14.8914 29.9906,15.1294 30.4896,15.1294 C30.9876,15.1294 31.3656,14.8914 31.6226,14.4154 C31.8796,13.9394 32.0086,13.2364 32.0086,12.3064 L32.0086,12.3064 Z M31.6346,16.2174 C31.8686,16.4064 32.1296,16.5534 32.4166,16.6594 C32.7036,16.7644 33.0556,16.8414 33.4706,16.8864 L33.4706,18.1784 C32.8736,18.0874 32.2986,17.8864 31.7476,17.5784 C31.1956,17.2674 30.7236,16.8784 30.3306,16.4104 C29.3786,16.3724 28.6426,15.9974 28.1206,15.2824 C27.5996,14.5674 27.3376,13.5774 27.3376,12.3064 C27.3376,11.0064 27.6136,10.0004 28.1656,9.2864 C28.7176,8.5724 29.4916,8.2144 30.4896,8.2144 C31.4866,8.2144 32.2616,8.5724 32.8136,9.2864 C33.3646,10.0004 33.6406,11.0064 33.6406,12.3064 C33.6406,13.3194 33.4686,14.1624 33.1246,14.8344 C32.7806,15.5074 32.2836,15.9674 31.6346,16.2174 L31.6346,16.2174 Z M23.6436,15.1394 C23.3936,15.1394 23.0946,15.1044 22.7416,15.0324 C22.3906,14.9604 22.0756,14.8734 21.7956,14.7664 L21.7956,15.9574 C22.0366,16.0924 22.3356,16.2034 22.6916,16.2854 C23.0466,16.3694 23.4016,16.4104 23.7566,16.4104 C24.5716,16.4104 25.2126,16.2014 25.6776,15.7814 C26.1426,15.3614 26.3746,14.7924 26.3746,14.0754 C26.3746,13.7044 26.3186,13.3894 26.2106,13.1284 C26.1016,12.8684 25.9316,12.6314 25.7006,12.4194 C25.4696,12.2094 25.1576,11.9974 24.7656,11.7854 L24.1526,11.4564 C23.8206,11.2764 23.5966,11.1094 23.4796,10.9584 C23.3606,10.8064 23.3036,10.6144 23.3036,10.3794 C23.3036,10.1004 23.3936,9.8804 23.5746,9.7224 C23.7566,9.5634 24.0056,9.4844 24.3236,9.4844 C24.7916,9.4844 25.3316,9.5974 25.9446,9.8244 L25.9446,8.6234 C25.3556,8.3504 24.7616,8.2144 24.1646,8.2144 C23.6886,8.2144 23.2676,8.3074 22.9016,8.4924 C22.5336,8.6774 22.2446,8.9424 22.0326,9.2864 C21.8216,9.6294 21.7166,10.0324 21.7166,10.4934 C21.7166,10.9924 21.8376,11.4154 22.0786,11.7624 C22.3206,12.1104 22.7216,12.4354 23.2796,12.7374 L23.8926,13.0654 C24.2026,13.2324 24.4246,13.3974 24.5556,13.5594 C24.6886,13.7214 24.7546,13.9204 24.7546,14.1544 C24.7546,14.4724 24.6586,14.7154 24.4706,14.8854 C24.2816,15.0554 24.0056,15.1394 23.6436,15.1394 L23.6436,15.1394 Z M17.8166,17.3164 C17.6736,17.4674 17.4566,17.5434 17.1706,17.5434 C17.0116,17.5434 16.8306,17.5284 16.6256,17.4994 L16.6256,18.5414 C16.9666,18.6554 17.2986,18.7104 17.6236,18.7104 C18.0546,18.7104 18.4016,18.5864 18.6656,18.3364 C18.9316,18.0874 19.1436,17.6834 19.3016,17.1244 L21.2176,10.4484 L19.6186,10.4484 L18.7686,14.7094 L17.8966,10.4484 L16.2516,10.4484 L18.1226,16.3534 L18.1006,16.5564 C18.0546,16.9134 17.9606,17.1664 17.8166,17.3164 L17.8166,17.3164 Z M14.0196,16.2404 L14.0196,10.7314 L12.6936,14.3014 L11.3446,14.3014 L10.0286,10.7654 L10.0286,16.2404 L8.6116,16.2404 L8.6116,8.3844 L10.4266,8.3844 L12.0476,12.7834 L13.6676,8.3844 L15.4366,8.3844 L15.4366,16.2404 L14.0196,16.2404 Z" id="Amazon-DATABASEAmazon-Aurora-MySQL-instance_Resource-Icon_light-bg" fill="#C925D1"></path></g></g>
+    </g>
+    <text data-field="label" x="210.00" y="1676.00" fill="#9C9C9C" text-anchor="start" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Amazon RDS</text>
+    <text data-field="technology" x="210.00" y="1692.00" fill="#9C9C9C" text-anchor="start" font-size="12" font-family="Arial, sans-serif">[Deployment Node: Amazon Aurora]</text>
+  </g>
+<g class="node database" data-id="db" data-type-label="Container" >
+    <path d="M 200.00 1514.00 L 200.00 1634.00 A 120.00 12 0 0 0 440.00 1634.00 L 440.00 1514.00 A 120.00 12 0 0 0 200.00 1514.00 Z" fill="#1E1E1E" stroke="#69A0D5" stroke-width="2" />
+    <path d="M 200.00 1514.00 A 120.00 12 0 0 1 440.00 1514.00" fill="none" stroke="#69A0D5" stroke-width="2" />
+<text data-field="label" x="320.00" y="1550.00" fill="#69A0D5" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Database</text>
+    <text data-field="technology" x="320.00" y="1566.00" fill="#69A0D5" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: MySQL]</text>
+    <text data-field="description" x="320.00" y="1582.00" fill="#69A0D5" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="320.00" y="1582.00">Stores user registration information,</tspan><tspan x="320.00" y="1598.00">hashed authentication credentials,</tspan><tspan x="320.00" y="1614.00">access logs, etc.</tspan></text>
+  </g>
+    </g>
+    <g class="edges">
+<g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M440.00,185.00 L494.00,185.00 L494.00,600.00 L470.00,600.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M440.00,185.00 L494.00,185.00 L494.00,600.00 L470.00,600.00" fill="none" stroke="#9C9C9C" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="494.00" y="383.00" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Makes API calls to</text>
+    <text data-field="relationship-technology" x="494.00" y="396.00" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[JSON/HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M320.00,700.00 L320.00,780.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M320.00,700.00 L320.00,780.00" fill="none" stroke="#9C9C9C" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="320.00" y="730.50" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Forwards requests to</text>
+    <text data-field="relationship-technology" x="320.00" y="743.50" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M320.00,980.00 L320.00,1140.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M320.00,980.00 L320.00,1140.00" fill="none" stroke="#9C9C9C" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="320.00" y="1025.50" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Forwards requests to</text>
+    <text data-field="relationship-technology" x="320.00" y="1038.50" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-3">
+    <path class="edge-hit-area" d="M440.00,1205.00 L464.00,1205.00 L464.00,1574.00 L440.00,1574.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M440.00,1205.00 L464.00,1205.00 L464.00,1574.00 L440.00,1574.00" fill="none" stroke="#9C9C9C" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="464.00" y="1398.45" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reads from and writes to</text>
+    <text data-field="relationship-technology" x="464.00" y="1411.45" fill="#9C9C9C" stroke="#1E1E1E" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[JDBC]</text>
+  </g>
+    </g>
+  </g>
+</svg>
