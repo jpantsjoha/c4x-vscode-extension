@@ -2,6 +2,14 @@
 
 Welcome to the C4X Example Gallery. This collection demonstrates how to use the **C4X DSL** to create beautiful, standard-compliant C4 Model diagrams directly in VS Code.
 
+## Follow a request
+
+- [Order review](animation/order-review.c4x) follows an HTTPS order to Billing and the invoice back. Compare with [an early acknowledgement](animation/response.c4x) while processing continues.
+- [Agent request](animation/agent-request.c4x) shows a harness retrieving context over MCP before calling a model. The return hop follows the database relationship in reverse.
+- [Parallel lookup](animation/parallel.c4x) starts two branches together. [Large example](animation/large.c4x) exercises ten simultaneous streams.
+
+See [provider setup and the generation walkthrough](../docs/CLI-GENERATION.md) to draft your own example. Existing samples render without an AI account.
+
 ## 📂 Example Categories
 
 ### 1. System Context (Level 1)

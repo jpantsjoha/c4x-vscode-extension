@@ -15,6 +15,7 @@ Version 1.9.2 is published (VS Code Marketplace and Open VSX, 2026-11-19): the C
 
 - [Install the C4X tools from npm](C4X-NPM.md): the `c4x` package (MCP server, `c4x render`, `c4x-lint`)
 - [Render C4X outside VS Code](C4X-RENDER.md)
+- [Generate with an installed CLI](CLI-GENERATION.md)
 - [Gemini guide](GEMINI_GUIDE.md)
 - [Generate with a VS Code model, no API key](GEMINI_GUIDE.md#without-a-gemini-key-use-a-vs-code-model)
 - [Visual image generation](DIAGRAM-WITH-GEMINI-IMAGE.md)

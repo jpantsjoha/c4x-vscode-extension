@@ -81,7 +81,7 @@ quick-check: typecheck lint test-unit verify-mcp test-mcp verify-npm test-npm te
 
 # Standard pull-request gate. The unit tier runs once, under c8, so the
 # coverage gate and the per-directory floors (#367) cost one run, not two.
-check: typecheck lint test-unit-coverage verify-mcp test-mcp verify-npm test-npm test-cli lint-c4x verify-reference validate-toolchain verify-docs build ## [Check] Pull-request gate: quick-check with the unit tier under coverage floors, plus documentation checks and a build
+check: cve-scan typecheck lint test-unit-coverage verify-mcp test-mcp verify-npm test-npm test-cli lint-c4x verify-reference validate-toolchain verify-docs build ## [Check] Pull-request gate: quick-check with the unit tier under coverage floors, plus documentation checks and a build
 	@echo "✅ Standard checks passed!"
 
 
@@ -98,28 +98,13 @@ check-full: check test coverage coverage-all test-e2e test-perf test-animation-p
 # A release-level invocation cannot claim success by skipping the live check.
 check-full: export C4X_REQUIRE_LIVE=1
 
-# Audit the complete lockfile, including build dependencies bundled into MCP.
-#
-# Accepted advisory exceptions (package.json "pnpm.auditConfig.ignoreGhsas").
-# Each GHSA listed there is ignored individually; any other HIGH/CRITICAL
-# advisory still fails this target. Never add an id without a dated entry here.
-#
-#   GHSA-fc5q-39xc-vjpf (picomatch <=4.0.7, ReDoS), accepted 2026-11-18 by the
-#   maintainer, expires 2026-12-18 (#537). Build tooling only (vsce and
-#   markdownlint-cli); no patched version exists. Remove it and pin an override
-#   once a patched picomatch is published.
-#
-#   The dates are machine-enforced: scripts/audit-exceptions.json carries
-#   each exception's expiry, and cve-scan fails once it has passed
-#   (scripts/check-audit-exceptions.js).
-#
-#   Removed 2026-11-13: GHSA-vfj7-8cjw-p6xm (braces 3.0.3), accepted 2026-10-08
-#   to expire 2026-11-07. GitHub withdrew the advisory on 2026-10-23 as not
-#   practically exploitable, and pnpm audit no longer reports it (#281).
-cve-scan: ## [Check] Audit dependencies; high and critical findings fail
-	@echo "🔒 Auditing dependencies (HIGH/CRITICAL block release)..."
+# Audit every dependency, including build tools used to produce distributed bundles.
+# Keep any future exceptions dated and paired with the pnpm ignore list.
+cve-scan: ## [Check] Reject known advisories at every severity
+	@echo "🔒 Auditing production and development dependencies..."
 	node scripts/check-audit-exceptions.js
-	pnpm audit --audit-level=high
+	pnpm audit --audit-level=low
+
 
 
 # Run tests

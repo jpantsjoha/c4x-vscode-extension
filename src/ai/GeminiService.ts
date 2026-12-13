@@ -1,3 +1,4 @@
+import { classifyFailure, recordAttempt } from './providerDiagnostics';
 import type { GoogleGenAI, Part } from '@google/genai';
 import * as vscode from 'vscode';
 import { FileContext } from './CodeContextExtractor';
@@ -444,7 +445,7 @@ export class GeminiService {
                 return result;
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
             } catch (error: any) {
-                console.error('Gemini Generation Error:', error);
+                console.error('Gemini generation failed', classifyFailure(error));
                 if (!this.hasCredentials()) {
                     // Cleared mid-generation: that, not the attempts it cut short, is the cause.
                     throw new Error(KEY_NOT_CONFIGURED);
@@ -477,7 +478,8 @@ export class GeminiService {
                 return { types: [bestType, ...allTypes], direction, confidence };
             }
 
-        } catch {
+        } catch (error) {
+            recordAttempt('Gemini recommendation · ' + this.boundModelName(), 1, classifyFailure(error));
             return fallback;
         }
     }
@@ -525,7 +527,7 @@ export class GeminiService {
             return { framework, confidence, reasoning };
 
         } catch (e) {
-            console.warn('[GeminiService] Framework detection failed, defaulting to C4:', e);
+            recordAttempt('Gemini framework · ' + this.boundModelName(), 1, classifyFailure(e));
             return fallback;
         }
     }
@@ -664,7 +666,7 @@ export class GeminiService {
                 const candidates = response.candidates;
 
                 if (!candidates || candidates.length === 0) {
-                    console.warn(`[GeminiService] Visual attempt ${attempt}: No candidates returned.`);
+                    recordAttempt(imageModelName, attempt, 'invalid');
                     if (attempt < maxVisualRetries) {
                         console.log('[GeminiService] Retrying visual generation with corrective prompt...');
                         corrective = true;
@@ -688,12 +690,13 @@ export class GeminiService {
                         // `data` is optional in the SDK's types; the API always
                         // sends it with an image part. null is the "no image" the
                         // caller already handles.
+                        recordAttempt(imageModelName, attempt, part.inlineData.data ? 'validated' : 'invalid');
                         return part.inlineData.data ?? null;
                     }
                 }
 
                 // Image model returned candidates but no image data — retry
-                console.warn(`[GeminiService] Visual attempt ${attempt}: Response contained no image data.`);
+                recordAttempt(imageModelName, attempt, 'invalid');
                 if (attempt < maxVisualRetries) {
                     console.log('[GeminiService] Retrying visual generation with corrective prompt...');
                     corrective = true;
@@ -702,7 +705,7 @@ export class GeminiService {
 
                 return null;
             } catch (error) {
-                console.error(`[GeminiService] Visual attempt ${attempt} failed:`, error);
+                recordAttempt(imageModelName, attempt, classifyFailure(error));
 
                 // The key was cleared: no retry or heal can succeed, and none
                 // should be sent. Not `null`: see the check at the top.

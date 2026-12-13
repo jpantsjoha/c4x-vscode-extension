@@ -1,10 +1,12 @@
+import { classifyFailure, remedies } from '../ai/providerDiagnostics';
+import { localCliAllowed } from '../ai/providerSetting';
+import type { GenerationRequest } from '../ai/outgoingRequest';
 import * as vscode from 'vscode';
 import * as path from 'path';
 import { GeminiService } from '../ai/GeminiService';
 import { CodeContextExtractor } from '../ai/CodeContextExtractor';
 import { ensureApiKey } from '../ai/AuthService';
 import { readGenerationProvider } from '../ai/providerSetting';
-import { type ExcludedFile } from '../ai/CodeContextExtractor';
 import { type ContextSource, type OutgoingRequest, buildOutgoingRequest, describeOutgoing } from '../ai/outgoingRequest';
 import { DEFAULT_MODEL, PRO_MODEL } from '../ai/models';
 
@@ -62,51 +64,88 @@ export class GenerateDiagramCommand {
     private async runGeneration(editor: vscode.TextEditor, mode: 'folder' | 'selection') {
         if (!editor) { return; }
 
-        // `c4x.ai.provider` = `vscode-lm`: a VS Code chat model, no key. The
-        // provider's code is loaded here, on first use, never at activation.
-        if (readGenerationProvider() === 'vscode-lm') {
-            await this.runLanguageModelGeneration(editor, mode);
+        // Capture input and insertion destination before any prompt or provider call.
+        const { document, selection } = editor;
+        const wasActive = vscode.window.activeTextEditor === editor;
+        const version = document.version;
+        const text = mode === 'selection' ? document.getText(selection) : undefined;
+        if (mode === 'selection' && !text?.trim()) {
+            vscode.window.showErrorMessage('No text selected.');
             return;
         }
-
-        // Check if verified
-        const isReady = await this.geminiService.checkReady();
-        if (!isReady) {
-            const key = await ensureApiKey(this.context);
-            if (!key) { return; }
-            await this.geminiService.saveKey(key);
-            vscode.window.showInformationMessage('Gemini connected successfully!');
+        try {
+            const provider = await this.chooseProvider();
+            if (!provider) { return; }
+            const request = await this.prepareRequest(document, text, provider === 'gemini');
+            if (!request) { return; }
+            const code = await this.generate(provider, request);
+            if (!code) { return; }
+            await this.insertOrRecover(editor, { document, selection, version, wasActive }, code);
+        } catch (error) {
+            vscode.window.showErrorMessage('Generation failed. ' + (error instanceof Error ? error.message : remedies.failed));
         }
+    }
 
-        let selectionText: string | undefined;
+    private async insertOrRecover(editor: vscode.TextEditor, target: {
+        document: vscode.TextDocument;
+        selection: vscode.Selection;
+        version: number;
+        wasActive: boolean;
+    }, code: string): Promise<void> {
+        const { document, selection, version, wasActive } = target;
+        const position = selection.isEmpty ? selection.active : selection.end;
+        if ((wasActive && vscode.window.activeTextEditor !== editor) || document.isClosed || editor.document !== document || document.version !== version ||
+            (selection !== editor.selection && !selection.isEqual?.(editor.selection))) {
+            await this.recover(code);
+            return;
+        }
+        const literal = code.replace(/[\\$}]/g, '\\$&');
+        const snippet = new vscode.SnippetString('\n```c4x\n' + literal + '\n```\n');
+        try {
+            if (await editor.insertSnippet(snippet, position)) { return; }
+        } catch { /* The editor may have closed while the edit was pending. */ }
+        await this.recover(code);
+    }
+
+    private async chooseProvider() {
+        const provider = readGenerationProvider();
+        if (provider !== 'gemini' || await this.geminiService.checkReady()) { return provider; }
+        let switchToCli = false;
+        const key = await ensureApiKey(this.context, localCliAllowed() ? async () => { switchToCli = true; } : undefined);
+        if (switchToCli) { return 'cli' as const; }
+        if (!key) { return undefined; }
+        await this.geminiService.saveKey(key);
+        vscode.window.showInformationMessage('Gemini connected successfully!');
+        return provider;
+    }
+
+    private async recover(code: string): Promise<void> {
+        const action = 'Open draft';
+        const choice = await vscode.window.showWarningMessage(
+            'The destination changed or refused the edit. Your document was left untouched.', action);
+        if (choice === action) {
+            const draft = await vscode.workspace.openTextDocument({ language: 'markdown', content: '```c4x\n' + code + '\n```\n' });
+            await vscode.window.showTextDocument(draft);
+        }
+    }
+
+    private async prepareRequest(document: vscode.TextDocument, selectionText: string | undefined, recommend: boolean): Promise<GenerationRequest | undefined> {
         let recommendedTypes: string[] = [];
         let recommendedDirection: 'TB' | 'LR' | undefined;
         let confidence = 0;
-
-        if (mode === 'selection') {
-            selectionText = editor.document.getText(editor.selection);
-            if (!selectionText || selectionText.trim().length === 0) {
-                vscode.window.showErrorMessage('No text selected.');
-                return;
-            }
-
-            // AI Recommendation Step
-            await vscode.window.withProgress({
-                location: vscode.ProgressLocation.Notification,
-                title: 'Analyzing context...',
-                cancellable: false
-            }, async () => {
-                const result = await this.geminiService.recommendDiagramType(selectionText!);
-                recommendedTypes = result.types;
-                recommendedDirection = result.direction;
-                confidence = result.confidence;
-            });
+        if (recommend && selectionText !== undefined) {
+            const result = await vscode.window.withProgress({
+                location: vscode.ProgressLocation.Notification, title: 'Analyzing context...', cancellable: false,
+            }, async () => this.geminiService.recommendDiagramType(selectionText));
+            recommendedTypes = result.types;
+            recommendedDirection = result.direction;
+            confidence = result.confidence;
         }
 
         // Smart Auto-Detection: Skip dropdown if high confidence single recommendation
         let selection: { text: string, depth: number } | undefined;
 
-        if (mode === 'selection' && recommendedTypes.length === 1 && confidence >= 0.7) {
+        if (selectionText !== undefined && recommendedTypes.length === 1 && confidence >= 0.7) {
             // Auto-select based on AI recommendation
             const typeMap: Record<string, { text: string, depth: number }> = {
                 'C1': { text: 'Create a C4 System Context (Level 1) diagram.', depth: 2 },
@@ -128,121 +167,41 @@ export class GenerateDiagramCommand {
 
         const { text: instruction, depth } = selection;
 
-        await vscode.window.withProgress({
-            location: vscode.ProgressLocation.Notification,
-            title: `Generating C4 Diagram (${mode === 'selection' ? 'From Selection' : 'From Workspace'})...`,
-            cancellable: false
-        }, async (progress) => {
-            try {
-                let files: { path: string, content: string }[] = [];
-                let excluded: ExcludedFile[] = [];
-                let source: ContextSource;
-
-                if (mode === 'folder') {
-                    progress.report({ message: 'Reading workspace context...' });
-                    const folderUri = vscode.Uri.file(path.dirname(editor.document.uri.fsPath));
-                    // The shared scan leaves out guideline documents and
-                    // credential files for every provider.
-                    ({ files, excluded } = await this.contextExtractor.extractContextDetailed(folderUri, depth));
-                    source = { kind: 'folder', label: vscode.workspace.asRelativePath(folderUri) };
-                } else {
-                    progress.report({ message: 'Reading selection...' });
-                    files = [{
-                        path: `Selected_Context_from_${path.basename(editor.document.uri.fsPath)}`,
-                        content: selectionText!
-                    }];
-                    source = { kind: 'selection', label: `Selected text from ${path.basename(editor.document.uri.fsPath)}` };
-                }
-
-                // Build the request once and show it; only that request is sent.
-                const outgoing = await buildOutgoingRequest(
-                    { files, excluded, instruction, source, ...(recommendedDirection ? { direction: recommendedDirection } : {}) },
-                    'workspace',
-                );
-                if (!(await confirmGeminiRequest(outgoing, source))) {
-                    return;
-                }
-
-                progress.report({ message: 'Consulting Gemini Architect...' });
-
-                const diagramCode = await this.geminiService.generateDiagramFromPrompt(outgoing.prompt);
-
-                await this.insertDiagram(editor, mode, diagramCode);
-
-                // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            } catch (error: any) {
-                vscode.window.showErrorMessage(`Generation Failed: ${error.message}`);
-                console.error(error);
-            }
-        });
-    }
-
-    /** Insert a generated diagram as a fenced block, after the selection or at the cursor. */
-    private async insertDiagram(editor: vscode.TextEditor, mode: 'folder' | 'selection', diagramCode: string): Promise<void> {
-        // Insert at cursor (or after selection for clarity)
-        const snippet = new vscode.SnippetString(`\n\`\`\`c4x\n${diagramCode}\n\`\`\`\n`);
-
-        // Always insert at an explicit position, never at "wherever the
-        // editor happens to be". insertSnippet() with no location
-        // targets the current selections and REPLACES them, so running
-        // this with text selected destroyed that text. Generating a
-        // diagram must only ever add to the document.
-        const insertAt = mode === 'selection'
-            ? editor.selection.end
-            : (editor.selection.isEmpty ? editor.selection.active : editor.selection.end);
-        await editor.insertSnippet(snippet, insertAt);
-    }
-
-    /**
-     * Generation through the VS Code Language Model API (#392). No API key is
-     * asked for. The diagram type is chosen from the list (no extra model call
-     * to recommend one), the user confirms the model and what is sent, and the
-     * answer goes through the same parser loop as Gemini.
-     */
-    private async runLanguageModelGeneration(editor: vscode.TextEditor, mode: 'folder' | 'selection'): Promise<void> {
-        let selectionText: string | undefined;
-        if (mode === 'selection') {
-            selectionText = editor.document.getText(editor.selection);
-            if (!selectionText || selectionText.trim().length === 0) {
-                vscode.window.showErrorMessage('No text selected.');
-                return;
-            }
+        if (selectionText !== undefined) {
+            const name = path.basename(document.uri.fsPath);
+            return {
+                files: [{ path: 'Selected_Context_from_' + name, content: selectionText }],
+                source: { kind: 'selection', label: 'Selected text from ' + name },
+                instruction, ...(recommendedDirection ? { direction: recommendedDirection } : {}),
+            };
         }
+        const folder = vscode.Uri.file(path.dirname(document.uri.fsPath));
+        const { files, excluded } = await this.contextExtractor.extractContextDetailed(folder, depth);
+        return { files, excluded, instruction, source: { kind: 'folder', label: vscode.workspace.asRelativePath(folder) } };
+    }
 
-        const selection = await this.promptForInstruction([]);
-        if (!selection) { return; }
-
-        try {
-            let files: { path: string, content: string }[];
-            let source: ContextSource;
-            let scanExcluded: ExcludedFile[] = [];
-            if (mode === 'folder') {
-                const folderUri = vscode.Uri.file(path.dirname(editor.document.uri.fsPath));
-                let excluded: ExcludedFile[];
-                ({ files, excluded } = await this.contextExtractor.extractContextDetailed(folderUri, selection.depth));
-                scanExcluded = excluded;
-                source = { kind: 'folder', label: vscode.workspace.asRelativePath(folderUri) };
-            } else {
-                files = [{ path: `Selected_Context_from_${path.basename(editor.document.uri.fsPath)}`, content: selectionText! }];
-                source = { kind: 'selection', label: `Selected text from ${path.basename(editor.document.uri.fsPath)}` };
-            }
-
+    private async generate(provider: ReturnType<typeof readGenerationProvider>, request: GenerationRequest): Promise<string | undefined> {
+        if (provider === 'vscode-lm') {
             const { runLanguageModelGeneration, vscodeLanguageModelUi } = await import('../ai/providers/vscodeLanguageModelFlow');
             const host = vscode as unknown as import('../ai/providers/vscodeLanguageModel').LanguageModelHost;
-            // The flow builds the request once, shows it, and sends only that.
-            const diagramCode = await runLanguageModelGeneration(host, vscodeLanguageModelUi(host), {
-                files,
-                excluded: scanExcluded,
-                instruction: selection.text,
-                source,
-            });
-            if (diagramCode === undefined) { return; }
-            await this.insertDiagram(editor, mode, diagramCode);
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        } catch (error: any) {
-            vscode.window.showErrorMessage(`Generation Failed: ${error.message}`);
-            console.error(error);
+            return runLanguageModelGeneration(host, vscodeLanguageModelUi(host), request);
         }
+        if (provider === 'gemini') {
+            const outgoing = await buildOutgoingRequest(request, 'workspace');
+            if (!(await confirmGeminiRequest(outgoing, request.source))) { return; }
+            try {
+                return await this.geminiService.generateDiagramFromPrompt(outgoing.prompt);
+            } catch (error) {
+                const reason = remedies[classifyFailure(error)];
+                const action = 'Use installed CLI';
+                const choice = await vscode.window.showWarningMessage(
+                    'Gemini generation failed. ' + reason + ' See C4X: Provider Readiness for recent attempts.',
+                    ...(localCliAllowed() ? [action] : []));
+                if (choice !== action) { return; }
+            }
+        }
+        const { runCliGeneration } = await import('../ai/providers/cliFlow');
+        return runCliGeneration(request);
     }
 
     private async promptForLevel(): Promise<'C1' | 'C2' | 'C3' | undefined> {
@@ -293,7 +252,7 @@ export class GenerateDiagramCommand {
         if (selection.instruction === 'CUSTOM') {
             const customText = await vscode.window.showInputBox({
                 placeHolder: 'e.g. "Show me the authentication flow", "Visualize cloud infrastructure"',
-                prompt: 'Describe the architecture diagram you want Gemini to generate'
+                prompt: 'Describe the architecture diagram you want to generate'
             });
             return customText ? { text: customText, depth: 2 } : undefined;
         }

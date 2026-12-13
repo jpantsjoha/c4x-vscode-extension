@@ -1,12 +1,11 @@
 # Dependencies: c4x
 
-This repository declares or locks 723 third-party package versions (npm 28 direct and 695
-transitive). Most common licences: MIT 562, ISC 44, Apache-2.0 32, BSD-3-Clause 26, BSD-2-Clause 20,
-BlueOak-1.0.0 12. 10 package(s) carry a restrictive or unidentified licence (0 runtime, 10 dev-only,
-0 both); 1 carry a weak-copyleft licence (MPL, EPL, CDDL), listed for information. Generated on
-2026-11-18 with `python3 -I gen_deps.py --repo . --out DEPENDENCIES.md --overrides overrides.json`.
-Updated cross-spawn and ws from the lockfile on 2026-12-13. Licences are the declared licences, read from the lockfile, installed metadata or public registry
-metadata (npm, PyPI, GitHub licence API, crates.io).
+The lockfile contains 710 third-party package versions (27 direct and 683 transitive).
+The most common licences are MIT 557, ISC 41, Apache-2.0 32, BSD-3-Clause 26, BSD-2-Clause 20, SEE LICENSE IN LICENSE.txt 10.
+Ten packaging tools carry a proprietary licence and one development tool uses EPL-2.0.
+Reconciled on 13 December 2026 against pnpm-lock.yaml and installed package metadata.
+Runtime and development classifications describe the dependency graph. Consult the generated
+third-party notices for each distributed bundle.
 
 - Excluded: manifests under `docs/validation/agent-skill-1.9/fixtures/` (sample inputs and fixtures,
   not dependencies of the product).
@@ -20,7 +19,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | @modelcontextprotocol/sdk | 1.32.2 | MIT | dev | npm | package.json |
 | @playwright/test | 1.57.0 | Apache-2.0 | dev | npm | package.json |
 | @types/dagre | 0.7.54 | MIT | dev | npm | package.json |
-| @types/glob | 9.0.0 | MIT | dev | npm | package.json |
 | @types/markdown-it | 14.2.0 | MIT | dev | npm | package.json |
 | @types/mocha | 10.0.10 | MIT | dev | npm | package.json |
 | @types/node | 18.19.130 | MIT | dev | npm | package.json |
@@ -29,10 +27,10 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | @vscode/vsce | 3.9.2 | MIT | dev | npm | package.json |
 | c8 | 11.0.0 | ISC | dev | npm | package.json |
 | dagre | 0.8.5 | MIT | runtime | npm | package.json |
-| esbuild | 0.19.12 | MIT | dev | npm | package.json |
+| esbuild | 0.28.2 | MIT | dev | npm | package.json |
 | eslint | 9.39.5 | MIT | dev | npm | package.json |
 | eslint-plugin-security | 3.0.1 | Apache-2.0 | dev | npm | package.json |
-| glob | 11.1.0 | BlueOak-1.0.0 | dev | npm | package.json |
+| glob | 14.0.6 | BlueOak-1.0.0 | dev | npm | package.json |
 | js-yaml | 4.3.2 | MIT | dev | npm | package.json |
 | markdown-it | 14.3.3 | MIT | runtime | npm | package.json |
 | markdownlint-cli | 0.46.0 | MIT | dev | npm | package.json |
@@ -48,13 +46,13 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 
 | Licence | Count |
 |---|---|
-| MIT | 542 |
-| ISC | 43 |
+| MIT | 538 |
+| ISC | 40 |
 | Apache-2.0 | 27 |
 | BSD-3-Clause | 26 |
 | BSD-2-Clause | 20 |
-| BlueOak-1.0.0 | 11 |
 | SEE LICENSE IN LICENSE.txt | 10 |
+| BlueOak-1.0.0 | 6 |
 | Artistic-2.0 | 5 |
 | (BSD-2-Clause OR MIT OR Apache-2.0) | 2 |
 | (MIT AND Zlib) | 1 |
@@ -67,7 +65,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | Python-2.0 | 1 |
 | WTFPL | 1 |
 
-<details><summary>Full transitive list (695 packages)</summary>
+<details><summary>Full transitive list (683 packages)</summary>
 
 | Package | Version | Licence | Runtime or dev | Ecosystem |
 |---|---|---|---|---|
@@ -90,29 +88,32 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | @babel/helper-validator-identifier | 7.29.7 | MIT | dev | npm |
 | @bcoe/v8-coverage | 1.0.2 | MIT | dev | npm |
 | @cspotcode/source-map-support | 0.8.1 | MIT | dev | npm |
-| @esbuild/aix-ppc64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/android-arm | 0.19.12 | MIT | dev | npm |
-| @esbuild/android-arm64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/android-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/darwin-arm64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/darwin-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/freebsd-arm64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/freebsd-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-arm | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-arm64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-ia32 | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-loong64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-mips64el | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-ppc64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-riscv64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-s390x | 0.19.12 | MIT | dev | npm |
-| @esbuild/linux-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/netbsd-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/openbsd-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/sunos-x64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/win32-arm64 | 0.19.12 | MIT | dev | npm |
-| @esbuild/win32-ia32 | 0.19.12 | MIT | dev | npm |
-| @esbuild/win32-x64 | 0.19.12 | MIT | dev | npm |
+| @esbuild/aix-ppc64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/android-arm | 0.28.2 | MIT | dev | npm |
+| @esbuild/android-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/android-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/darwin-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/darwin-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/freebsd-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/freebsd-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-arm | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-ia32 | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-loong64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-mips64el | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-ppc64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-riscv64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-s390x | 0.28.2 | MIT | dev | npm |
+| @esbuild/linux-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/netbsd-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/netbsd-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/openbsd-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/openbsd-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/openharmony-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/sunos-x64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/win32-arm64 | 0.28.2 | MIT | dev | npm |
+| @esbuild/win32-ia32 | 0.28.2 | MIT | dev | npm |
+| @esbuild/win32-x64 | 0.28.2 | MIT | dev | npm |
 | @eslint-community/eslint-utils | 4.10.1 | MIT | dev | npm |
 | @eslint-community/regexpp | 4.12.2 | MIT | dev | npm |
 | @eslint/config-array | 0.21.2 | Apache-2.0 | dev | npm |
@@ -121,7 +122,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | @eslint/eslintrc | 3.3.7 | MIT | dev | npm |
 | @eslint/object-schema | 2.1.7 | Apache-2.0 | dev | npm |
 | @eslint/plugin-kit | 0.4.1 | Apache-2.0 | dev | npm |
-| @hono/node-server | 1.19.15 | MIT | runtime | npm |
+| @hono/node-server | 2.1.11 | MIT | runtime | npm |
 | @humanfs/core | 0.19.2 | Apache-2.0 | dev | npm |
 | @humanfs/node | 0.16.8 | Apache-2.0 | dev | npm |
 | @humanfs/types | 0.15.0 | Apache-2.0 | dev | npm |
@@ -143,8 +144,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | @inquirer/search | 3.2.2 | MIT | dev | npm |
 | @inquirer/select | 4.4.2 | MIT | dev | npm |
 | @inquirer/type | 3.0.10 | MIT | dev | npm |
-| @isaacs/cliui | 8.0.2 | ISC | dev | npm |
-| @isaacs/cliui | 9.0.0 | BlueOak-1.0.0 | dev | npm |
+| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 | dev | npm |
 | @istanbuljs/schema | 0.1.6 | MIT | dev | npm |
 | @jridgewell/resolve-uri | 3.1.2 | MIT | dev | npm |
 | @jridgewell/sourcemap-codec | 1.6.0 | MIT | dev | npm |
@@ -181,7 +181,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | @nodelib/fs.stat | 2.0.5 | MIT | dev | npm |
 | @nodelib/fs.walk | 1.2.8 | MIT | dev | npm |
 | @peggyjs/from-mem | 3.1.3 | MIT | dev | npm |
-| @pkgjs/parseargs | 0.11.0 | MIT | dev | npm |
 | @protobufjs/aspromise | 1.1.2 | BSD-3-Clause | runtime | npm |
 | @protobufjs/base64 | 1.1.2 | BSD-3-Clause | runtime | npm |
 | @protobufjs/codegen | 2.0.5 | BSD-3-Clause | runtime | npm |
@@ -258,7 +257,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | ansi-regex | 5.0.1 | MIT | dev | npm |
 | ansi-regex | 6.3.0 | MIT | dev | npm |
 | ansi-styles | 4.3.0 | MIT | dev | npm |
-| ansi-styles | 6.2.3 | MIT | dev | npm |
 | arg | 4.1.3 | MIT | dev | npm |
 | argparse | 2.0.1 | Python-2.0 | runtime | npm |
 | astral-regex | 2.0.0 | MIT | dev | npm |
@@ -274,7 +272,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | boolbase | 1.0.0 | ISC | dev | npm |
 | boundary | 2.0.0 | BSD-2-Clause | dev | npm |
 | brace-expansion | 1.1.21 | MIT | dev | npm |
-| brace-expansion | 2.1.7 | MIT | dev | npm |
 | brace-expansion | 5.0.12 | MIT | dev | npm |
 | braces | 3.0.3 | MIT | dev | npm |
 | browser-stdout | 1.3.1 | ISC | dev | npm |
@@ -323,7 +320,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | cross-keychain | 1.1.0 | MIT | dev | npm |
 | cross-spawn | 7.1.1 | MIT | runtime | npm |
 | css-select | 5.2.2 | BSD-2-Clause | dev | npm |
-| css-what | 6.2.2 | BSD-2-Clause | dev | npm |
+| css-what | 8.1.0 | BSD-2-Clause | dev | npm |
 | data-uri-to-buffer | 4.0.1 | MIT | runtime | npm |
 | debug | 4.4.3 | MIT | runtime | npm |
 | decamelize | 4.0.0 | MIT | dev | npm |
@@ -342,19 +339,17 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | detect-libc | 2.1.2 | Apache-2.0 | dev | npm |
 | devlop | 1.1.0 | MIT | dev | npm |
 | diff | 4.0.4 | BSD-3-Clause | dev | npm |
-| diff | 7.0.0 | BSD-3-Clause | dev | npm |
+| diff | 8.0.3 | BSD-3-Clause | dev | npm |
 | dom-serializer | 2.0.0 | MIT | dev | npm |
 | domelementtype | 2.3.0 | BSD-2-Clause | dev | npm |
 | domhandler | 5.0.3 | BSD-2-Clause | dev | npm |
 | domutils | 3.2.2 | BSD-2-Clause | dev | npm |
 | dunder-proto | 1.0.1 | MIT | runtime | npm |
-| eastasianwidth | 0.2.0 | MIT | dev | npm |
 | ecdsa-sig-formatter | 1.0.11 | Apache-2.0 | runtime | npm |
 | editions | 6.22.0 | Artistic-2.0 | dev | npm |
 | ee-first | 1.1.1 | MIT | runtime | npm |
 | emoji-regex | 10.6.0 | MIT | dev | npm |
 | emoji-regex | 8.0.0 | MIT | dev | npm |
-| emoji-regex | 9.2.2 | MIT | dev | npm |
 | encodeurl | 2.0.0 | MIT | runtime | npm |
 | encoding-sniffer | 0.2.1 | MIT | dev | npm |
 | end-of-stream | 1.4.5 | MIT | dev | npm |
@@ -389,7 +384,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | fast-glob | 3.3.3 | MIT | dev | npm |
 | fast-json-stable-stringify | 2.1.0 | MIT | dev | npm |
 | fast-levenshtein | 2.0.6 | MIT | dev | npm |
-| fast-uri | 3.1.8 | BSD-3-Clause | runtime | npm |
+| fast-uri | 3.1.9 | BSD-3-Clause | runtime | npm |
 | fastq | 1.20.3 | ISC | dev | npm |
 | fdir | 6.5.0 | MIT | dev | npm |
 | fetch-blob | 3.2.0 | MIT | runtime | npm |
@@ -417,8 +412,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | get-intrinsic | 1.3.0 | MIT | runtime | npm |
 | get-proto | 1.0.1 | MIT | runtime | npm |
 | github-from-package | 0.0.0 | MIT | dev | npm |
-| glob | 10.5.0 | ISC | dev | npm |
-| glob | 13.0.6 | BlueOak-1.0.0 | dev | npm |
 | glob-parent | 5.1.2 | ISC | dev | npm |
 | glob-parent | 6.0.2 | ISC | dev | npm |
 | globals | 14.0.0 | MIT | dev | npm |
@@ -435,7 +428,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | has-tostringtag | 1.0.2 | MIT | dev | npm |
 | hasown | 2.0.4 | MIT | runtime | npm |
 | he | 1.2.0 | MIT | dev | npm |
-| hono | 4.13.8 | MIT | runtime | npm |
+| hono | 4.13.26 | MIT | runtime | npm |
 | hosted-git-info | 4.1.0 | ISC | dev | npm |
 | hosted-git-info | 7.0.2 | ISC | dev | npm |
 | html-escaper | 2.0.2 | MIT | dev | npm |
@@ -455,7 +448,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | inherits | 2.0.4 | ISC | runtime | npm |
 | ini | 1.3.8 | ISC | dev | npm |
 | ini | 7.0.0 | ISC | dev | npm |
-| ip-address | 10.7.2 | MIT | runtime | npm |
+| ip-address | 10.7.7 | MIT | runtime | npm |
 | ipaddr.js | 1.9.1 | MIT | runtime | npm |
 | is-alphabetical | 2.0.1 | MIT | dev | npm |
 | is-alphanumerical | 2.0.1 | MIT | dev | npm |
@@ -484,8 +477,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | istanbul-lib-report | 3.0.1 | BSD-3-Clause | dev | npm |
 | istanbul-reports | 3.2.0 | BSD-3-Clause | dev | npm |
 | istextorbinary | 9.5.0 | Artistic-2.0 | dev | npm |
-| jackspeak | 3.4.3 | BlueOak-1.0.0 | dev | npm |
-| jackspeak | 4.2.3 | BlueOak-1.0.0 | dev | npm |
 | jose | 6.2.12 | MIT | runtime | npm |
 | js-tokens | 4.0.0 | MIT | dev | npm |
 | json-bigint | 1.0.0 | MIT | runtime | npm |
@@ -502,7 +493,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | jszip | 3.10.1 | (MIT OR GPL-3.0-or-later) | dev | npm |
 | jwa | 2.0.1 | MIT | runtime | npm |
 | jws | 4.0.1 | MIT | runtime | npm |
-| katex | 0.16.47 | MIT | dev | npm |
+| katex | 0.18.2 | MIT | dev | npm |
 | keytar | 7.9.0 | MIT | dev | npm |
 | keyv | 4.5.4 | MIT | dev | npm |
 | leven | 3.1.0 | MIT | dev | npm |
@@ -568,9 +559,8 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | mime-types | 3.0.2 | MIT | runtime | npm |
 | mimic-function | 5.0.1 | MIT | dev | npm |
 | mimic-response | 3.1.0 | MIT | dev | npm |
-| minimatch | 10.2.3 | BlueOak-1.0.0 | dev | npm |
+| minimatch | 11.0.13 | BlueOak-1.0.0 | dev | npm |
 | minimatch | 3.1.5 | ISC | dev | npm |
-| minimatch | 9.0.9 | ISC | dev | npm |
 | minimist | 1.2.8 | MIT | dev | npm |
 | minipass | 7.1.3 | BlueOak-1.0.0 | dev | npm |
 | mkdirp-classic | 0.5.3 | MIT | dev | npm |
@@ -600,7 +590,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | p-locate | 5.0.0 | MIT | dev | npm |
 | p-map | 7.0.7 | MIT | dev | npm |
 | p-retry | 4.6.2 | MIT | runtime | npm |
-| package-json-from-dist | 1.0.1 | BlueOak-1.0.0 | dev | npm |
 | pako | 1.0.11 | (MIT AND Zlib) | dev | npm |
 | parent-module | 1.0.1 | MIT | dev | npm |
 | parse-entities | 4.0.2 | MIT | dev | npm |
@@ -612,8 +601,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | parseurl | 1.3.3 | MIT | runtime | npm |
 | path-exists | 4.0.0 | MIT | dev | npm |
 | path-key | 3.1.1 | MIT | runtime | npm |
-| path-scurry | 1.11.1 | BlueOak-1.0.0 | dev | npm |
-| path-scurry | 2.0.2 | BlueOak-1.0.0 | dev | npm |
+| path-scurry | 3.0.3 | BlueOak-1.0.0 | dev | npm |
 | path-to-regexp | 8.4.2 | MIT | runtime | npm |
 | path-type | 6.0.0 | MIT | dev | npm |
 | pend | 1.2.0 | MIT | dev | npm |
@@ -667,7 +655,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | semver | 7.7.4 | ISC | dev | npm |
 | semver | 7.8.5 | ISC | dev | npm |
 | send | 1.2.1 | MIT | runtime | npm |
-| serialize-javascript | 7.0.5 | BSD-3-Clause | dev | npm |
+| serialize-javascript | 7.1.3 | BSD-3-Clause | dev | npm |
 | serve-static | 2.2.1 | MIT | runtime | npm |
 | setimmediate | 1.0.5 | MIT | dev | npm |
 | setprototypeof | 1.2.0 | ISC | runtime | npm |
@@ -683,7 +671,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | simple-invariant | 2.0.1 | MIT | dev | npm |
 | slash | 5.1.0 | MIT | dev | npm |
 | slice-ansi | 4.0.0 | MIT | dev | npm |
-| smol-toml | 1.7.2 | BSD-3-Clause | dev | npm |
+| smol-toml | 1.9.0 | BSD-3-Clause | dev | npm |
 | source-map-generator | 2.0.6 | BSD-3-Clause | dev | npm |
 | spdx-correct | 3.2.0 | Apache-2.0 | dev | npm |
 | spdx-exceptions | 2.5.0 | CC-BY-3.0 | dev | npm |
@@ -692,7 +680,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | statuses | 2.0.2 | MIT | runtime | npm |
 | stdin-discarder | 0.2.2 | MIT | dev | npm |
 | string-width | 4.2.3 | MIT | dev | npm |
-| string-width | 5.1.2 | MIT | dev | npm |
 | string-width | 7.2.0 | MIT | dev | npm |
 | string_decoder | 1.1.1 | MIT | dev | npm |
 | string_decoder | 1.3.0 | MIT | dev | npm |
@@ -747,7 +734,6 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | workerpool | 9.3.4 | Apache-2.0 | dev | npm |
 | wrap-ansi | 6.2.0 | MIT | dev | npm |
 | wrap-ansi | 7.0.0 | MIT | dev | npm |
-| wrap-ansi | 8.1.0 | MIT | dev | npm |
 | wrappy | 1.0.2 | ISC | runtime | npm |
 | ws | 8.23.2 | MIT | runtime | npm |
 | wsl-utils | 1.0.1 | MIT | dev | npm |

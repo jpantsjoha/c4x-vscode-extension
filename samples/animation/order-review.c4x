@@ -1,0 +1,8 @@
+%%{ c4: container, animate: on }%%
+graph LR
+    Container(tulip, "TULIP", "TypeScript", "Accepts orders", $x="40", $y="60")
+    Container(billing, "Billing", "Go", "Creates invoices", $x="490", $y="60")
+    tulip -->|Sends order| "HTTPS" billing
+    billing -->|Returns invoice| "HTTPS" tulip
+    flow invoice "Invoice" $mode="loop"
+        tulip -> billing -> tulip

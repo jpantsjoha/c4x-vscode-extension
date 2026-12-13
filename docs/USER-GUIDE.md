@@ -294,6 +294,8 @@ From 1.9.0 the MCP server and the two command-line tools (`c4x render`, `c4x-lin
 
 ## Gemini-assisted commands
 
+The development build can also [use an installed CLI](CLI-GENERATION.md) for text diagrams. Run **C4X: Provider Readiness** for local availability and recent attempt outcomes. If the editor destination changes while you wait, choose **Open draft** to inspect the generated text in a new Markdown document. Compare the [invoice request and response](../samples/animation/order-review.c4x) with the [agent context lookup](../samples/animation/agent-request.c4x).
+
 Gemini features are optional and require their documented configuration. They are separate from deterministic local parsing and preview:
 
 - **C4X: Generate Diagram Here (Gemini)**;

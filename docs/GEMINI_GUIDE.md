@@ -128,21 +128,21 @@ Gemini generation reads the workspace guideline files into its guidance section,
 ### Not covered
 
 - Visual (PNG) diagrams always use Gemini.
-- Assistants outside VS Code (Claude Code, Codex and others) generate through the C4X skill and MCP tools instead; C4X does not start another vendor's command-line tool.
+- The development build also offers [generation through an installed CLI](CLI-GENERATION.md) with per-request confirmation.
 - Which plans let other extensions use which models, and how an organisation turns this route off, are still being checked on real hosts (issue #394).
 
 ---
 
 ## What a folder scan sends
 
-`C4X: Generate Diagram Here (Gemini)` reads files around the current document: up to 20 files of at most 50 KB each, a few folder levels deep depending on the diagram type, skipping tests, build output and dependencies. Whichever provider you use, two kinds of file are never sent:
+`C4X: Generate Diagram Here (Gemini)` reads files around the current document: up to 20 files of at most 50 KB each, a few folder levels deep depending on the diagram type, skipping tests, build output and dependencies. The folder scan excludes two kinds of files from source context. Explicitly selected text follows the selection rules below.
 
 - **Guideline documents** named `C4X-GENERATION-GUIDELINES.md`, `GEMINI.md` or `EXAMPLES.md`. Guidance reaches the model only through the guidance section: Gemini reads `docs/C4X-GENERATION-GUIDELINES.md` (or `GEMINI.md`) and `EXAMPLES.md` from the workspace root; the VS Code model route does so only with `c4x.ai.vscodeLm.sendWorkspaceGuidelines` on.
 - **Credentials.** Files named like credential stores are not even read: `.env` and `.env.*`, `*.env`, `.npmrc`, `.netrc`, `.pypirc`, `.pgpass`, `.git-credentials`, `id_rsa` and similar SSH keys, `credentials` files, `secrets.json`/`.yaml`/`.toml`, and `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, `*.ppk`, `*.kdbx`. Any other file is dropped if it contains a private key block or a token in a common provider format (AWS, Google, GitHub, Slack and similar API keys).
 
-Before anything is sent, C4X builds the request once and shows it in a confirmation: every file sent with its size in bytes, the guideline files used, every file left out and why, and the size of the whole request. Only that request is sent; for Gemini, a model replacement or failover resends the same request. Close the dialog to send nothing.
+For folder generation C4X shows the initial prompt inputs before sending them, including every file sent with its size in bytes, the guideline files used, every file left out and why, and the prompt size before CLI instructions or transport formatting. Model replacement and failover can resend the Gemini request. A parser error can trigger up to two repair attempts per model. A switch to a CLI requires a new confirmation. Decline to prevent that send.
 
-`C4X: Diagram from Selection` shows the same confirmation for its generation request. With Gemini, it first sends the selected text once, before the confirmation, to suggest a diagram type; the VS Code model route skips that step.
+`C4X: Diagram from Selection` shows the same confirmation for its generation request. With Gemini, it first sends the selected text once, before the confirmation, to suggest a diagram type; the VS Code model and direct installed CLI routes skip that step. A later switch from Gemini cannot recall earlier requests. The CLI route uses built-in guidance. Review selected text for secrets yourself.
 
 ---
 
