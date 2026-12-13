@@ -95,8 +95,8 @@ describe('c4x.export.includeKey in every export path (#327)', () => {
     });
 
     /** A preview panel holding a rendered export SVG, as a render leaves it. */
-    function previewWithExport(): string {
-        const view = new C4ModelBuilder().build(new C4XParser().parse(C4X), 'key').views[0];
+    function previewWithExport(source = C4X): string {
+        const view = new C4ModelBuilder().build(new C4XParser().parse(source), 'key').views[0];
         const layout = new DagreLayoutEngine().layoutSync(view, { theme: C4ModelTheme });
         const exportSvg = new SvgBuilder().build(layout, { theme: C4ModelTheme, view });
         (PreviewPanel as any).instance = {
@@ -132,11 +132,14 @@ describe('c4x.export.includeKey in every export path (#327)', () => {
 
     it('Copy SVG copies the key only when the setting is on', async () => {
         const plain = previewWithExport();
+        const animated = (await PreviewPanel.getVectorExportSvg())!.trim();
         await copySvgCommand();
         setConfigurationValueForTests('export.includeKey', true);
         await copySvgCommand();
         assert.strictEqual(clipboard.length, 2);
-        assert.strictEqual(clipboard[0], plain.trim());
+        assert.match(clipboard[0], /<animateMotion/);
+        assert.strictEqual(clipboard[0], animated);
+        assert.doesNotMatch(plain, /<animateMotion/);
         assert.ok(clipboard[1].includes(KEY));
     });
 
@@ -170,6 +173,42 @@ describe('c4x.export.includeKey in every export path (#327)', () => {
         const on = render();
         assert.ok(on.includes(KEY));
         assert.ok(!on.includes('<script'), 'labels are escaped');
+    });
+
+    it('only SVG and HTML exports play flows, with escaped names in the key', async () => {
+        const source = C4X.replace('container }', 'container, animate: on }')
+            + '\nflow visit "Visit <desk>" $color="#506CD0" u -> w';
+        previewWithExport(source);
+        setConfigurationValueForTests('export.includeKey', true);
+        mock.workspace.fs.readFile = async () => Buffer.from(MARKDOWN.replace(C4X, source));
+        mock.window.showSaveDialog = async () => ({ fsPath: '/tmp/flow.svg' });
+        await exportSvgCommand();
+        await new HtmlExporter().export({ fsPath: '/docs/shop.md' } as any);
+        await new PdfExporter().export({ fsPath: '/docs/shop.md' } as any);
+        const [svg, html, pdf] = written.map(w => Buffer.from(w.bytes).toString('utf8'));
+        for (const output of [svg, html]) {
+            assert.match(output, /<animateMotion/);
+            assert.ok(output.includes('Visit &lt;desk&gt; (loop)'));
+            assert.ok(!output.includes('<desk>'));
+        }
+        for (const output of [pdf, PreviewPanel.getCurrentSvg()!, PreviewPanel.getCurrentExportSvg()!]) {
+            assert.ok(output.includes('Customer'));
+            assert.doesNotMatch(output, /<animateMotion/);
+        }
+    });
+
+    it('animates native HTML and SVG by default, keeping imports, preview and print still', async () => {
+        const plain = previewWithExport();
+        assert.match(PreviewPanel.getCurrentExportSvg(true)!, /animateMotion/);
+        assert.strictEqual(PreviewPanel.getCurrentExportSvg(), plain);
+        (PreviewPanel as any).instance.currentExportInputs.imported = true;
+        assert.strictEqual(PreviewPanel.getCurrentExportSvg(true), plain);
+        mock.window.showSaveDialog = async () => ({ fsPath: '/tmp/default.html' });
+        await new HtmlExporter().export({ fsPath: '/docs/shop.md' } as any);
+        await new PdfExporter().export({ fsPath: '/docs/shop.md' } as any);
+        assert.match(Buffer.from(written[0].bytes).toString(), /animateMotion/);
+        assert.doesNotMatch(Buffer.from(written[1].bytes).toString(), /animateMotion/);
+        assert.doesNotMatch(c4xPlugin(new MarkdownIt()).render(MARKDOWN), /animateMotion/);
     });
 
     it('HTML export carries the key when on and not when off', async () => {

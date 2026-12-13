@@ -5,7 +5,7 @@ transitive). Most common licences: MIT 562, ISC 44, Apache-2.0 32, BSD-3-Clause 
 BlueOak-1.0.0 12. 10 package(s) carry a restrictive or unidentified licence (0 runtime, 10 dev-only,
 0 both); 1 carry a weak-copyleft licence (MPL, EPL, CDDL), listed for information. Generated on
 2026-11-18 with `python3 -I gen_deps.py --repo . --out DEPENDENCIES.md --overrides overrides.json`.
-Licences are the declared licences, read from the lockfile, installed metadata or public registry
+Updated cross-spawn and ws from the lockfile on 2026-12-13. Licences are the declared licences, read from the lockfile, installed metadata or public registry
 metadata (npm, PyPI, GitHub licence API, crates.io).
 
 - Excluded: manifests under `docs/validation/agent-skill-1.9/fixtures/` (sample inputs and fixtures,
@@ -321,7 +321,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | cors | 2.8.6 | MIT | runtime | npm |
 | create-require | 1.1.1 | MIT | dev | npm |
 | cross-keychain | 1.1.0 | MIT | dev | npm |
-| cross-spawn | 7.0.6 | MIT | runtime | npm |
+| cross-spawn | 7.1.1 | MIT | runtime | npm |
 | css-select | 5.2.2 | BSD-2-Clause | dev | npm |
 | css-what | 6.2.2 | BSD-2-Clause | dev | npm |
 | data-uri-to-buffer | 4.0.1 | MIT | runtime | npm |
@@ -749,7 +749,7 @@ metadata (npm, PyPI, GitHub licence API, crates.io).
 | wrap-ansi | 7.0.0 | MIT | dev | npm |
 | wrap-ansi | 8.1.0 | MIT | dev | npm |
 | wrappy | 1.0.2 | ISC | runtime | npm |
-| ws | 8.22.0 | MIT | runtime | npm |
+| ws | 8.23.2 | MIT | runtime | npm |
 | wsl-utils | 1.0.1 | MIT | dev | npm |
 | xml2js | 0.5.0 | MIT | dev | npm |
 | xmlbuilder | 11.0.1 | MIT | dev | npm |

@@ -35,6 +35,16 @@ code --install-extension jpantsjoha.c4x
 - **The C4 levels help a team agree.** Context, containers and components give each audience the level of detail it needs, so the team can align on one picture before it builds.
 - **The goal is value delivered.** A diagram earns its place when it helps a team ship the right system, not when it looks finished.
 
+## What's new in the development build
+
+[Follow data through a diagram](docs/USER-GUIDE.md#animate-a-data-flow)
+in Markdown preview or export an animated SVG or HTML file. A token follows each arrow by default. Use `--animate=off` for static CLI output. The visual editor, PNG and PDF stay static. On GitHub,
+embed the [committed SVG](samples/animation/automatic.svg) as an image. Raw C4X fences do not play.
+Use the [GIF](samples/animation/automatic.gif) or [MP4](samples/animation/automatic.mp4)
+for Google Slides.
+
+![Order request travelling right and confirmation travelling left](samples/animation/automatic.gif)
+
 ## What's new in 1.9.2
 
 With version 1.9.2 you can:

@@ -1,5 +1,5 @@
 /**
- * With `c4x.export.includeKey` off (the default), every export path writes
+ * With the key and animation disabled, every export path writes
  * exactly what it wrote before #327 (review round 1, P2e).
  *
  * The goldens in golden-off/ were written by this file run against
@@ -44,7 +44,7 @@ const mock = vscodeMock as any;
 const GOLDEN = path.join(__dirname, 'golden-off');
 
 const C4X = [
-    '%%{ c4: container }%%',
+    '%%{ c4: container, animate: off }%%',
     'graph TB',
     'Person(u, "Customer")',
     'System_Boundary(shop, "Shop") {',

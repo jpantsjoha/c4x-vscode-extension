@@ -33,7 +33,7 @@ import { PdfExporter } from '../../export/PdfExporter';
 import { SvgExporter } from '../../export/SvgExporter';
 import { C4XParser } from '../../parser/C4XParser';
 import { C4ModelBuilder } from '../../model/C4ModelBuilder';
-import { DagreLayoutEngine } from '../../layout/DagreLayoutEngine';
+import { DagreLayoutEngine, resolveLayoutSpacing } from '../../layout/DagreLayoutEngine';
 import { SvgBuilder } from '../../render/SvgBuilder';
 import { themeManager } from '../../themes/ThemeManager';
 import { C4ModelTheme } from '../../themes/C4ModelTheme';
@@ -329,12 +329,12 @@ describe('export: PNG, HTML and PDF (#286)', () => {
             return [...markup.matchAll(/data-id="([^"]+)"[^>]*>\s*<rect [^>]*\/>\s*<g class="element-icon" data-icon-placement="([a-z-]+)">\s*<g transform="([^"]+)"/g)]
                 .map(m => `${m[1]} ${m[2]} ${m[3]}`);
         }
-        function preview(): string {
+        function preview(animated = false): string {
             const view = new C4ModelBuilder().build(new C4XParser().parse(AWS_C4X), 'aws').views[0];
-            return new SvgBuilder().build(new DagreLayoutEngine(() => undefined).layoutSync(view, { theme: C4ModelTheme }), { theme: C4ModelTheme, view });
+            return new SvgBuilder().build(new DagreLayoutEngine(() => undefined).layoutSync(view, { theme: C4ModelTheme, spacing: resolveLayoutSpacing(animated) }), { theme: C4ModelTheme, view });
         }
-        const expected = (): string[] => {
-            const list = icons(preview());
+        const expected = (animated = false): string[] => {
+            const list = icons(preview(animated));
             // Every icon beside its node's label row: Route 53, the load balancer and the three nested nodes.
             assert.deepStrictEqual(list.map(entry => entry.split(' ').slice(0, 2).join(' ')),
                 ['dns label-row', 'lb label-row', 'asg label-row', 'ec2 label-row', 'rds label-row']);
@@ -372,7 +372,7 @@ describe('export: PNG, HTML and PDF (#286)', () => {
             mock.window.showSaveDialog = async () => ({ fsPath: '/tmp/aws.html' });
             await new HtmlExporter().export({ fsPath: '/docs/aws.md' } as any);
             assert.deepStrictEqual(errors, []);
-            assert.deepStrictEqual(icons(Buffer.from(written[0].bytes).toString('utf8')), expected());
+            assert.deepStrictEqual(icons(Buffer.from(written[0].bytes).toString('utf8')), expected(true));
         });
 
         it('PDF: the print document draws every icon where the preview does', async () => {

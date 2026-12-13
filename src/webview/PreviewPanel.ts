@@ -1,3 +1,6 @@
+import { flowKeyEntries } from '../render/KeyRenderer';
+import { readAnimationEnabled } from '../render/animationSettings';
+import { exportMotion } from '../render/flowMotion';
 import * as vscode from 'vscode';
 import { randomUUID } from 'node:crypto';
 import { C4XParseError, c4xParser } from '../parser';
@@ -283,7 +286,7 @@ export class PreviewPanel {
     /** The same diagram in the export theme (light variant); differs from currentSvg only in a dark editor. */
     private currentExportSvg: string | undefined;
     /** What the export SVG was drawn from, to redraw it with the key when c4x.export.includeKey is on (#327). */
-    private currentExportInputs: { layout: LayoutResult; theme: C4Theme; view: C4View } | undefined;
+    private currentExportInputs: { imported?: boolean; layout: LayoutResult; theme: C4Theme; view: C4View } | undefined;
     private currentLayoutSnapshot: VisualLayoutSnapshot | undefined;
     /** Tracks whether the webview has reported unsaved staged edits. */
     private hasDirtyState = false;
@@ -1725,7 +1728,7 @@ export class PreviewPanel {
             this.renderedPositionalIdentity = view ? positionalIdentityOf(view) : undefined;
             this.currentSvg = svg;
             this.currentExportSvg = exportSvg;
-            this.currentExportInputs = { layout: exportLayout, theme: exportTheme, view };
+            this.currentExportInputs = { layout: exportLayout, theme: exportTheme, view, imported: isPlantUML || isStructurizrDsl };
             this.currentLayoutSnapshot = visualLayout;
             this.lastRenderTextGrown = textGrown;
             // Refresh the anchor on every posted render: the next save, and
@@ -2899,15 +2902,37 @@ export class PreviewPanel {
     }
 
     /** The current diagram drawn in the export theme (light variant of the selected theme). */
-    public static getCurrentExportSvg(): string | undefined {
+    /** Only vector exports need a second layout. Keep it off the edit and PNG paths. */
+    public static async getVectorExportSvg(): Promise<string | undefined> {
+        const inputs = this.instance?.currentExportInputs;
+        if (!inputs || inputs.imported || !(inputs.view.animate ?? readAnimationEnabled()) || !inputs.view.relationships.length) {
+            return this.getCurrentExportSvg();
+        }
+        const { view, theme } = inputs;
+        try {
+            const spaced = await layoutBounded(view, { theme, spacing: resolveLayoutSpacing(true) });
+            if (!spaced || this.instance?.currentExportInputs !== inputs) { return undefined; }
+            return this.getCurrentExportSvg(true, spaced.layout);
+        } catch (error) {
+            // A tight deadline on a second layout must not prevent export.
+            void vscode.window.showWarningMessage('C4X is using the original spacing. ' + String(error));
+            return this.instance?.currentExportInputs === inputs ? this.getCurrentExportSvg(true) : undefined;
+        }
+    }
+
+    public static getCurrentExportSvg(allowMotion = false, vectorLayout?: LayoutResult): string | undefined {
         const instance = this.instance;
         // c4x.export.includeKey (#327) is read when the export runs, so turning it
         // on or off applies to the next export without a re-render. Off returns
         // the SVG as before, byte for byte.
-        if (instance?.currentExportInputs && instance.currentExportSvg && readExportIncludeKey()) {
-            const { layout, theme, view } = instance.currentExportInputs;
+        if (instance?.currentExportInputs && instance.currentExportSvg) {
+            const { theme, view } = instance.currentExportInputs;
+            const layout = vectorLayout ?? instance.currentExportInputs.layout;
+            const motion = allowMotion && !instance.currentExportInputs.imported ? exportMotion(view, view.animate ?? readAnimationEnabled()) : undefined;
+            const svg = motion ? svgBuilder.build(layout, { theme, view, motion }) : instance.currentExportSvg;
+            if (!readExportIncludeKey()) { return svg; }
             const entries = computeKeyEntries(layout, theme, elementStyleContextFor(layout, view, theme));
-            return appendKeyToSvg(instance.currentExportSvg, entries, theme, layout.width);
+            return appendKeyToSvg(svg, entries.concat(flowKeyEntries(motion, theme)), theme, layout.width);
         }
         return instance?.currentExportSvg ?? instance?.currentSvg;
     }

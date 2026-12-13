@@ -1,0 +1,9 @@
+%%{ c4: dynamic, animate: on }%%
+graph LR
+    Container(harness, "Harness", "Agent runtime", "Coordinates the task", $x="45", $y="45")
+    Container(mcp, "MCP server", "TypeScript", "Looks up context", $x="500", $y="45")
+    ContainerDb(store, "Context store", "SQL", "Holds project notes", $x="500", $y="300")
+    Container(model, "Model", "Inference", "Generates an answer", $x="45", $y="300")
+    harness -->|Requests context| mcp
+    mcp -->|Reads notes| store
+    store -->|Supplies evidence| model

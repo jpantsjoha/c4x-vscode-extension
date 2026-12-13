@@ -102,7 +102,7 @@ export class PngExporter {
 
         // 6. Post-save actions
         const action = await vscode.window.showInformationMessage(
-            `PNG exported to ${path.basename(saveUri.fsPath)} (${resolution.dpi} DPI)`,
+            `Static PNG exported to ${path.basename(saveUri.fsPath)} (${resolution.dpi} DPI)`,
             'Open File',
             'Show in Folder',
         );

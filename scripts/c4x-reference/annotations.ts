@@ -141,6 +141,10 @@ export const STATEMENTS: Readonly<Record<string, StatementNote>> = {
         summary: 'A comment. Runs to the end of the line. C4X comments start with `%%`; `//` and `#` are not comments.',
         form: '%% text',
     },
+    Flow: {
+        summary: 'A named flow for Markdown preview and animated SVG and HTML exports. Playback defaults on. Disable with animate: off in the directive or --animate=off.',
+        form: 'flow id "Name" $mode="loop" a -> (b & c) -> a',
+    },
     Title: {
         summary: 'A title line. Parsed and dropped: it does not appear in the drawing.',
         form: 'title Text',
@@ -303,8 +307,17 @@ export const STYLE_DIAGNOSTICS: Readonly<Record<string, { readonly summary: stri
     },
 };
 
-/** The three diagnostics the linter adds for a source that cannot be checked. Keyed by id; `trigger` must raise it. */
+const pair = '%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, "A")\nContainer(b, "B")\n';
+const connected = pair + 'a --> b\n';
+/** Model and input diagnostics. Each trigger must raise its annotated id. */
 export const OTHER_DIAGNOSTICS: Readonly<Record<string, { readonly summary: string; readonly trigger: string }>> = {
+    'C4X-L117': { summary: 'Missing flow relationship.', trigger: pair + 'flow f "F" a -> b' },
+    'C4X-L118': { summary: 'Unknown flow element.', trigger: connected + 'flow f "F" a -> c' },
+    'C4X-L119': { summary: 'Invalid flow dependency or duplicate id.', trigger: connected + 'flow f "F" $start="after:f" a -> b' },
+    'C4X-L120': { summary: 'Explicit animation without relationships.', trigger: pair },
+    'C4X-L121': { summary: 'Low token contrast.', trigger: connected + 'flow f "F" $color="#fff" a -> b' },
+    'C4X-L122': { summary: 'Static fallback above 150 automatic arrows or concurrent tokens.', trigger: connected + 'flow f "F" a -> (' + Array(151).fill('b').join(' & ') + ') -> a' },
+    'C4X-L123': { summary: 'Invalid option, branch or too many hops.', trigger: connected + 'flow f "F" $speed="instant" a -> b' },
     'C4X-SYNTAX': {
         summary: 'The source does not parse. Always an error.',
         trigger: '%%{ c4: container }%%\ngraph TB\nContainer(a, "A", "Go", "Does a thing"',

@@ -590,8 +590,10 @@ function derivedLint(): Json {
         };
     });
     const severities = [...new Set(LINT_RULES.map(r => r.defaultSeverity))];
-    requireSameKeys('the other diagnostics', [SYNTAX_RULE_ID, MODEL_RULE_ID, LIMIT_RULE_ID], Object.keys(notes.OTHER_DIAGNOSTICS));
-    const others = [SYNTAX_RULE_ID, MODEL_RULE_ID, LIMIT_RULE_ID].map(id => {
+    const diagnosticIds = [SYNTAX_RULE_ID, MODEL_RULE_ID, LIMIT_RULE_ID, 'C4X-L117', 'C4X-L118', 'C4X-L119',
+        'C4X-L120', 'C4X-L121', 'C4X-L122', 'C4X-L123'];
+    requireSameKeys('the other diagnostics', diagnosticIds, Object.keys(notes.OTHER_DIAGNOSTICS));
+    const others = diagnosticIds.map(id => {
         const note = notes.OTHER_DIAGNOSTICS[id];
         const hit = lintAll(note.trigger).find(f => f.ruleId === id);
         if (!hit) { throw new Error(`reference generator: the trigger annotated for ${id} does not raise it`); }

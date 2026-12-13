@@ -458,7 +458,7 @@
         "name": "Start"
       },
       {
-        "expression": "\"%%{\" _ \"c4:\" _ view:Identifier _ \"}%%\"",
+        "expression": "\"%%{\" _ \"c4:\" _ view:Identifier _ animate:(&\",\" \",\" _ \"animate:\" _ value:(\"on\" / \"off\") _)? \"}%%\"",
         "name": "Directive"
       },
       {
@@ -474,8 +474,16 @@
         "name": "StatementList"
       },
       {
-        "expression": "Comment / Title / ClassDef / ClassAssignment / ElementStyle / Subgraph / DeploymentNode / BoundaryBlock / ElementCall / Element / Relationship",
+        "expression": "Comment / Flow / Title / ClassDef / ClassAssignment / ElementStyle / Subgraph / DeploymentNode / BoundaryBlock / ElementCall / Element / Relationship",
         "name": "Statement"
+      },
+      {
+        "expression": "&\"flow\" \"flow\" __ id:Identifier __ name:QuotedString options:(__ \"$\" key:Identifier \"=\" value:QuotedString)* __ first:Identifier rest:(_ \"->\" _ group:FlowGroup)+",
+        "name": "Flow"
+      },
+      {
+        "expression": "\"(\" _ first:Identifier rest:(_ \"&\" _ id:Identifier)+ _ \")\" / id:Identifier",
+        "name": "FlowGroup"
       },
       {
         "expression": "\"title\" _ [^\\n]*",
@@ -786,6 +794,55 @@
         "severity": "error",
         "summary": "The source parses but exceeds an input limit (see Input limits in the C4X reference): too many elements or relationships, a text field longer than 4,096 characters, or more than 256 entries in one attribute list, tag list or elementStyle. Always an error.",
         "trigger": "%%{ c4: container }%%\ngraph TB\nContainer(a, \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"Go\", \"Does a thing\")"
+      },
+      {
+        "id": "C4X-L117",
+        "message": "No relationship for a -> b",
+        "severity": "error",
+        "summary": "Missing flow relationship.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\nflow f \"F\" a -> b"
+      },
+      {
+        "id": "C4X-L118",
+        "message": "Unknown flow element c",
+        "severity": "error",
+        "summary": "Unknown flow element.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\na --> b\nflow f \"F\" a -> c"
+      },
+      {
+        "id": "C4X-L119",
+        "message": "Cyclic flow start at f",
+        "severity": "error",
+        "summary": "Invalid flow dependency or duplicate id.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\na --> b\nflow f \"F\" $start=\"after:f\" a -> b"
+      },
+      {
+        "id": "C4X-L120",
+        "message": "Animation requested but there are no relationships.",
+        "severity": "info",
+        "summary": "Explicit animation without relationships.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\n"
+      },
+      {
+        "id": "C4X-L121",
+        "message": "Flow f colour has less than 3:1 contrast on light or dark backgrounds.",
+        "severity": "warning",
+        "summary": "Low token contrast.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\na --> b\nflow f \"F\" $color=\"#fff\" a -> b"
+      },
+      {
+        "id": "C4X-L122",
+        "message": "Over 150 simultaneous tokens. Using static flow highlights.",
+        "severity": "info",
+        "summary": "Static fallback above 150 automatic arrows or concurrent tokens.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\na --> b\nflow f \"F\" a -> (b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b & b) -> a"
+      },
+      {
+        "id": "C4X-L123",
+        "message": "Invalid flow option $speed",
+        "severity": "error",
+        "summary": "Invalid option, branch or too many hops.",
+        "trigger": "%%{ c4: container, animate: on }%%\ngraph LR\nContainer(a, \"A\")\nContainer(b, \"B\")\na --> b\nflow f \"F\" $speed=\"instant\" a -> b"
       }
     ],
     "rules": [
@@ -1197,6 +1254,11 @@
       "form": "%% text",
       "rule": "Comment",
       "summary": "A comment. Runs to the end of the line. C4X comments start with `%%`; `//` and `#` are not comments."
+    },
+    {
+      "form": "flow id \"Name\" $mode=\"loop\" a -> (b & c) -> a",
+      "rule": "Flow",
+      "summary": "A named flow for Markdown preview and animated SVG and HTML exports. Playback defaults on. Disable with animate: off in the directive or --animate=off."
     },
     {
       "form": "title Text",

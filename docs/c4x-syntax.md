@@ -650,3 +650,62 @@ graph TB
     APIServer -->|Processes payments with| PaymentGateway
     APIServer -.->|Sends emails via| EmailService
 ```
+## Animated exports (unreleased)
+
+Markdown preview, native SVG and HTML exports animate by default. Set
+`%%{ c4: container, animate: off }%%` to keep a container diagram static.
+Markdown preview and HTML export can override the source with `c4x animate=on` or
+`c4x animate=off` on the opening fence. The visual editor stays static.
+
+Named flows take priority. Otherwise dynamic views use numbered order.
+Other views illustrate arrow direction without adding step numbers.
+A token starts on the first declared arrow from a node with no incoming
+arrows, then follows the first unused arrow from each destination. At a
+dead end it starts again at another source. If there is no source left,
+it takes the earliest unused arrow. Each arrow plays once per loop.
+This order illustrates connectivity and makes no claim about timing.
+
+Show both directions with two opposing arrows. For a single arrow with a
+response described in its label, use `flow exchange "Exchange" a -> b -> a`.
+The renderer does not interpret prose. Automatic playback above 150 arrows
+falls back to static highlights in extension exports.
+
+Declare flows at the top level of any native view. A flow names an existing
+route. It never creates an arrow. The first declared forward relationship
+wins, then the first reverse relationship traced backwards. A group forks
+and rejoins at the next single element. Each arrow advances one stage.
+
+```c4x
+%%{ c4: container, animate: on }%%
+graph LR
+    Container(api, "API", "Go", "Accepts orders")
+    ContainerDb(db, "Database", "SQL", "Stores orders")
+    Container(cache, "Cache", "Redis", "Caches orders")
+    api -->|Reads orders| "SQL" db
+    api -->|Checks cache| "TCP" cache
+    flow lookup "Lookup" $color="#506CD0"
+        api -> (db & cache) -> api
+    flow response "Early response" $start="lookup:2" $mode="once"
+        cache -> api
+```
+
+Write `flow id "Name"`, optional space-separated quoted options, then
+the route. Names and ids have a 128-character limit. Give each flow a
+unique id. Avoid `after` as an id because it introduces a dependency.
+
+| Option | Values | Default |
+| --- | --- | --- |
+| `$mode` | `once`, `loop` | `loop` |
+| `$speed` | `slow` (2 s), `normal` (1 s), `fast` (0.5 s) per stage | `normal` |
+| `$dot` | `s`, `m`, `l` (radii 4, 6, 9) | `m` |
+| `$color` | `#RGB` or `#RRGGBB` | relationship stroke |
+| `$highlight` | `on`, `off` | `on` |
+| `$pause` | 0–999999 ms as digits | `1000` |
+| `$delay` | 0–999999 with suffix `ms` | `0ms` |
+| `$start` | `lookup:2` at the start of stage 2 or `after:lookup` at the first completion | parallel |
+
+Start times refer to the first cycle. Loops then repeat independently.
+The key in SVG and HTML exports identifies flows when enabled. Reduced
+motion shows highlighted paths. Above 150 potential simultaneous tokens
+(the sum of widest stages) only highlights remain. Split by flow before
+exceeding 1000 total hops, counting both legs of each branch separately.

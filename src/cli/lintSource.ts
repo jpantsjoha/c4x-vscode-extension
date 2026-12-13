@@ -106,7 +106,7 @@ export interface SourceAnalysis {
  * the diagram (`checkC4xSource`, #353) parses and builds once, through the
  * same steps and bounds as lint.
  */
-export function analyseC4xSource(text: string, options: LintOptions, lineOffset = 0): SourceAnalysis {
+export function analyseC4xSource(text: string, options: LintOptions, lineOffset = 0, animate?: boolean): SourceAnalysis {
     if (!text.trim()) {
         return { findings: [] };
     }
@@ -131,6 +131,7 @@ export function analyseC4xSource(text: string, options: LintOptions, lineOffset 
     }
     let model: C4Model;
     try {
+        if (animate !== undefined) { parsed.animate = animate; }
         model = c4ModelBuilder.build(parsed, 'lint');
     } catch (error) {
         // The builder's location is an index into the element list, not a

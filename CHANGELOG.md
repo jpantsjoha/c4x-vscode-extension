@@ -4,6 +4,15 @@ All notable changes to the "c4x" extension will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Markdown preview, native SVG and HTML exports now follow relationship arrows by default. During incomplete edits the Markdown preview can keep the last valid diagram beside the error. The visual editor stays static. Set `c4x.animation.enabled` or `c4x.animation.spacing` to customise playback. Named flows and dynamic steps take priority. Use `--animate=off` or MCP `animate: false` for the previous static output. [Release notes](docs/releases/animation.md).
+
+### Fixed
+
+- Separate overlapping labels on opposing arrows in animated diagrams.
+- Update transitive cross-spawn and ws packages to resolve the critical and high dependency audit findings.
+
 ### Changed
 
 - Docs: 'Diagrams for humans' positioning. The README opens with the new tagline, a lead paragraph, the AI features and the C4 model attribution, and gains a "Why diagrams for humans" section. The extension description and keywords (`ai`, `gemini`, `mcp`) match; the Marketplace and Open VSX listings pick them up with the next release.

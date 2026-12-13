@@ -63,6 +63,14 @@ export interface RelationshipKeyEntry {
     readonly kind: 'relationship';
     readonly label: string;
     readonly dashed: boolean;
+    readonly flowColor?: string;
+}
+
+export function flowKeyEntries(plan: import('../model/flows').FlowPlan | undefined, theme: C4Theme): RelationshipKeyEntry[] {
+    return (plan?.sequences ?? []).map(({ flow }) => ({
+        kind: 'relationship', dashed: false, flowColor: flow.options.color ?? theme.colors.relationship.stroke,
+        label: flow.name + ' (' + (flow.options.mode ?? 'loop') + ')',
+    }));
 }
 
 export type KeyEntry = ElementKeyEntry | BoundaryKeyEntry | RelationshipKeyEntry;
@@ -294,6 +302,9 @@ export function keySwatchSvg(entry: KeyEntry, theme: KeySwatchTheme, x: number, 
         const style = theme.boundary;
         const dash = style.dash === null ? '' : ' stroke-dasharray="' + style.dash + '"';
         return '<rect x="' + n(x + 1) + '" y="' + n(y + 1) + '" width="' + n(w - 2) + '" height="' + n(h - 2) + '" rx="8" ry="8" fill="none" stroke="' + style.stroke + '" stroke-width="' + style.strokeWidth + '"' + dash + ' opacity="' + style.opacity + '" />';
+    }
+    if (entry.flowColor) {
+        return '<circle cx="' + n(x + w / 2) + '" cy="' + n(y + h / 2) + '" r="6" fill="' + entry.flowColor + '"/>';
     }
     const stroke = theme.relationshipStroke;
     const midY = y + h / 2;

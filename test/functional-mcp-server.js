@@ -247,6 +247,18 @@ async function main() {
         assert.equal(rendered.content[1].type, 'resource');
         assert.equal(rendered.content[1].resource.mimeType, 'image/svg+xml');
         assert.match(rendered.content[1].resource.text, /^<\?xml[\s\S]*<\/svg>$/);
+        const plainArrows = 'graph LR\nSystem(a, "A")\nSystem(b, "B")\na --> b\nb --> a';
+        const automatic = assertResult(await client.request('tools/call', { name: 'render_c4x', arguments: { code: plainArrows } }));
+        assert.equal(automatic.content[1].resource.text.match(/<animateMotion/g).length, 2);
+        const codeWithFlow = '%%{ c4: dynamic, animate: on }%%\ngraph LR\nSystem(a, "A")\nSystem(b, "B")\na --> b\nflow f "F" b -> a';
+        for (const animate of [false, true]) {
+            const reply = assertResult(await client.request('tools/call', { name: 'render_c4x', arguments: { code: codeWithFlow, animate } }));
+            assert.equal(reply.content[1].resource.text.includes('<animateMotion'), animate);
+        }
+        for (const name of ['lint_c4x', 'validate_c4x']) {
+            const reply = assertResult(await client.request('tools/call', { name, arguments: { code: codeWithFlow + ' -> missing' } }));
+            assert.match(reply.content[0].text, /C4X-L118/);
+        }
         const notRendered = assertResult(await client.request('tools/call', { name: 'render_c4x', arguments: { code: 'graph TB\nNot[valid\n' } }));
         assert.equal(notRendered.isError, true);
         assert.equal(notRendered.content.length, 1);

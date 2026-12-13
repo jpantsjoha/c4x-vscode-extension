@@ -17,9 +17,10 @@
  * MAX_RENDER_SVG_BYTES is not returned. Never throws for bad input: every
  * outcome is a result.
  */
-import { DagreLayoutEngine, LAYOUT_SPACING_PRESETS, type LayoutSpacing } from '../layout/DagreLayoutEngine';
+import { animationSpacing, DagreLayoutEngine, LAYOUT_SPACING_PRESETS, type LayoutSpacing } from '../layout/DagreLayoutEngine';
 import type { LintOptions } from '../model/lint';
 import type { C4Element, C4View } from '../model/C4Model';
+import { exportMotion } from '../render/flowMotion';
 import { SvgBuilder } from '../render/SvgBuilder';
 import type { C4Theme } from '../themes/Theme';
 import { C4ModelTheme } from '../themes/C4ModelTheme';
@@ -69,6 +70,7 @@ export const DEFAULT_RENDER_SPACING: LayoutSpacing = LAYOUT_SPACING_PRESETS.bala
 export const DEFAULT_RENDER_EDGES_ON_TOP = true;
 
 export interface RenderOptions {
+    readonly animate?: boolean;
     /** A name from RENDER_THEMES; default DEFAULT_RENDER_THEME. */
     readonly theme?: string;
     /** 0-based index of the view to draw. A C4X source has one view, index 0. */
@@ -131,8 +133,10 @@ export function renderFinding(message: string): HeadlessFinding {
  * Exported for the equality test, which compares it with the bundles.
  */
 export function drawView(view: C4View, theme: C4Theme): string {
-    const layout = new DagreLayoutEngine().layoutSync(view, { theme, growText: true, spacing: DEFAULT_RENDER_SPACING });
-    return new SvgBuilder().build(layout, { theme, view, edgesOnTop: DEFAULT_RENDER_EDGES_ON_TOP });
+    const motion = exportMotion(view);
+    const spacing = motion ? animationSpacing(DEFAULT_RENDER_SPACING) : DEFAULT_RENDER_SPACING;
+    const layout = new DagreLayoutEngine().layoutSync(view, { theme, growText: true, spacing });
+    return new SvgBuilder().build(layout, { theme, view, motion, edgesOnTop: DEFAULT_RENDER_EDGES_ON_TOP });
 }
 
 /**
@@ -187,14 +191,14 @@ export function prepareRender(source: string, options: RenderOptions): { readonl
         return refuse({ status: 'bad-options', findings: [], theme: themeName, message: 'The view must be a whole number, 0 or more.' });
     }
 
-    const { findings, model } = analyseC4xSource(source.charCodeAt(0) === 0xfeff ? source.slice(1) : source, options.lint);
+    const { findings, model } = analyseC4xSource(source.charCodeAt(0) === 0xfeff ? source.slice(1) : source, options.lint, 0, options.animate);
     if (!model) {
         if (findings.length === 0) {
             return refuse({ status: 'empty', findings, theme: themeName, message: 'The source is empty.' });
         }
         return refuse({ status: 'invalid', findings, theme: themeName });
     }
-    if (findings.some(finding => BLOCKING_RULES.has(finding.ruleId))) {
+    if (findings.some(finding => BLOCKING_RULES.has(finding.ruleId) || /^C4X-L(?:11[789]|123)$/.test(finding.ruleId))) {
         return refuse({ status: 'invalid', findings, theme: themeName });
     }
     const view = model.views[viewIndex];

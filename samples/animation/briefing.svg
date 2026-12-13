@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="460" viewBox="0 0 770 460" role="img">
+  <rect x="0" y="0" width="770" height="460" fill="#FFFFFF" />
+  
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+      </defs>
+  
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+
+    </g>
+    <g class="nodes">
+<g class="node" data-id="harness" data-type-label="Container" >
+    <rect x="45.00" y="45.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="165.00" y="102.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Harness</text>
+    <text data-field="technology" x="165.00" y="118.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Agent runtime]</text>
+    <text data-field="description" x="165.00" y="134.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Coordinates the task</text>
+  </g>
+<g class="node" data-id="mcp" data-type-label="Container" >
+    <rect x="500.00" y="45.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="620.00" y="102.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">MCP server</text>
+    <text data-field="technology" x="620.00" y="118.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: TypeScript]</text>
+    <text data-field="description" x="620.00" y="134.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Looks up context</text>
+  </g>
+<g class="node database" data-id="store" data-type-label="Container" >
+    <path d="M 500.00 312.00 L 500.00 418.00 A 120.00 12 0 0 0 740.00 418.00 L 740.00 312.00 A 120.00 12 0 0 0 500.00 312.00 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <path d="M 500.00 312.00 A 120.00 12 0 0 1 740.00 312.00" fill="none" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="620.00" y="357.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Context store</text>
+    <text data-field="technology" x="620.00" y="373.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: SQL]</text>
+    <text data-field="description" x="620.00" y="389.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Holds project notes</text>
+  </g>
+<g class="node" data-id="model" data-type-label="Container" >
+    <rect x="45.00" y="300.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="165.00" y="357.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Model</text>
+    <text data-field="technology" x="165.00" y="373.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Inference]</text>
+    <text data-field="description" x="165.00" y="389.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Generates an answer</text>
+  </g>
+    </g>
+    <g class="edges">
+<style>@media (prefers-reduced-motion:reduce){.c4x-token{display:none}}@media (prefers-reduced-motion:no-preference){.c4x-flow-playing .c4x-flow-static{display:none}}</style><g class="c4x-flow-playing"><g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M285.00,110.00 L500.00,110.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M285.00,110.00 L500.00,110.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M285.00,110.00 L500.00,110.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Dynamic sequence · 1</title>
+<animate attributeName="opacity" begin="0ms" dur="4000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.25;1" values="1;0;0"/>
+<path d="M285.00,110.00 L500.00,110.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M285.00,110.00 L500.00,110.00" begin="0ms" dur="4000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;1" keyPoints="0;1;1"/></circle></g><text x="392.50" y="104.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">1: Requests context</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M620.00,175.00 L620.00,300.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M620.00,175.00 L620.00,300.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M620.00,175.00 L620.00,300.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Dynamic sequence · 2</title>
+<animate attributeName="opacity" begin="1000ms" dur="4000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.25;1" values="1;0;0"/>
+<path d="M620.00,175.00 L620.00,300.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M620.00,175.00 L620.00,300.00" begin="1000ms" dur="4000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;1" keyPoints="0;1;1"/></circle></g><text x="620.00" y="231.50" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">2: Reads notes</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M500.00,365.00 L285.00,365.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M500.00,365.00 L285.00,365.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M500.00,365.00 L285.00,365.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Dynamic sequence · 3</title>
+<animate attributeName="opacity" begin="2000ms" dur="4000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.25;1" values="1;0;0"/>
+<path d="M500.00,365.00 L285.00,365.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M500.00,365.00 L285.00,365.00" begin="2000ms" dur="4000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.25;1" keyPoints="0;1;1"/></circle></g><text x="392.50" y="359.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">3: Supplies evidence</text>
+  </g></g>
+    </g>
+  </g>
+</svg>

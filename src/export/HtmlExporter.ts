@@ -24,7 +24,7 @@ export class HtmlExporter {
 
         // Apply C4X plugin for diagram rendering. Exports keep diagrams at
         // intrinsic size — c4x.markdown.previewScale is preview-only (#128).
-        c4xPlugin(this.md, { applyPreviewScale: false, theme: () => themeManager.getExportTheme() });
+        c4xPlugin(this.md, { animatedExport: true, applyPreviewScale: false, theme: () => themeManager.getExportTheme() });
     }
 
     /**

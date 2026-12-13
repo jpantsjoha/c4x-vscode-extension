@@ -187,11 +187,34 @@ const FORBIDDEN_ELEMENTS = new Set(['script', 'foreignobject', 'iframe', 'object
 const URL_ATTRIBUTES = new Set(['href', 'xlink:href', 'src']);
 
 /** The structural rules every rendered SVG must satisfy, benign or hostile. */
-function assertInert(root: XmlElement, label: string): void {
+function assertInert(root: XmlElement, label: string, allowPlayback = false): void {
     assert.strictEqual(root.name, 'svg', `${label}: root element`);
     for (const element of allElements(root)) {
         const local = element.name.replace(/^.*:/, '').toLowerCase();
-        assert.ok(!FORBIDDEN_ELEMENTS.has(local), `${label}: <${element.name}> must not appear`);
+        if (allowPlayback && (element.name === 'animate' || element.name === 'animateMotion')) {
+            // Only the generated opacity envelope and local numeric path can
+            // animate. In particular no href, event timing, CSS or URL values.
+            const attrs = element.attributes;
+            const travel = element.name === 'animateMotion';
+            assert.deepStrictEqual([...attrs.keys()].sort(), [
+                'begin', 'dur', 'repeatCount', 'calcMode', 'keyTimes',
+                ...(travel ? ['path', 'keyPoints'] : ['attributeName', 'values']),
+            ].sort(), label);
+            assert.match(attrs.get('begin')!, /^\d+ms$/);
+            assert.match(attrs.get('dur')!, /^\d+ms$/);
+            assert.strictEqual(attrs.get('repeatCount'), 'indefinite');
+            assert.strictEqual(attrs.get('calcMode'), travel ? 'linear' : 'discrete');
+            assert.match(attrs.get('keyTimes')!, /^0;0\.\d+;1$/);
+            if (travel) {
+                assert.match(attrs.get('path')!, /^M[-\d., L]+$/);
+                assert.strictEqual(attrs.get('keyPoints'), '0;1;1');
+            } else {
+                assert.strictEqual(attrs.get('attributeName'), 'opacity');
+                assert.strictEqual(attrs.get('values'), '1;0;0');
+            }
+        } else {
+            assert.ok(!FORBIDDEN_ELEMENTS.has(local), `${label}: <${element.name}> must not appear`);
+        }
         if (local === 'style') {
             const css = textOf(element).toLowerCase();
             assert.ok(!/@import|expression\(|url\((?!\s*['"]?#)/.test(css), `${label}: <style> carries an external reference: ${css.slice(0, 120)}`);
@@ -496,7 +519,7 @@ describe('Security: SVG output safety through render_c4x and c4x render (#353)',
                 const svg = benignSvgs[index];
                 assert.ok(svg, `${channel} benign ${call.theme}: nothing drawn`);
                 const root = parseSvg(svg, `${channel} benign ${call.theme}`);
-                assertInert(root, `${channel} benign ${call.theme}`);
+                assertInert(root, `${channel} benign ${call.theme}`, true);
                 const merged = allowed.get(call.theme) ?? { elements: new Set(sprites.elements), attributes: new Set(sprites.attributes) };
                 const v = vocabulary(root);
                 v.elements.forEach(e => merged.elements.add(e));
@@ -512,7 +535,7 @@ describe('Security: SVG output safety through render_c4x and c4x render (#353)',
                 const svg = svgs[i];
                 if (svg === undefined) { refused.add(call.index); return; }
                 const root = parseSvg(svg, label);
-                assertInert(root, label);
+                assertInert(root, label, true);
                 const v = vocabulary(root);
                 const ok = allowed.get(call.theme)!;
                 v.elements.forEach(element => assert.ok(ok.elements.has(element), `${label}: <${element}> appears only in the hostile render`));
@@ -542,7 +565,7 @@ describe('Security: SVG output safety through render_c4x and c4x render (#353)',
                 }
                 assert.strictEqual(run.status, 0, `#${index + 1}: ${run.stderr}`);
                 assert.strictEqual(run.stdout, `${viaMcp[index]}\n`, `#${index + 1}: c4x render and render_c4x differ`);
-                assertInert(parseSvg(run.stdout, `c4x render #${index + 1}`), `c4x render #${index + 1}`);
+                assertInert(parseSvg(run.stdout, `c4x render #${index + 1}`), `c4x render #${index + 1}`, true);
                 // Findings go to standard error, escaped: no raw control or bidi character from the label.
                 // eslint-disable-next-line no-control-regex -- the test looks for raw control characters
                 assert.doesNotMatch(run.stderr, /[\u0000-\u0008\u000b-\u001f\u007f‪-‮⁦-⁩]/, `#${index + 1}: an unescaped control character on stderr`);
@@ -566,7 +589,7 @@ describe('Security: SVG output safety through render_c4x and c4x render (#353)',
         svgs.forEach((svg, index) => {
             const label = `sprites ${index * batch}-${index * batch + batch - 1}`;
             assert.ok(svg, `${label}: not drawn`);
-            assertInert(parseSvg(svg, label), label);
+            assertInert(parseSvg(svg, label), label, true);
         });
     });
 });

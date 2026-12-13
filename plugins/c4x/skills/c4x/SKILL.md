@@ -64,7 +64,7 @@ The reference holds one passing example for every view.
 ## 3. Check, in this order
 
 1. **Validate.** Call the `validate_c4x` tool with the code. It checks syntax only: it reports VALID for a duplicate id or a relationship to an unknown id. Those model errors appear only in step 2, so never declare a diagram done on `validate_c4x` alone. Without MCP, run `scripts/validate.sh <file>`; it uses `c4x-lint`. A syntax error carries a line and column: fix that line, then validate again.
-2. **Lint.** Call `lint_c4x`. Without MCP, `scripts/validate.sh` already lints. Lint findings are advice, and every rule defaults to `info`, so a command line run must pass `--max-severity info` to fail on them (the script does). Fix each finding; the message names the fix.
+2. **Lint.** Call `lint_c4x`. Without MCP, `scripts/validate.sh` already lints. Flow errors prevent rendering. For informational findings, a command line run must pass `--max-severity info` to fail on them (the script does). Fix each finding; the message names the fix.
 3. **Render.** See the next section.
 4. **Check the picture.** Look for overflowing text, crossing lines and elements piled in one corner. Shorten text first, then reorder elements or change the `graph` direction.
 
@@ -79,6 +79,25 @@ Render only a diagram the parser has accepted.
 - In VS Code with the C4X extension: run `c4x.openPreview` on the file, or `c4x.exportSvg` (also `c4x.exportPng`, `c4x.exportPdf`, `c4x.exportHtml`). Inside a Markdown file, put the diagram in a ```` ```c4x ```` fence and open the Markdown preview.
 
 Save the SVG beside the diagram, using the same path rules as the diagram itself, and state the absolute path written.
+
+### Animate a flow
+
+In builds with animation support, arrows play automatically in Markdown preview
+and SVG and HTML exports. To show a particular journey, name the route using
+the existing element IDs. For an agent harness that calls MCP, retrieves
+context and supplies it to a model, add this after the three relationships.
+
+```text
+flow answer "Answer a question" $mode="once"
+    harness -> mcp -> store -> model
+```
+
+Validate and lint again. Check every hop against the source. Run
+`c4x render --animate diagram.c4x -o demo.svg` or set MCP `animate` to true.
+Use `--animate=off` for a static copy. Split large diagrams by flow.
+For Google Slides, from a C4X repository checkout with Playwright, Chrome
+and ffmpeg, film a trusted export with `node scripts/film-flow.cjs demo.svg demo 4`.
+Check the GIF or MP4 in Present mode. The CLI itself needs no browser.
 
 ## 5. Read diagnostics
 

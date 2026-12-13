@@ -206,6 +206,13 @@ export class C4XParser {
                 });
             }
 
+            for (const flow of result.flows ?? []) {
+                if (flow.loc) {
+                    flow.range = adjustLoc(flow.loc);
+                    delete flow.loc;
+                }
+            }
+
             // Normalize c4xicons (Syntax Sugar) -> Internal Keys
             // c4xicons.aws.s3-bucket -> aws-s3-bucket
             // c4xicons.std.person -> person

@@ -5,9 +5,9 @@
  * that is equal after the snapshot normalisation.
  *
  * The extension side is computed here from the TypeScript sources on the same
- * tree, as the preview computes it (src/webview/PreviewPanel.ts, view mode:
- * parse, build, `dagreLayoutEngine.layout(view, { theme, growText: true })`,
- * `svgBuilder.build(layout, { theme, view })`, with the settings at their
+ * tree, as the export command computes it (src/webview/PreviewPanel.ts, view mode:
+ * parse, build, `dagreLayoutEngine.layout(view, { theme, growText: true, spacing: resolveLayoutSpacing(!!exportMotion(view)) })`,
+ * `svgBuilder.build(layout, { theme, view, motion: exportMotion(view) })`, with the settings at their
  * defaults). It is not compared with frozen goldens, so a renderer change
  * keeps this green once the bundles are rebuilt, and turns it red while a
  * committed bundle is stale. The bundles also carry a hash of the sources
@@ -32,7 +32,8 @@ import * as path from 'path';
 import * as esbuild from 'esbuild';
 import { c4xParser } from '../../parser/C4XParser';
 import { c4ModelBuilder } from '../../model/C4ModelBuilder';
-import { dagreLayoutEngine } from '../../layout/DagreLayoutEngine';
+import { dagreLayoutEngine, resolveLayoutSpacing } from '../../layout/DagreLayoutEngine';
+import { exportMotion } from '../../render/flowMotion';
 import { svgBuilder } from '../../render/SvgBuilder';
 import { normalizeLintOptions } from '../../model/lint';
 import { RENDER_THEMES, checkC4xSource } from '../../cli/renderSource';
@@ -87,13 +88,13 @@ function fixtureFiles(dir: string): string[] {
     }).sort();
 }
 
-/** The preview's view-mode render (PreviewPanel.ts), on the TypeScript sources. */
+/** The extension's SVG export (PreviewPanel.ts), on the TypeScript sources. */
 async function extensionRender(source: string, themeName: string): Promise<string> {
     const theme = RENDER_THEMES.get(themeName)!;
     const model = c4ModelBuilder.build(c4xParser.parse(source), 'workspace');
     const view = model.views[0];
-    const layout = await dagreLayoutEngine.layout(view, { theme, growText: true });
-    return svgBuilder.build(layout, { theme, view });
+    const layout = await dagreLayoutEngine.layout(view, { theme, growText: true, spacing: resolveLayoutSpacing(!!exportMotion(view)) });
+    return svgBuilder.build(layout, { theme, view, motion: exportMotion(view) });
 }
 
 interface RpcResponse { id: number; result?: { isError?: boolean; content: Array<{ type: string; text?: string; resource?: { mimeType: string; text: string } }> } }

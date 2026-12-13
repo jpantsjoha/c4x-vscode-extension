@@ -48,7 +48,7 @@
 
 Start
   = _ directive:Directive? _ GraphKeyword _ direction:Direction _ statements:StatementList _ {
-      const viewType = directive != null ? directive : 'system-context';
+      const viewType = directive != null ? directive.view : 'system-context';
       const elements = [];
       const relationships = [];
       const boundaries = [];
@@ -147,13 +147,16 @@ Start
         }
       }
       const result = { viewType, direction, elements, relationships, boundaries, classDefinitions };
+      if (directive && directive.animate !== null) result.animate = directive.animate === 'on';
+      const flows = statements.filter(s => s && s.type === 'flow');
+      if (flows.length) result.flows = flows;
       if (elementStyles.length > 0) result.elementStyles = elementStyles;
       return result;
     }
 
 Directive
-  = "%%{" _ "c4:" _ view:Identifier _ "}%%" {
-      return view.toLowerCase();
+  = "%%{" _ "c4:" _ view:Identifier _ animate:(&"," "," _ "animate:" _ value:("on" / "off") _ { return value; })? "}%%" {
+      return { view: view.toLowerCase(), animate };
     }
 
 GraphKeyword
@@ -176,6 +179,7 @@ StatementList
 
 Statement
   = Comment
+  / Flow
   / Title
   / ClassDef
   / ClassAssignment
@@ -186,6 +190,19 @@ Statement
   / ElementCall
   / Element
   / Relationship
+
+Flow
+  = &"flow" "flow" __ id:Identifier __ name:QuotedString options:(__ "$" key:Identifier "=" value:QuotedString { return [key, value]; })*
+    __ first:Identifier rest:(_ "->" _ group:FlowGroup { return group; })+ {
+      if (name.length > 128 || id.length > 128 || rest.length > 1000 || rest.some(g => g.length > 1000)) error("Flow exceeds name, step or branch limit");
+      if (!name.trim() || rest[rest.length - 1].length !== 1) error("A flow needs a name and a single destination");
+      if (options.length > 8 || new Set(options.map(pair => pair[0])).size !== options.length) error("Duplicate or excessive flow options");
+      return { type: "flow", id, name, options: Object.fromEntries(options), groups: [[first], ...rest], loc: location() };
+    }
+
+FlowGroup
+  = "(" _ first:Identifier rest:(_ "&" _ id:Identifier { return id; })+ _ ")" { return [first, ...rest]; }
+  / id:Identifier { return [id]; }
 
 Title
   = "title" _ [^\n]* { return { type: 'comment' }; }

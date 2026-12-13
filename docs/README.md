@@ -36,3 +36,8 @@ Version 1.9.2 is published (VS Code Marketplace and Open VSX, 2026-11-19): the C
 Open a diagram, choose **Edit C4 Diagram**, select an element and edit or move it. Inspect the staged source diff, then choose **Save Changes** or **Discard**. Existing capabilities include element metadata and identifier editing, relationship creation and editing, boundary layout, and native/sidecar persistence. Palette creation and deletion remain planned.
 
 Save important changes before closing or switching diagrams. Camera-only persistence and draft identity/migration are still being improved; the README records the current limitations.
+
+## Design and validation
+
+- [Architecture decisions](adr/README.md)
+- [Animated flow spike](validation/animation/README.md)
