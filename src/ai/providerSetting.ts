@@ -9,3 +9,7 @@ export function readGenerationProvider(): GenerationProviderId {
     const value = vscode.workspace.getConfiguration('c4x.ai').get<string>(PROVIDER_SETTING, 'gemini');
     return value === 'vscode-lm' || value === 'cli' ? value : 'gemini';
 }
+
+export function localCliAllowed(): boolean {
+    return !!vscode.workspace.isTrusted && !vscode.env.remoteName;
+}

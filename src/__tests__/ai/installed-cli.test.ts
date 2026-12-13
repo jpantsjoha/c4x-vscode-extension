@@ -2,6 +2,7 @@ import * as assert from 'node:assert/strict';
 import { promises as fs } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { classifyFailure } from '../../ai/providerDiagnostics';
 import type { CancellationToken } from 'vscode';
 import { clients, answer, completeCli, discoverClients, invocation } from '../../ai/providers/installedCli';
 
@@ -27,6 +28,11 @@ describe('installed CLI transport', () => {
             assert.throws(() => answer(id, 'secret'), /Unexpected CLI response/);
         }
     });
+    it('recognises direct and wrapped Gemini key rejection without mislabelling a retired model', () => {
+        assert.equal(classifyFailure(new Error('API key not valid. Please pass a valid API key.')), 'authentication');
+        assert.equal(classifyFailure(new Error('Failed to generate diagram: Your Gemini API key was rejected.')), 'authentication');
+        assert.equal(classifyFailure(new Error('The model is not available to your API key. It may have been retired.')), 'unavailable');
+    });
     it('cancels before spawn', async () => {
         await assert.rejects(completeCli({...clients[0], executable: '/missing'}, '', {...token, isCancellationRequested:true}), /Cancelled/);
     });
@@ -40,6 +46,29 @@ describe('installed CLI transport', () => {
         await fs.writeFile(executable, '#!' + process.execPath + '\n' + code, {mode:0o700});
         return {...clients[0], executable};
     }
+    it('accepts CRLF and a trailing event, rejecting conflicting results', () => {
+        const ok = '{"event":"result","result":{"status":"SUCCESS","response":"ok"}}';
+        assert.equal(answer('agy', ok + '\r\n{"event":"done"}\r\n'), 'ok');
+        assert.throws(() => answer('agy', ok + '\n' + ok));
+        assert.throws(() => answer('agy', ok + '\n{"event":"error"}'));
+    });
+    it('rejects a disappeared executable and disposes the cancellation listener', async () => {
+        let disposed = false;
+        await assert.rejects(completeCli({...clients[0], executable: join(dir, 'missing')}, 'hello', {
+            ...token, onCancellationRequested: () => ({dispose() { disposed = true; }}),
+        }, 500), /Codex failed/);
+        assert.ok(disposed);
+    });
+    it('cancels a running process and classifies diagnostics without returning details', async () => {
+        await assert.rejects(completeCli(await fake('setInterval(()=>{},500)'), '', {
+            ...token, onCancellationRequested: listener => {
+                const timer = setTimeout(() => listener(undefined), 100);
+                return {dispose() { clearTimeout(timer); }};
+            },
+        }, 2000), /Cancelled/);
+        await assert.rejects(completeCli(await fake('console.error("429 private-marker"); process.exitCode=1'), '', token),
+            error => error instanceof Error && /quota/.test(error.message) && !error.message.includes('private-marker'));
+    });
     it('excludes project executables, symlinks and relative paths', async () => {
         const client = await fake('');
         const bin = join(dir, 'bin');

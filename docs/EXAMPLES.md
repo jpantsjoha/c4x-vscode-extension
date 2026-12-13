@@ -22,6 +22,10 @@ All examples use the `.c4x` DSL format unless otherwise noted.
 
 ---
 
+## Development examples
+
+Open [the invoice flow](../samples/animation/order-review.c4x) and compare the two explicit arrows with [the agent request](../samples/animation/agent-request.c4x), which uses an existing relationship in reverse. The [provider walkthrough](CLI-GENERATION.md) starts with one sentence and a single request arrow.
+
 ## 1. Banking System (Standard Reference)
 
 A classic, multi-tier financial application demonstrating the core C4 model layers.

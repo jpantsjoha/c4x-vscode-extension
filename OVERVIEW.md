@@ -8,7 +8,7 @@ Architecture diagrams go stale because they live outside the repository. A diagr
 
 ## 2. What it does
 
-The development build adds an optional [installed CLI generation route](docs/CLI-GENERATION.md) for text diagrams.
+The development build adds an optional [installed CLI generation route](docs/CLI-GENERATION.md) for text diagrams. **C4X: Provider Readiness** reports local availability and recent attempts. A changed editor destination sends the result to a separate draft if the user chooses to open one.
 
 C4X stores a diagram as text (`.c4x` files, or `c4x` fences in Markdown), draws it live in VS Code, and writes drag-and-drop edits back to the same text, so the diagram is reviewed like code. A lint pass checks the diagram against the C4 review checklist, and the same parser, linter and renderer run outside the editor, so an AI assistant or a CI job can write, check and draw a diagram too.
 
@@ -21,7 +21,7 @@ Key features:
 - 1,098 cloud icons (430 AWS, 624 Azure, 44 Google Cloud).
 - C4 notation lint in the editor and as `c4x-lint` for Git hooks and CI, with SARIF output.
 - Architecture conformance: a component view exports a dependency-cruiser allow-list, so an undeclared import fails CI.
-- Diagram generation from code with Gemini, or with a chat model already in VS Code (`c4x.ai.provider`).
+- Diagram generation from code with Gemini, or with a chat model already in VS Code. The UAT build also supports choosing an installed CLI through `c4x.ai.provider`.
 - An MCP server (`validate_c4x`, `lint_c4x`, `render_c4x`), an agent skill and plugins for Claude Code, Codex, Gemini CLI and Antigravity.
 
 | Development feature | SVG and HTML | Preview, PNG and PDF |
@@ -69,7 +69,8 @@ flowchart LR
   lint --> problems["Problems panel, c4x-lint, MCP"]
   preview --> writeback["Write-back"]
   writeback --> src
-  ai["Gemini or VS Code chat model"] --> src
+  ai["Gemini API, VS Code model or installed CLI"] --> validate["Validate and request syntax repairs"]
+  validate --> src
 ```
 
 | Component | Path | Responsibility |
@@ -85,7 +86,7 @@ flowchart LR
 | Export | `src/export/`, `src/commands/` | SVG, PNG, PDF, HTML and clipboard export; theme and model commands. |
 | Diagnostics | `src/diagnostics/` | Shows parse errors and lint findings in the Problems panel. |
 | Conformance | `src/conformance/` | Turns a component view into a dependency-cruiser allow-list. |
-| AI generation | `src/ai/` | Gemini and VS Code chat-model providers, prompts, validation and repair loop. |
+| AI generation | `src/ai/` | Gemini API, VS Code chat and installed CLI routes. The CLI picker and consent live in `providers/cliFlow.ts`. Process handling lives in `providers/installedCli.ts`. |
 | Completion and hover | `src/completion/` | Completions and hover for attributes, shapes and `$code`. |
 | Markdown | `src/markdown/` | Renders `c4x` fences in the Markdown preview. |
 | Command line | `src/cli/`, `cli/` | `c4x-lint` and `c4x render`, bundled as `cli/c4x-lint.cjs` and `cli/c4x.cjs`. |

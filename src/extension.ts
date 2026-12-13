@@ -79,6 +79,10 @@ export function activate(context: vscode.ExtensionContext) {
       vscode.window.showInformationMessage('C4X: Gemini API key removed. You will be prompted next time you use an AI command.');
       return true;
     }),
+    vscode.commands.registerCommand('c4x.ai.readiness', async () => {
+      const { showReadiness } = await import('./ai/providers/readiness');
+      await showReadiness(context);
+    }),
     vscode.commands.registerCommand('c4x.selectModel', async () => {
       const chosen = await selectModelCommand(() => generateDiagramCommand.discoverModels(), 'text');
       if (chosen) {

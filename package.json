@@ -96,6 +96,11 @@
         "category": "C4X"
       },
       {
+        "command": "c4x.ai.readiness",
+        "title": "C4X: Provider Readiness",
+        "category": "C4X"
+      },
+      {
         "command": "c4x.selectModel",
         "title": "C4X: Select AI Model",
         "category": "C4X"

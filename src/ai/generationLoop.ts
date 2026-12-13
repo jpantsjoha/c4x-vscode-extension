@@ -1,3 +1,4 @@
+import { classifyFailure, recordAttempt } from './providerDiagnostics';
 // The provider-neutral generation loop (#393).
 //
 // Every generation route — Gemini with the user's key, and any other provider —
@@ -99,7 +100,8 @@ export async function runRepairLoop(
     attempt: number,
     maxRetries: number,
     parser: C4XParser,
-    progress?: vscode.Progress<{ message?: string }>
+    progress?: vscode.Progress<{ message?: string }>,
+    validate?: (source: string, parsed: ParseResult) => void,
 ): Promise<string> {
     const isRetry = attempt > 1;
     const statusMsg = isRetry
@@ -111,7 +113,13 @@ export async function runRepairLoop(
 
     // Rejects when the request fails, like a blocked Gemini answer; '' for an
     // empty one, which the validation below turns into a self-correction pass.
-    const rawText = await complete(currentPrompt);
+    let rawText: string;
+    try {
+        rawText = await complete(currentPrompt);
+    } catch (error) {
+        recordAttempt(modelName, attempt, classifyFailure(error));
+        throw error;
+    }
 
     // Log raw response for debugging
     console.log(`[SyntaxValidator] Raw Response (${rawText.length} chars)`);
@@ -128,17 +136,19 @@ export async function runRepairLoop(
         const parsed = parser.parse(cleanedText);
         const shapeProblem = unknownShapeProblem(parsed);
         if (shapeProblem && attempt < maxRetries) { throw new Error(shapeProblem); }
+        validate?.(cleanedText, parsed);
+        recordAttempt(modelName, attempt, 'validated');
         return cleanedText; // Valid! (an unknown shape on the last attempt is a lint warning, not a failure)
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (validationError: any) {
-        console.warn(`Validation failed for ${modelName}: ${validationError.message}`);
+        recordAttempt(modelName, attempt, 'invalid');
 
         if (attempt < maxRetries) {
             progress?.report({ message: "Syntax Error Detected. Applying Fix..." });
             console.log(`Re-prompting ${modelName} for fix...`);
 
             const fixPrompt = buildFixPrompt(rawText, validationError.message);
-            return runRepairLoop(complete, modelName, fixPrompt, attempt + 1, maxRetries, parser, progress);
+            return runRepairLoop(complete, modelName, fixPrompt, attempt + 1, maxRetries, parser, progress, validate);
         }
 
         // If retries exhausted, throw validation error to trigger fallback mechanism

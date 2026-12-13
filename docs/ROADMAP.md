@@ -8,6 +8,16 @@ The change to export defaults needs release approval. The visual editor stays
 static. Revisit playback controls, suffix steps, generator prompts, trails
 and supported filming in January. See the [migration notes](releases/animation.md).
 
+## Installed CLI generation under evaluation
+
+[PR #32](https://github.com/jpantsjoha/c4x-vscode-extension/pull/32) is a separate UAT candidate with no release assigned. The [runbook](CLI-GENERATION.md) records the available client presets. Confirm authenticated Claude and Kimi generation and the Gemini CLI account path before claiming subscription coverage. Repeat on Windows and Linux before claiming platform parity.
+
+The candidate includes a local readiness view, a compatibility matrix and recovery for edits made while a request is pending. Validate an organisation-approved account under its actual permissions and quotas before claiming enterprise compatibility. No central policy service is planned for this release.
+
+A future **Suggest a flow** action could help a reviewer trace one use case through a large diagram. Start with a selected relationship, show a proposed named path and flag ambiguous branches. Require the reviewer to accept a source diff before saving. Evaluate whether this reduces review time and direction errors compared with following the existing arrows. No release is assigned.
+
+CLI presets leave [Gemini API reasoning controls](https://github.com/jpantsjoha/c4x-vscode-extension/issues/12) and [direct Vertex integration](https://github.com/jpantsjoha/c4x-vscode-extension/issues/16) open. Keep batch and caching proposals separate until consent and retention are defined for them.
+
 ## 1.7.0 — released
 
 Shipped 2026-09-07 to the VS Code Marketplace and Open VSX. It combines runtime Gemini model discovery and healing with visual-editor reliability improvements: authored boundary positions and minimum sizes are preserved, enclosing boundaries update during drag and revert, client and host edge routing stay aligned, direct model-setting changes take effect, and draft entries that cannot be restored are reported.

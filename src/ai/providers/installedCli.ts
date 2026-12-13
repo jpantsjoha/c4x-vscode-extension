@@ -1,3 +1,4 @@
+import { classifyFailure, ProviderFailure } from '../providerDiagnostics';
 // Local, non-interactive text generation only. Never spawn a shell or put a prompt in argv.
 import { spawn } from 'node:child_process';
 import { constants, promises as fs } from 'node:fs';
@@ -14,6 +15,9 @@ export const clients = [
 ] as const;
 
 export type Client = typeof clients[number];
+export function presetLabel(client: Client): string {
+    return client.model + (['claude', 'kimi', 'gemini'].includes(client.id) ? ' · experimental' : '');
+}
 export type Installed = Client & { executable: string };
 
 function inside(root: string, file: string): boolean {
@@ -69,14 +73,29 @@ export function invocation(id: Client['id'], prompt: string) {
     }
 }
 
+// A final usage event is allowed, but a second result or error is ambiguous.
+function agyResult(stdout: string) {
+    const events = stdout.trim().split(/\r?\n/).map(line => JSON.parse(line));
+    const results = events.filter(event => event.event === 'result');
+    if (results.length !== 1 || events.some(event => event.event === 'error')) {
+        throw new Error('Invalid event stream');
+    }
+    return results[0];
+}
+
 export function answer(id: Client['id'], stdout: string): string {
+    if (!stdout.trim()) { throw new ProviderFailure('invalid'); }
     if (id === 'codex' || id === 'kimi') { return stdout.trim(); }
     try {
-        const data = JSON.parse(id === 'agy' ? stdout.trim().split('\n').pop()! : stdout);
+        const data = id === 'agy' ? agyResult(stdout) : JSON.parse(stdout);
+        if (data.error || data.is_error || (id === 'agy' && data.result.status !== 'SUCCESS')) {
+            throw new ProviderFailure(classifyFailure(JSON.stringify(data)));
+        }
         const result = id === 'agy' ? data.result?.response : id === 'claude' ? data.result : data.response;
-        if (typeof result === 'string' && !data.error && !data.is_error &&
-            (id !== 'agy' || (data.event === 'result' && data.result.status === 'SUCCESS'))) { return result; }
-    } catch { /* Never expose logs or model output in provider failures. */ }
+        if (typeof result === 'string') { return result; }
+    } catch (error) {
+        if (error instanceof ProviderFailure && error.kind !== 'failed') { throw error; }
+    }
     throw new Error('Unexpected CLI response. Check the CLI version and sign-in.');
 }
 
@@ -101,7 +120,12 @@ export async function completeCli(client: Installed, prompt: string, token: Canc
         if (token.isCancellationRequested) { throw new Error('Cancelled'); }
         const output = await new Promise<string>((resolve, reject) => {
             const failure = new Error(client.name + ' failed. Check its login, model access, quota and CLI version in a terminal.');
-            const child = spawn(client.executable, args, { cwd, env, detached: process.platform !== 'win32', shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'ignore'] });
+            const child = spawn(client.executable, args, { cwd, env, detached: process.platform !== 'win32', shell: false, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+            // Drain diagnostics but retain only a bounded prefix for local classification.
+            let diagnostic = '';
+            child.stderr.on('data', (chunk: Buffer) => {
+                if (diagnostic.length < 4096) { diagnostic += chunk.toString('utf8').slice(0, 4096 - diagnostic.length); }
+            });
             let size = 0;
             const chunks: Buffer[] = [];
             let stopped: string | undefined;
@@ -111,6 +135,7 @@ export async function completeCli(client: Installed, prompt: string, token: Canc
                 if (child.pid && process.platform !== 'win32') {
                     try { process.kill(-child.pid, 'SIGKILL'); } catch { /* Already exited. */ }
                 } else { child.kill('SIGKILL'); }
+                child.stderr.destroy();
                 child.stdout.destroy();
                 child.stdin.destroy();
             };
@@ -127,7 +152,10 @@ export async function completeCli(client: Installed, prompt: string, token: Canc
                 clearTimeout(timer);
                 cancel.dispose();
                 if (stopped) { reject(new Error(stopped)); }
-                else if (code !== 0) { reject(failure); }
+                else if (code !== 0) {
+                    const kind = classifyFailure(diagnostic + '\n' + Buffer.concat(chunks).toString('utf8', 0, 4096));
+                    reject(kind === 'failed' ? failure : new ProviderFailure(kind));
+                }
                 else { resolve(Buffer.concat(chunks).toString('utf8')); }
             });
             child.stdin.end(input);

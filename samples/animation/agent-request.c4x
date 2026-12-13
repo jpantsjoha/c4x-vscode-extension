@@ -1,0 +1,13 @@
+%%{ c4: container, animate: on }%%
+graph LR
+    Container(harness, "Agent harness", "TypeScript", "Plans a request")
+    Container(mcp, "MCP server", "Node.js", "Resolves context")
+    ContainerDb(store, "Context store", "PostgreSQL", "Holds approved passages")
+    Container(model, "Model gateway", "Python", "Generates a draft")
+    harness -->|Requests context| "MCP" mcp
+    mcp -->|Reads passages| "SQL" store
+    mcp -->|Returns passages| "MCP" harness
+    harness -->|Sends prompt| "HTTPS" model
+    model -->|Returns draft| "HTTPS" harness
+    flow draft "Draft with context" $mode="once"
+        harness -> mcp -> store -> mcp -> harness -> model -> harness

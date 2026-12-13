@@ -6,7 +6,8 @@ All notable changes to the "c4x" extension will be documented in this file.
 
 ### Added
 
-- Choose an [installed CLI](docs/CLI-GENERATION.md) for text generation or approve a one-time fallback when Gemini is unavailable.
+- Choose an [installed CLI](docs/CLI-GENERATION.md) for text generation or approve a one-time fallback when Gemini is unavailable. **C4X: Provider Readiness** shows local inventory and recent attempts without contacting a provider.
+- When the document or selection changes during generation, C4X offers a separate draft. Failures retain a recovery hint even if a later attempt succeeds.
 
 - Markdown preview, native SVG and HTML exports now follow relationship arrows by default. During incomplete edits the Markdown preview can keep the last valid diagram beside the error. The visual editor stays static. Set `c4x.animation.enabled` or `c4x.animation.spacing` to customise playback. Named flows and dynamic steps take priority. Use `--animate=off` or MCP `animate: false` for the previous static output. [Release notes](docs/releases/animation.md).
 

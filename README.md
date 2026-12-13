@@ -7,6 +7,7 @@
 **AI features:**
 
 - **Gemini generation** — draft a C4 model from the surrounding code with your own Gemini key, or with a chat model already in VS Code such as GitHub Copilot's.
+- **Installed CLI generation (UAT)** — [choose a local client](docs/CLI-GENERATION.md) and confirm the files before requesting a draft.
 - **Assistant skills for Claude Code, Codex, Gemini CLI and Antigravity** — the c4x skill and plugins let a coding assistant write C4X ([install](#install-for-an-ai-coding-assistant)).
 - **The MCP validator** — the C4X MCP server checks, lints and renders a diagram (`validate_c4x`, `lint_c4x`, `render_c4x`).
 - **Lint, export and offline preview** — C4 notation checks in the Problems panel, SVG and PNG export, and a preview that renders on your machine with no network call.
@@ -37,7 +38,13 @@ code --install-extension jpantsjoha.c4x
 
 ## What's new in the development build
 
-Generate C4X text with [an installed CLI](docs/CLI-GENERATION.md). Choose a client per request or use it when Gemini is unavailable.
+**Who sends the order, and who returns the invoice?** Open the [invoice example](samples/animation/order-review.c4x) to follow the request and response in the preview. The source on the left is what your team reviews in Git.
+
+![C4X in VS Code showing the invoice flow source beside the two directions of traffic](assets/marketplace/screenshots/invoice-flow.png)
+
+**Draft a diagram with an account you already use.** In the UAT build, run **C4X: Provider Readiness** to see which clients the editor can find. Choose [an installed CLI](docs/CLI-GENERATION.md) to draft C4X text from a selection or folder. If your organisation permits it, you can use a client signed in to your work account. Check your plan, data policy and charges before sending code.
+
+Gemini remains the default. If the key is missing or generation fails, you can approve a one-time switch. If you edit the document while waiting, choose **Open draft** to review the answer separately.
 
 [Follow data through a diagram](docs/USER-GUIDE.md#animate-a-data-flow)
 in Markdown preview or export an animated SVG or HTML file. A token follows each arrow by default. Use `--animate=off` for static CLI output. The visual editor, PNG and PDF stay static. On GitHub,
@@ -162,6 +169,7 @@ Architecture diagrams rot because they live outside the repository. Three roles 
 | Completion and snippets for `$shape`, the other attributes and `elementStyle` keys | Live (1.9.2) |
 | MCP `render_c4x`, `c4x render`, the c4x skill and plugins for AI assistants | Live (1.9.2) |
 | Gemini-free generation with a VS Code chat model (`c4x.ai.provider`) | Live (1.9.2) |
+| [Installed CLI text generation](docs/CLI-GENERATION.md) and one-time Gemini fallback | Draft UAT in [PR #32](https://github.com/jpantsjoha/c4x-vscode-extension/pull/32). Account and platform checks remain open. |
 | ArchUnit export | Planned (1.11.0) |
 | Cross-file C1 to C2 navigation, organisation icon packs | Planned (1.12.0) |
 

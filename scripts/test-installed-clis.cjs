@@ -9,6 +9,7 @@ Module._resolveFilename = function (name, ...args) {
 const { clients, discoverClients, completeCli } = require('../src/ai/providers/installedCli');
 const { buildOutgoingRequest } = require('../src/ai/outgoingRequest');
 const { runRepairLoop, ATTEMPTS_PER_MODEL } = require('../src/ai/generationLoop');
+const { c4ModelBuilder } = require('../src/model/C4ModelBuilder');
 const { c4xParser } = require('../src/parser/C4XParser');
 const { checkC4xSource } = require('../src/cli/renderSource');
 
@@ -30,8 +31,11 @@ async function main(ids) {
             if (!client) throw new Error('CLI missing');
             const text = await runRepairLoop(p => completeCli(client, p, token), id, outgoing.prompt, 1, ATTEMPTS_PER_MODEL, c4xParser);
             const result = checkC4xSource(text, { lint: {} });
-            if (!result.svg?.includes('<animateMotion') || !/tulip/i.test(result.svg) || !/billing/i.test(result.svg)) {
-                throw new Error('Missing example labels or animated relationship');
+            const view = c4ModelBuilder.build(c4xParser.parse(text), 'probe').views[0];
+            const label = id => view.elements.find(element => element.id === id)?.label ?? '';
+            const directed = view?.relationships.some(edge => /tulip/i.test(label(edge.from)) && /billing/i.test(label(edge.to)));
+            if (!result.svg?.includes('<animateMotion') || !directed) {
+                throw new Error('Expected an animated TULIP to Billing relationship');
             }
             console.log('PASS', id, client.model, Buffer.byteLength(result.svg), 'SVG bytes');
         } catch (error) {

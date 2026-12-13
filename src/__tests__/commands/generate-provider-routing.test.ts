@@ -197,6 +197,90 @@ describe('generation provider routing (#392)', () => {
                 delete mock.workspace.isTrusted;
                 delete mock.env;
             });
+            for (const change of ['edit', 'cursor', 'close', 'refuse', 'throw']) {
+                it('offers a separate draft on ' + change, async () => {
+                    const target = editor();
+                    const doc = Object.assign(target.document, { version: 1, isClosed: false });
+                    let draft = '';
+                    let calls = 0;
+                    target.insertSnippet = async () => {
+                        calls++;
+                        if (change === 'throw') { throw new Error('editor closed'); }
+                        return false;
+                    };
+                    mock.window.showWarningMessage = async () => 'Open draft';
+                    const previous = mock.workspace.openTextDocument;
+                    mock.workspace.openTextDocument = async ({content}: {content: string}) => { draft = content; return doc; };
+                    mock.window.showTextDocument = async () => undefined;
+                    transport.completeCli = async () => {
+                        if (change === 'edit') { doc.version++; }
+                        if (change === 'close') { doc.isClosed = true; }
+                        if (change === 'cursor') { target.selection = {...target.selection, end: 'moved'}; }
+                        return 'graph LR\nSystem(a, "Shop")';
+                    };
+                    try {
+                        await command().generateFromMarkdown(target as never);
+                        assert.strictEqual(calls, ['refuse','throw'].includes(change) ? 1 : 0);
+                        assert.ok(draft.includes('System(a, "Shop")'));
+                    } finally {
+                        mock.workspace.openTextDocument = previous;
+                    }
+                });
+            }
+
+            it('reports a safe Gemini failure before offering a switch and honours refusal', async () => {
+                vscodeMock.setConfigurationValueForTests('provider', 'gemini');
+                const instance = command();
+                Reflect.get(instance, 'geminiService').generateDiagramFromPrompt = async () => { throw new Error('429 private-marker'); };
+                answer(GEMINI_CONFIRM_BUTTON);
+                let warning = '';
+                mock.window.showWarningMessage = async (message: string) => { warning = message; };
+                await instance.generateFromMarkdown(editor() as never);
+                assert.match(warning, /quota/);
+                assert.ok(!warning.includes('private-marker'));
+                assert.deepStrictEqual(prompts, []);
+                assert.deepStrictEqual(inserted, []);
+            });
+
+            it('preserves distinct failures and intermediate invalid replies in a bounded session history', async () => {
+                const {recentAttempts, clearAttempts, recordAttempt} = await import('../../ai/providerDiagnostics');
+                clearAttempts();
+                for (const reason of ['CLI timed out.', 'CLI response too large.', 'authentication failed', '429 quota']) {
+                    transport.completeCli = async () => { throw new Error(reason + ' private-marker'); };
+                    await command().generateFromMarkdown(editor() as never);
+                }
+                assert.deepStrictEqual(recentAttempts().map(a => a.result), ['quota','authentication','oversized','timeout']);
+                assert.ok(!JSON.stringify(recentAttempts()).includes('private-marker'));
+                assert.deepStrictEqual(inserted, []);
+                let attempts = 0;
+                transport.completeCli = async () => ++attempts === 1 ? 'graph LR' : 'graph LR\nSystem(a, "Shop")';
+                await command().generateFromMarkdown(editor() as never);
+                assert.deepStrictEqual(recentAttempts().slice(0,2).map(a => [a.attempt, a.result]), [[2,'validated'],[1,'invalid']]);
+                for (let i=0; i<30; i++) { recordAttempt('test', i, 'failed'); }
+                assert.strictEqual(recentAttempts().length,20);
+                clearAttempts();
+            });
+
+            it('shows passive inventory and clears history without running a client', async () => {
+                const {showReadiness} = await import('../../ai/providers/readiness');
+                const {recentAttempts, recordAttempt} = await import('../../ai/providerDiagnostics');
+                recordAttempt('example', 1, 'quota');
+                mock.QuickPickItemKind = { Separator: -1 };
+                let list = '';
+                mock.window.showQuickPick = async (items: {label:string}[]) => {
+                    list = JSON.stringify(items);
+                    return items.find(i => i.label.includes('Clear session'));
+                };
+                try {
+                    await showReadiness(fakeContext() as never);
+                    assert.match(list, /Executable found/);
+                    assert.match(list, /Not detected/);
+                    assert.match(list, /quota/);
+                    assert.deepStrictEqual(recentAttempts(), []);
+                    assert.deepStrictEqual(prompts, []);
+                } finally { delete mock.QuickPickItemKind; }
+            });
+
             it('sends only disclosed files to the selected CLI without checking Gemini', async () => {
                 await command().generateFromMarkdown(editor() as never);
                 assert.strictEqual(readyChecks, 0);

@@ -1,3 +1,4 @@
+import { classifyFailure } from './providerDiagnostics';
 // Smart model fallback / elevation logic for the C4X AI Agent.
 //
 // Independently testable — no VS Code UI dependencies beyond progress reporting.
@@ -80,14 +81,14 @@ export async function generateWithFallback(
             const healedName = healed?.model;
             if (healedName && healedName !== primaryModelName) {
                 progress?.report({ message: `"${primaryModelName}" is unavailable. Trying ${healedName}...` });
-                console.warn(`[FallbackStrategy] "${primaryModelName}" is unavailable: ${error.message}. Healed to "${healedName}".`);
+                console.warn(`[FallbackStrategy] "${primaryModelName}" is unavailable: ${classifyFailure(error)}. Healed to "${healedName}".`);
                 try {
                     const result = await executeWithRetry(client, healedName, prompt, 1, maxRetries, parser, progress);
                     options.onHealedModelServed?.(primaryModelName, healedName);
                     return result;
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 } catch (healedError: any) {
-                    console.error(`[FallbackStrategy] Healed "${healedName}" also failed: ${healedError.message}`);
+                    console.error(`[FallbackStrategy] Healed "${healedName}" also failed: ${classifyFailure(healedError)}`);
                     failed.push({ model: healedName, error: healedError });
                 }
             }
@@ -102,13 +103,13 @@ export async function generateWithFallback(
 
         if (primaryModelName !== fallbackModelName) {
             progress?.report({ message: `Model failed. Trying ${fallbackModelName}...` });
-            console.warn(`[FallbackStrategy] "${primaryModelName}" failed: ${error.message}. Falling back to "${fallbackModelName}".`);
+            console.warn(`[FallbackStrategy] "${primaryModelName}" failed: ${classifyFailure(error)}. Falling back to "${fallbackModelName}".`);
 
             try {
                 return await executeWithRetry(client, fallbackModelName, prompt, 1, maxRetries, parser, progress);
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
             } catch (fallbackError: any) {
-                console.error(`[FallbackStrategy] Fallback "${fallbackModelName}" also failed: ${fallbackError.message}`);
+                console.error(`[FallbackStrategy] Fallback "${fallbackModelName}" also failed: ${classifyFailure(fallbackError)}`);
                 // The failover's own cause leads; the earlier failures follow
                 // as context. This used to report the primary's error alone,
                 // so a withdrawn failover read as a primary-model problem and
