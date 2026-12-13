@@ -37,6 +37,8 @@ code --install-extension jpantsjoha.c4x
 
 ## What's new in the development build
 
+Generate C4X text with [an installed CLI](docs/CLI-GENERATION.md). Choose a client per request or use it when Gemini is unavailable.
+
 [Follow data through a diagram](docs/USER-GUIDE.md#animate-a-data-flow)
 in Markdown preview or export an animated SVG or HTML file. A token follows each arrow by default. Use `--animate=off` for static CLI output. The visual editor, PNG and PDF stay static. On GitHub,
 embed the [committed SVG](samples/animation/automatic.svg) as an image. Raw C4X fences do not play.

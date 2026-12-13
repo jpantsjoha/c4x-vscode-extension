@@ -18,7 +18,7 @@ import * as vscode from 'vscode';
  */
 export async function promptForApiKey(context: vscode.ExtensionContext): Promise<string | undefined> {
     const key = await vscode.window.showInputBox({
-        placeHolder: 'Paste your Google Gemini API Key here (starts with AIza...)',
+        placeHolder: 'Paste your Google Gemini API Key here',
         prompt: 'Enter API Key to enable C4X AI Architect',
         password: true,
         ignoreFocusOut: true
@@ -38,12 +38,17 @@ export async function promptForApiKey(context: vscode.ExtensionContext): Promise
  * obtain or enter one.  Returns the key if the user completes the
  * flow, or `undefined` if they cancel.
  */
-export async function ensureApiKey(context: vscode.ExtensionContext): Promise<string | undefined> {
+export async function ensureApiKey(context: vscode.ExtensionContext, useCli?: () => Promise<void>): Promise<string | undefined> {
     const choice = await vscode.window.showWarningMessage(
         'Gemini API Key is missing. Connect to Google Gemini to proceed.',
         'Get Free Key',
-        'Enter Key'
+        'Enter Key',
+        ...(useCli ? ['Use installed CLI'] : [])
     );
+    if (choice === 'Use installed CLI' && useCli) {
+        await useCli();
+        return undefined;
+    }
 
     if (choice === 'Get Free Key') {
         vscode.env.openExternal(vscode.Uri.parse('https://aistudio.google.com/app/apikey'));

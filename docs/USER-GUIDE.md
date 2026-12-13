@@ -294,6 +294,8 @@ From 1.9.0 the MCP server and the two command-line tools (`c4x render`, `c4x-lin
 
 ## Gemini-assisted commands
 
+The development build can also [use an installed CLI](CLI-GENERATION.md) for text diagrams.
+
 Gemini features are optional and require their documented configuration. They are separate from deterministic local parsing and preview:
 
 - **C4X: Generate Diagram Here (Gemini)**;

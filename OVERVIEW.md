@@ -8,6 +8,8 @@ Architecture diagrams go stale because they live outside the repository. A diagr
 
 ## 2. What it does
 
+The development build adds an optional [installed CLI generation route](docs/CLI-GENERATION.md) for text diagrams.
+
 C4X stores a diagram as text (`.c4x` files, or `c4x` fences in Markdown), draws it live in VS Code, and writes drag-and-drop edits back to the same text, so the diagram is reviewed like code. A lint pass checks the diagram against the C4 review checklist, and the same parser, linter and renderer run outside the editor, so an AI assistant or a CI job can write, check and draw a diagram too.
 
 Key features:

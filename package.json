@@ -340,15 +340,17 @@
           "type": "string",
           "enum": [
             "gemini",
-            "vscode-lm"
+            "vscode-lm",
+            "cli"
           ],
           "default": "gemini",
           "scope": "application",
           "enumDescriptions": [
             "Gemini with your own API key, stored in VS Code's encrypted storage and asked for when none is set. Unchanged from earlier versions.",
-            "A chat model you already have in VS Code (for example through GitHub Copilot), through the VS Code Language Model API. No API key. Needs VS Code 1.91 or later. C4X asks you to confirm the model and shows what will be sent before every generation; VS Code may ask you to allow C4X to use the model."
+            "A chat model you already have in VS Code (for example through GitHub Copilot), through the VS Code Language Model API. No API key. Needs VS Code 1.91 or later. C4X asks you to confirm the model and shows what will be sent before every generation; VS Code may ask you to allow C4X to use the model.",
+            "Choose an installed CLI per request in a trusted local workspace. Its account, tool permissions, retention and billing apply."
           ],
-          "markdownDescription": "Which AI provider generates diagrams from code or a selection.\n\n- `gemini` (default): your Gemini API key.\n- `vscode-lm`: a chat model VS Code already offers you, with no key. Run **C4X: Select AI Model** to choose one. Requests count against your plan with that model's provider.\n\nC4X never switches between providers on its own. Visual (PNG) diagrams always use Gemini. Set in user settings only: a workspace cannot change it."
+          "markdownDescription": "Which AI provider generates diagrams from code or a selection.\n\n- `gemini` (default): your Gemini API key.\n- `vscode-lm`: a chat model VS Code already offers you, with no key. Run **C4X: Select AI Model** to choose one. Requests count against your plan with that model's provider.\n\n- `cli`: choose Codex, Claude Code, Antigravity CLI, Gemini CLI or Kimi Code at generation time.\n\nIf no key is set or Gemini text generation fails, C4X offers a one-time CLI fallback. Switching requires confirmation. Visual (PNG) diagrams always use Gemini. Set in user settings only: a workspace cannot change it."
         },
         "c4x.ai.vscodeLm.model": {
           "type": "string",

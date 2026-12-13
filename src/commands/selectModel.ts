@@ -78,6 +78,10 @@ export async function selectModelCommand(
     // model: list what VS Code offers (and re-list when that changes) instead of
     // asking Gemini. The provider's code loads only on this path. Image models
     // are Gemini's alone.
+    if (kind === 'text' && readGenerationProvider() === 'cli') {
+        void vscode.window.showInformationMessage('C4X: choose an installed CLI and its model preset when generating a diagram.');
+        return undefined;
+    }
     if (kind === 'text' && readGenerationProvider() === 'vscode-lm') {
         const { selectLanguageModel, vscodeLanguageModelUi } = await import('../ai/providers/vscodeLanguageModelFlow');
         const host = vscode as unknown as import('../ai/providers/vscodeLanguageModel').LanguageModelHost;

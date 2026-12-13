@@ -64,15 +64,16 @@ export class GenerateDiagramCommand {
 
         // `c4x.ai.provider` = `vscode-lm`: a VS Code chat model, no key. The
         // provider's code is loaded here, on first use, never at activation.
-        if (readGenerationProvider() === 'vscode-lm') {
-            await this.runLanguageModelGeneration(editor, mode);
+        const provider = readGenerationProvider();
+        if (provider !== 'gemini') {
+            await this.runLanguageModelGeneration(editor, mode, provider);
             return;
         }
 
         // Check if verified
         const isReady = await this.geminiService.checkReady();
         if (!isReady) {
-            const key = await ensureApiKey(this.context);
+            const key = await ensureApiKey(this.context, () => this.runLanguageModelGeneration(editor, mode, 'cli'));
             if (!key) { return; }
             await this.geminiService.saveKey(key);
             vscode.window.showInformationMessage('Gemini connected successfully!');
@@ -165,7 +166,19 @@ export class GenerateDiagramCommand {
 
                 progress.report({ message: 'Consulting Gemini Architect...' });
 
-                const diagramCode = await this.geminiService.generateDiagramFromPrompt(outgoing.prompt);
+                let diagramCode: string;
+                try {
+                    diagramCode = await this.geminiService.generateDiagramFromPrompt(outgoing.prompt);
+                } catch {
+                    const action = await vscode.window.showWarningMessage(
+                        'Gemini generation failed. Choose another provider for this request?', 'Use installed CLI');
+                    if (action !== 'Use installed CLI') { return; }
+                    // Rebuild with built-in guidance, never forward Gemini's workspace instructions.
+                    const { runCliGeneration } = await import('../ai/providers/cliFlow');
+                    const alternative = await runCliGeneration({ files, excluded, instruction, source });
+                    if (alternative === undefined) { return; }
+                    diagramCode = alternative;
+                }
 
                 await this.insertDiagram(editor, mode, diagramCode);
 
@@ -180,7 +193,9 @@ export class GenerateDiagramCommand {
     /** Insert a generated diagram as a fenced block, after the selection or at the cursor. */
     private async insertDiagram(editor: vscode.TextEditor, mode: 'folder' | 'selection', diagramCode: string): Promise<void> {
         // Insert at cursor (or after selection for clarity)
-        const snippet = new vscode.SnippetString(`\n\`\`\`c4x\n${diagramCode}\n\`\`\`\n`);
+        // Model output is literal text. Escape snippet variables and placeholders.
+        const literal = diagramCode.replace(/[\\$}]/g, '\\$&');
+        const snippet = new vscode.SnippetString(`\n\`\`\`c4x\n${literal}\n\`\`\`\n`);
 
         // Always insert at an explicit position, never at "wherever the
         // editor happens to be". insertSnippet() with no location
@@ -199,7 +214,7 @@ export class GenerateDiagramCommand {
      * to recommend one), the user confirms the model and what is sent, and the
      * answer goes through the same parser loop as Gemini.
      */
-    private async runLanguageModelGeneration(editor: vscode.TextEditor, mode: 'folder' | 'selection'): Promise<void> {
+    private async runLanguageModelGeneration(editor: vscode.TextEditor, mode: 'folder' | 'selection', provider: 'cli' | 'vscode-lm'): Promise<void> {
         let selectionText: string | undefined;
         if (mode === 'selection') {
             selectionText = editor.document.getText(editor.selection);
@@ -227,6 +242,12 @@ export class GenerateDiagramCommand {
                 source = { kind: 'selection', label: `Selected text from ${path.basename(editor.document.uri.fsPath)}` };
             }
 
+            if (provider === 'cli') {
+                const { runCliGeneration } = await import('../ai/providers/cliFlow');
+                const code = await runCliGeneration({ files, excluded: scanExcluded, instruction: selection.text, source });
+                if (code !== undefined) { await this.insertDiagram(editor, mode, code); }
+                return;
+            }
             const { runLanguageModelGeneration, vscodeLanguageModelUi } = await import('../ai/providers/vscodeLanguageModelFlow');
             const host = vscode as unknown as import('../ai/providers/vscodeLanguageModel').LanguageModelHost;
             // The flow builds the request once, shows it, and sends only that.

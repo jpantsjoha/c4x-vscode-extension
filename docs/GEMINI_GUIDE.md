@@ -128,7 +128,7 @@ Gemini generation reads the workspace guideline files into its guidance section,
 ### Not covered
 
 - Visual (PNG) diagrams always use Gemini.
-- Assistants outside VS Code (Claude Code, Codex and others) generate through the C4X skill and MCP tools instead; C4X does not start another vendor's command-line tool.
+- The development build also offers [generation through an installed CLI](CLI-GENERATION.md) with per-request confirmation.
 - Which plans let other extensions use which models, and how an organisation turns this route off, are still being checked on real hosts (issue #394).
 
 ---
