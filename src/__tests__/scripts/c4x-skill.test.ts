@@ -210,12 +210,24 @@ describe('c4x skill', () => {
             assert.ok(named.size >= 2);
             for (const c of named) { assert.ok(commands.has(c), `${c} is not a command`); }
         });
-        it('every --flag is in c4x-lint --help', () => {
-            const help = spawnSync('node', [path.join(root, 'cli/c4x-lint.cjs'), '--help'], { encoding: 'utf8' }).stdout;
-            const text = skillText + read(path.join(skillDir, 'scripts/validate.sh'));
-            const flags = new Set([...text.matchAll(/--[a-z][a-z-]+/g)].map((m) => m[0]));
-            assert.ok(flags.has('--max-severity'));
-            for (const f of flags) { assert.ok(help.includes(f), `${f} is not a c4x-lint option`); }
+        it('checks render and lint flags against the corresponding CLI help', () => {
+            const start = skillText.indexOf('## 4. Render');
+            const end = skillText.indexOf('## 5.', start);
+            assert.ok(start >= 0 && end > start);
+            const lint = skillText.slice(0, start) + skillText.slice(end) + read(path.join(skillDir, 'scripts/validate.sh'));
+            const render = skillText.slice(start, end);
+            for (const [args, text, required] of [
+                [['cli/c4x-lint.cjs'], lint, '--max-severity'],
+                [['cli/c4x.cjs', 'render'], render, '--animate'],
+            ] as const) {
+                const help = spawnSync(process.execPath, [...args, '--help'], { cwd: root, encoding: 'utf8' });
+                assert.strictEqual(help.status, 0, help.stderr);
+                const flags = (value: string) => new Set(value.match(/--[a-z][a-z-]+/g));
+                const supported = flags(help.stdout);
+                const named = flags(text);
+                assert.ok(named.has(required), required);
+                for (const flag of named) { assert.ok(supported.has(flag), flag + ' missing from ' + args.join(' ')); }
+            }
         });
     });
 
