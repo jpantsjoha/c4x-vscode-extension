@@ -50,9 +50,12 @@ describe('generation provider routing (#392)', () => {
         const instance = new GenerateDiagramCommand(fakeContext() as any);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const service = (instance as any).geminiService;
-        // Answering "ready" keeps the Gemini path from prompting for a key, and
-        // its recommendation call returns the no-key fallback.
+        // Keep the selection fixture offline even when the live gate has an API key.
         service.checkReady = async () => { readyChecks++; return true; };
+        service.recommendDiagramType = async () => {
+            assert.strictEqual(readyChecks, 1, 'check readiness before requesting recommendations');
+            return { types: [], confidence: 0 };
+        };
         return instance;
     }
 

@@ -4,6 +4,11 @@ All notable changes to the "c4x" extension will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Update fast-uri, Hono, its Node adapter and ip-address. Rebuild the MCP server, plugin and CLIs with updated dependencies and refresh the inventory.
+- Update build, test and packaging dependencies. Remove the withdrawn picomatch advisory exception and check all severities in `make check`. See the [UAT release notes](docs/releases/provider-security-uat.md).
+
 ### Added
 
 - Choose an [installed CLI](docs/CLI-GENERATION.md) for text generation or approve a one-time fallback when Gemini is unavailable. **C4X: Provider Readiness** shows local inventory and recent attempts without contacting a provider.
