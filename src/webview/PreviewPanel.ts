@@ -2901,11 +2901,10 @@ export class PreviewPanel {
         return this.instance?.currentSvg;
     }
 
-    /** The current diagram drawn in the export theme (light variant of the selected theme). */
     /** Only vector exports need a second layout. Keep it off the edit and PNG paths. */
     public static async getVectorExportSvg(): Promise<string | undefined> {
         const inputs = this.instance?.currentExportInputs;
-        if (!inputs || inputs.imported || !(inputs.view.animate ?? readAnimationEnabled()) || !inputs.view.relationships.length) {
+        if (!inputs || inputs.imported || !exportMotion(inputs.view, inputs.view.animate ?? readAnimationEnabled())) {
             return this.getCurrentExportSvg();
         }
         const { view, theme } = inputs;
@@ -2927,8 +2926,9 @@ export class PreviewPanel {
         // the SVG as before, byte for byte.
         if (instance?.currentExportInputs && instance.currentExportSvg) {
             const { theme, view } = instance.currentExportInputs;
-            const layout = vectorLayout ?? instance.currentExportInputs.layout;
             const motion = allowMotion && !instance.currentExportInputs.imported ? exportMotion(view, view.animate ?? readAnimationEnabled()) : undefined;
+            // The workspace setting can also change during the layout await.
+            const layout = motion && vectorLayout ? vectorLayout : instance.currentExportInputs.layout;
             const svg = motion ? svgBuilder.build(layout, { theme, view, motion }) : instance.currentExportSvg;
             if (!readExportIncludeKey()) { return svg; }
             const entries = computeKeyEntries(layout, theme, elementStyleContextFor(layout, view, theme));

@@ -143,6 +143,19 @@ describe('c4x.export.includeKey in every export path (#327)', () => {
         assert.ok(clipboard[1].includes(KEY));
     });
 
+    it('keeps the static diagram and key together when a flow cannot play', async () => {
+        previewWithExport(C4X.replace('graph TB', 'graph LR') + '\nflow invalid "Missing hop" u -> f');
+        setConfigurationValueForTests('export.includeKey', true);
+        setConfigurationValueForTests('animation.spacing', 3);
+        try {
+            const original = PreviewPanel.getCurrentExportSvg()!;
+            assert.ok(original.includes(KEY));
+            assert.strictEqual(await PreviewPanel.getVectorExportSvg(), original);
+        } finally {
+            setConfigurationValueForTests('animation.spacing', undefined);
+        }
+    });
+
     it('Export PNG draws from the SVG with the key only when the setting is on', async () => {
         const plain = previewWithExport();
         const drawn: string[] = [];
