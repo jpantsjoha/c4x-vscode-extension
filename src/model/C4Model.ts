@@ -126,6 +126,8 @@ export interface C4Boundary {
 }
 
 export interface C4View {
+    animate?: boolean;
+    flows?: import('./flows').Flow[];
     type: C4ViewType;
     /** User-specified layout direction, if any. Undefined means "auto-detect". */
     direction?: 'TB' | 'BT' | 'LR' | 'RL';

@@ -9,7 +9,7 @@ import { ClipboardExporter } from '../export/ClipboardExporter';
 
 export async function copySvgCommand(): Promise<void> {
     // Get current SVG from preview panel
-    const svg = PreviewPanel.getCurrentExportSvg?.();
+    const svg = await PreviewPanel.getVectorExportSvg();
 
     if (!svg) {
         const action = await vscode.window.showErrorMessage(

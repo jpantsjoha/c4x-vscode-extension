@@ -3,6 +3,9 @@
  * Renders ```c4x fenced code blocks as inline SVG diagrams
  */
 
+import { readAnimationEnabled } from '../render/animationSettings';
+import { flowKeyEntries } from '../render/KeyRenderer';
+import { exportMotion } from '../render/flowMotion';
 import type MarkdownIt from 'markdown-it';
 import { c4xParser } from '../parser/C4XParser';
 import { c4ModelBuilder } from '../model/C4ModelBuilder';
@@ -24,6 +27,9 @@ export interface C4xPluginOptions {
      * cap. True for the VS Code Markdown preview (default); exporters pass
      * false so exported/printed diagrams keep their intrinsic size.
      */
+    animatedExport?: boolean;
+    /** Only live previews can retain a last valid SVG. Scope it to the open document lifetime. */
+    previewDocument?: (uri: string) => object | undefined;
     applyPreviewScale?: boolean;
     /** Host protocol for document-bound edit links; omitted by exporters. */
     editLinkScheme?: string;
@@ -45,6 +51,8 @@ const layoutBudget = new SharedLayoutBudget();
 export function c4xPlugin(md: MarkdownIt, options: C4xPluginOptions = {}): MarkdownIt {
     const applyPreviewScale = options.applyPreviewScale ?? true;
     const optionsForPlugin = options;
+    type Snapshot = { markup: string; policy: string };
+    const previews = new WeakMap<object, Map<number, Snapshot>>();
     // Store reference to default fence renderer
     const defaultFence = md.renderer.rules.fence || function (tokens, idx, options, env, self) {
         return self.renderToken(tokens, idx, options);
@@ -52,6 +60,18 @@ export function c4xPlugin(md: MarkdownIt, options: C4xPluginOptions = {}): Markd
 
     // One host-blocking budget per Markdown render, shared by every fence.
     md.core.ruler.before('normalize', 'c4x_layout_budget', () => { layoutBudget.reset(); });
+
+    // If a fence disappears, do not reuse its preview for a later fence at that line.
+    md.core.ruler.after('block', 'c4x_forget_removed', state => {
+        const uri = state.env?.currentDocument;
+        const document = uri && optionsForPlugin.previewDocument?.(uri.toString());
+        const cache = document && previews.get(document);
+        if (!cache) { return; }
+        const lines = new Set(state.tokens.filter(t => t.type === 'fence' && /^c4x(?:\s|$)/.test(t.info.trim())).map(t => t.map?.[0]));
+        for (const line of cache.keys()) {
+            if (!lines.has(line)) { cache.delete(line); }
+        }
+    });
 
     // Override fence renderer to intercept c4x blocks
     md.renderer.rules.fence = (tokens, idx, options, env, self) => {
@@ -86,7 +106,32 @@ export function c4xPlugin(md: MarkdownIt, options: C4xPluginOptions = {}): Markd
             }).toString()}` : undefined;
 
         // Render C4X diagram
-        return renderC4XBlock(token.content, lang, attributes, editHref, applyPreviewScale, optionsForPlugin.theme);
+        const document = documentUri && optionsForPlugin.previewDocument?.(documentUri.toString());
+        const result = renderC4XBlock(token.content, lang, attributes, editHref, applyPreviewScale,
+            optionsForPlugin.theme, optionsForPlugin.animatedExport || !!document);
+        if (!document || !token.map) { return result; }
+
+        // Keep the SVG in its original DOM position through incomplete edits.
+        // Never substitute earlier markup in a file export or another document.
+        const line = token.map[0];
+        const previous = previews.get(document) ?? new Map<number, Snapshot>();
+        const saved = previous.get(line);
+        // A parse failure prevents resolving view.animate. Reuse a known
+        // animated result only while every input to the policy is unchanged.
+        const source = token.content.trimStart();
+        const directive = source.startsWith('%%{') ? /^%%\{[^}]*\}%%/.exec(source)?.[0] : '';
+        const policy = JSON.stringify([info, directive, readAnimationEnabled()]);
+        if (saved && saved.policy === policy && result.startsWith('<div class="c4x-error"') &&
+            result.includes('<strong>C4X Parse Error</strong>')) {
+            return saved.markup + '<p role="status">Showing the last valid C4X diagram.</p>' + result;
+        }
+        previous.delete(line);
+        if (result.includes('<animateMotion ') && result.length + policy.length <= 512 * 1024) {
+            if (previous.size >= 16) { previous.delete(previous.keys().next().value!); }
+            previous.set(line, { markup: result, policy });
+            previews.set(document, previous);
+        }
+        return result;
     };
 
     return md;
@@ -140,7 +185,7 @@ export function isCssLength(value: string): boolean {
  * @param applyPreviewScale Whether to apply the c4x.markdown.previewScale factor to the width cap
  * @returns HTML string with inline SVG or error message
  */
-function renderC4XBlock(source: string, lang: string, attributes: Record<string, string> = {}, editHref: string | undefined = undefined, applyPreviewScale = true, themeOf?: () => C4Theme): string {
+function renderC4XBlock(source: string, lang: string, attributes: Record<string, string> = {}, editHref: string | undefined = undefined, applyPreviewScale = true, themeOf?: () => C4Theme, animatedExport = false): string {
     try {
         let model;
 
@@ -161,6 +206,9 @@ function renderC4XBlock(source: string, lang: string, attributes: Record<string,
 
         // 4. Layout the first view (synchronous - Dagre layout is actually sync!)
         const view = model.views[0];
+        const enabled = attributes.animate === 'on' ? true : attributes.animate === 'off' ? false : view.animate ?? readAnimationEnabled();
+        const motion = animatedExport && lang === 'c4x' ? exportMotion(view, enabled) : undefined;
+        const spacing = resolveLayoutSpacing(!!motion);
         // The theme's font decides where element text wraps (#340), so the
         // layout and the SVG use the same theme.
         const theme = themeOf ? themeOf() : undefined;
@@ -175,7 +223,7 @@ function renderC4XBlock(source: string, lang: string, attributes: Record<string,
                 return renderError(layoutTooLongMessage(view), 'C4X Layout Deadline');
             }
             const waitStart = Date.now();
-            const outcome = layoutWithDeadlineSync(view, { ...(theme ? { theme } : {}), spacing: resolveLayoutSpacing() }, workerSpec, allowed);
+            const outcome = layoutWithDeadlineSync(view, { ...(theme ? { theme } : {}), spacing }, workerSpec, allowed);
             layoutBudget.spend(Date.now() - waitStart);
             if (outcome.status === 'timed-out') {
                 return renderError(outcome.message, 'C4X Layout Deadline');
@@ -185,18 +233,18 @@ function renderC4XBlock(source: string, lang: string, attributes: Record<string,
             }
             layout = outcome.layout;
         } else {
-            layout = dagreLayoutEngine.layoutSync(view, theme ? { theme } : {});
+            layout = dagreLayoutEngine.layoutSync(view, { ...(theme ? { theme } : {}), spacing });
         }
 
         // 5. Render SVG
         // c4x.export.includeKey (#327): the Markdown preview and the HTML and
         // PDF exports built on this plugin add the key below the diagram.
         const includeKey = readExportIncludeKey();
-        const plainSvg = svgBuilder.build(layout, theme ? { theme, view } : { view });
+        const plainSvg = svgBuilder.build(layout, { theme, view, motion });
         let rawSvg = plainSvg;
         if (includeKey) {
             const keyTheme = theme ?? themeManager.getCurrentTheme();
-            rawSvg = appendKeyToSvg(plainSvg, computeKeyEntries(layout, keyTheme, elementStyleContextFor(layout, view, keyTheme)), keyTheme, layout.width);
+            rawSvg = appendKeyToSvg(plainSvg, computeKeyEntries(layout, keyTheme, elementStyleContextFor(layout, view, keyTheme)).concat(flowKeyEntries(motion, keyTheme)), keyTheme, layout.width);
         }
         // The key can be wider than a narrow diagram; the document grows to it.
         const intrinsicWidth = includeKey

@@ -1,0 +1,14 @@
+%%{ c4: container, animate: on }%%
+graph LR
+    Container(web, "Web", "JS", "Takes orders")
+    Container(api, "API", "Go", "Accepts orders")
+    Container(queue, "Queue", "Kafka", "Buffers orders")
+    ContainerDb(db, "Warehouse", "SQL", "Stores orders")
+    web -->|Posts order| api
+    api -->|Accepts order| web
+    api -->|Queues order| queue
+    queue -->|Stores order| db
+    flow checkout "Checkout" $mode="once"
+        web -> api -> queue -> db
+    flow ack "Acknowledgement" $start="checkout:2" $mode="once" $dot="l"
+        api -> web

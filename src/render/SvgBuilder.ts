@@ -11,6 +11,7 @@
 import { PositionedElement, RoutedRelationship, LayoutResult, Point } from '../layout/DagreLayoutEngine';
 import { C4Theme } from '../themes/Theme';
 import { themeManager } from '../themes/ThemeManager';
+import { edgeMotion, motionStyle } from './flowMotion';
 import { escapeXml } from './svg-utils';
 import { measureTextPx, textMetricVariant, TEXT_METRICS } from './textLayout';
 import {
@@ -35,6 +36,7 @@ import { C4ViewType } from '../parser';
 import type { C4View } from '../model/C4Model';
 
 interface SvgBuildOptions {
+    motion?: import('../model/flows').FlowPlan;
     theme?: C4Theme;
     /** View type for the diagram title (e.g. 'system-context', 'container'). */
     viewType?: C4ViewType;
@@ -169,7 +171,11 @@ export class SvgBuilder {
         const outlines = new Map<string, string>();
         layout.elements.forEach(el => outlines.set(el.id, resolveElementStyle(el.element, theme, styles, { isKnownSprite: isBundledSprite }).outline));
         const canvas = { width: layout.width, height: layout.height };
-        const edgeSvg = layout.relationships.map(edge => this.renderEdge(edge, theme, elementMap, bidirectionalIds.has(edge.id), canvas, outlines)).join('\n');
+        const edges = layout.relationships.map(edge => this.renderEdge(edge, theme, elementMap, bidirectionalIds.has(edge.id), canvas, outlines, options.motion)).join('\n');
+
+        const edgeSvg = options.motion
+            ? motionStyle + (options.motion.reduced ? edges : '<g class="c4x-flow-playing">' + edges + '</g>')
+            : edges;
 
         // Render boundaries if they exist
         const boundarySvg = layout.boundaries ?
@@ -362,6 +368,7 @@ ${layeredContent}
         isBidirectional = false,
         canvas?: { width: number; height: number },
         outlines?: Map<string, string>,
+        motion?: import('../model/flows').FlowPlan,
     ): string {
         const dasharray = getEdgeDasharray(edge);
         // Unique namespace for markers to prevent collisions in VS Code DOM
@@ -422,13 +429,14 @@ ${layeredContent}
             labelPoint = midpoint(edge.points);
         }
 
+        const playback = motion && edgeMotion(motion, edge.id, path, theme.colors.relationship.stroke);
         // Render relationship label with C4 model styling
         let labelElement = '';
         const technology = (edge.relationship.technology || '').trim();
-        if (edge.relationship.label || edge.relationship.order || technology) {
+        if (playback?.steps || edge.relationship.label || edge.relationship.order || technology) {
             // C4 model relationship labels: simple, clean, positioned along arrow
             // Prefix with sequence number for dynamic diagrams
-            const prefix = edge.relationship.order ? `${edge.relationship.order}: ` : '';
+            const prefix = playback?.steps ? `${playback.steps}: ` : edge.relationship.order ? `${edge.relationship.order}: ` : '';
             const labelText = prefix + (edge.relationship.label || '').trim();
 
             const fontSize = 12; // Standard C4 relationship label size
@@ -487,6 +495,24 @@ ${layeredContent}
                 }
             }
 
+            // A reverse pair on a vertical channel can share a baseline.
+            // Keep the legacy placement untouched for static callers.
+            if (motion && isBidirectional && canvas) {
+                const inkWidth = Math.max(labelWidth, measureTextPx(labelText, fontSize,
+                    textMetricVariant(theme.styles.fontFamily, false, false), TEXT_METRICS)) + 4;
+                const height = labelHeight + 6;
+                const x = Math.max(inkWidth / 2, Math.min(canvas.width - inkWidth / 2, adjustedPosition.x));
+                for (const dy of [0, -height, height, -2 * height, 2 * height]) {
+                    const y = adjustedPosition.y + dy;
+                    if (y >= height / 2 && y <= canvas.height - height / 2 &&
+                        !this.labelTracker.checkCollision(x - inkWidth / 2, y - height / 2, inkWidth, height)) {
+                        adjustedPosition = { x, y };
+                        this.labelTracker.registerPosition(x, y, inkWidth, height);
+                        break;
+                    }
+                }
+            }
+
             // Register this label position
             this.labelTracker.registerPosition(adjustedPosition.x, adjustedPosition.y, labelWidth, labelHeight);
 
@@ -502,7 +528,7 @@ ${layeredContent}
         return `<g class="edge" data-id="${escapeXml(edge.id)}">
     <path class="edge-hit-area" d="${path}" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
     <path d="${path}" fill="none" stroke="${theme.colors.relationship.stroke}" stroke-width="${theme.styles.borderWidth}" marker-end="url(#${marker})"${dasharray ? ` stroke-dasharray="${dasharray}"` : ''} />
-    ${labelElement}
+    ${playback?.svg ?? ''}${labelElement}
   </g>`;
     }
 }

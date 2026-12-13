@@ -1,5 +1,13 @@
 # C4X Product Roadmap
 
+## December 2026 target
+
+Automatic arrow playback in Markdown preview, SVG and HTML, with workspace
+settings and [verified edit continuity](validation/animation/README.md).
+The change to export defaults needs release approval. The visual editor stays
+static. Revisit playback controls, suffix steps, generator prompts, trails
+and supported filming in January. See the [migration notes](releases/animation.md).
+
 ## 1.7.0 — released
 
 Shipped 2026-09-07 to the VS Code Marketplace and Open VSX. It combines runtime Gemini model discovery and healing with visual-editor reliability improvements: authored boundary positions and minimum sizes are preserved, enclosing boundaries update during drag and revert, client and host edge routing stay aligned, direct model-setting changes take effect, and draft entries that cannot be restored are reported.

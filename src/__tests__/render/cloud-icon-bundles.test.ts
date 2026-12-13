@@ -27,7 +27,8 @@ import * as os from 'os';
 import * as path from 'path';
 import { c4xParser } from '../../parser/C4XParser';
 import { c4ModelBuilder } from '../../model/C4ModelBuilder';
-import { dagreLayoutEngine } from '../../layout/DagreLayoutEngine';
+import { dagreLayoutEngine, resolveLayoutSpacing } from '../../layout/DagreLayoutEngine';
+import { exportMotion } from '../../render/flowMotion';
 import { svgBuilder } from '../../render/SvgBuilder';
 import { normalizeLintOptions } from '../../model/lint';
 import { RENDER_THEMES, checkC4xSource } from '../../cli/renderSource';
@@ -60,12 +61,12 @@ const LOCAL_DIAGRAM = 'graph TB\nPerson(u, "User", "A person")\nSystem(s, "App",
 
 const bodyOf = (id: string): string => (SPRITES[id] as { body: string }).body;
 
-/** The preview's view-mode render (PreviewPanel.ts), on the TypeScript sources. */
-async function previewRender(source: string, themeName: string): Promise<string> {
+/** The extension's SVG export (PreviewPanel.ts), on the TypeScript sources. */
+async function exportRender(source: string, themeName: string): Promise<string> {
     const theme = RENDER_THEMES.get(themeName)!;
     const view = c4ModelBuilder.build(c4xParser.parse(source), 'workspace').views[0];
-    const layout = await dagreLayoutEngine.layout(view, { theme, growText: true });
-    return svgBuilder.build(layout, { theme, view });
+    const layout = await dagreLayoutEngine.layout(view, { theme, growText: true, spacing: resolveLayoutSpacing(!!exportMotion(view)) });
+    return svgBuilder.build(layout, { theme, view, motion: exportMotion(view) });
 }
 
 interface Reply { id: number; result?: { isError?: boolean; content: Array<{ type: string; text?: string; resource?: { text: string } }> } }
@@ -110,25 +111,25 @@ describe('Cloud icon data in the bundles (#534)', function () {
     before(() => { scratch = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'c4x-icon-bundles-'))); });
     after(() => fs.rmSync(scratch, { recursive: true, force: true }));
 
-    describe('preview and render_c4x draw the same SVG for an AWS and an Azure icon', () => {
+    describe('extension export and render_c4x draw the same SVG for an AWS and an Azure icon', () => {
         const lint = normalizeLintOptions(true, undefined);
         for (const theme of ['classic', 'c4-model']) {
-            it(`${theme}: the preview path, checkC4xSource, the MCP bundle and c4x render are equal, and the SVG carries both icons`, async () => {
-                const preview = await previewRender(ICON_DIAGRAM, theme);
+            it(`${theme}: the export path, checkC4xSource, the MCP bundle and c4x render are equal, and the SVG carries both icons`, async () => {
+                const preview = await exportRender(ICON_DIAGRAM, theme);
                 for (const id of [AWS_ICON, AZURE_ICON]) {
                     assert.ok(preview.includes(bodyOf(id).slice(0, 80)), `the preview SVG lacks the ${id} sprite`);
                 }
                 const outcome = checkC4xSource(ICON_DIAGRAM, { theme, lint });
                 assert.strictEqual(outcome.status, 'rendered', JSON.stringify(outcome.findings.slice(0, 2)));
-                assert.strictEqual(outcome.svg, preview, 'checkC4xSource differs from the preview path');
+                assert.strictEqual(outcome.svg, preview, 'checkC4xSource differs from the export path');
 
                 const viaMcp = mcpRender(MCP_BUNDLE, ICON_DIAGRAM, theme);
                 assert.ok(!viaMcp.isError && /^Render OK\./.test(viaMcp.text), viaMcp.text);
-                assert.strictEqual(viaMcp.svg, outcome.svg, 'render_c4x differs from the preview path');
+                assert.strictEqual(viaMcp.svg, outcome.svg, 'render_c4x differs from the export path');
                 {
                     const viaCli = cliRender(RENDER_BUNDLE, ICON_DIAGRAM, scratch, theme);
                     assert.strictEqual(viaCli.status, 0, viaCli.stderr);
-                    assert.strictEqual(viaCli.stdout.trimEnd(), outcome.svg!.trimEnd(), 'c4x render differs from the preview path');
+                    assert.strictEqual(viaCli.stdout.trimEnd(), outcome.svg!.trimEnd(), 'c4x render differs from the export path');
                 }
             });
         }

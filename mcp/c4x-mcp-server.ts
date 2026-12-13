@@ -166,8 +166,11 @@ function boundedErrorMessage(error: unknown): string {
 const RENDER_RESOURCE_URI = "c4x://render/diagram.svg";
 
 /** Read the optional `render_c4x` arguments, or say which one is wrong. */
-function readRenderOptions(args: Record<string, unknown>): { theme?: string; view?: number; format?: RenderFormat } | { error: string } {
-    const { theme, view, format } = args;
+function readRenderOptions(args: Record<string, unknown>): { animate?: boolean; theme?: string; view?: number; format?: RenderFormat } | { error: string } {
+    const { theme, view, format, animate } = args;
+    if (animate !== undefined && typeof animate !== "boolean") {
+        return { error: "Input ERROR. 'animate' must be a boolean." };
+    }
     if (theme !== undefined && (typeof theme !== "string" || !RENDER_THEMES.has(theme))) {
         return { error: `Input ERROR. 'theme' must be one of ${[...RENDER_THEMES.keys()].join(", ")}.` };
     }
@@ -177,7 +180,7 @@ function readRenderOptions(args: Record<string, unknown>): { theme?: string; vie
     if (format !== undefined && (typeof format !== "string" || !(RENDER_FORMATS as readonly string[]).includes(format))) {
         return { error: `Input ERROR. 'format' must be one of ${RENDER_FORMATS.join(", ")}.` };
     }
-    return { theme: theme as string | undefined, view: view as number | undefined, format: format as RenderFormat | undefined };
+    return { animate: animate as boolean | undefined, theme: theme as string | undefined, view: view as number | undefined, format: format as RenderFormat | undefined };
 }
 
 async function renderTool(rawArgs: unknown, signal?: AbortSignal) {
@@ -337,6 +340,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
                             type: "string",
                             description: "The C4X DSL code to draw (the body of a .c4x file or of a c4x fence)",
                         },
+                        animate: { type: "boolean", description: "SVG playback defaults on. Override the diagram directive with true or false" },
                         theme: {
                             type: "string",
                             enum: [...RENDER_THEMES.keys()],
@@ -378,6 +382,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
         const overLimit = findLimitViolation(parsed);
         if (overLimit) {
             return toolError(`Input ERROR.\nMessage: ${outputLine(overLimit.message)}\nLine: ${overLimit.line}\nColumn: ${overLimit.column}`);
+        }
+        if (parsed.flows) {
+            const error = lintC4xSource(code, { enabled: false }).find(f => f.severity === "error" && /^C4X-L(?:11[789]|123)$/.test(f.ruleId));
+            if (error) { return toolError("Flow ERROR. " + describeFinding(error)); }
         }
         return toolText("Syntax is VALID. No errors found.");
     }

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1270 1130" role="img">
+  <rect x="0" y="0" width="1270" height="1130" fill="#FFFFFF" />
+  
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#000000" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#000000" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#000000" fill-opacity="1" />
+        </marker>
+      </defs>
+  
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+<g class="boundary" data-id="big-bank-boundary-0">
+    <rect x="40.00" y="60.00" width="1180.00" height="480.00"
+          rx="8" ry="8"
+          fill="none"
+          stroke="#000000"
+          stroke-width="2"
+          stroke-dasharray="8,4"
+          opacity="0.7" />
+    <text x="50.00" y="80.00"
+          fill="#000000"
+          font-size="14"
+          font-family="Arial, sans-serif"
+          font-weight="bold">Big Bank</text>
+  </g>
+<g class="boundary" data-id="amazon-web-services-boundary-1">
+    <rect x="358.75" y="620.00" width="340.00" height="240.00"
+          rx="8" ry="8"
+          fill="none"
+          stroke="#000000"
+          stroke-width="2"
+          stroke-dasharray="8,4"
+          opacity="0.7" />
+    <text x="368.75" y="640.00"
+          fill="#000000"
+          font-size="14"
+          font-family="Arial, sans-serif"
+          font-weight="bold">Amazon Web Services</text>
+  </g>
+    </g>
+    <g class="nodes">
+<g class="node person" data-id="csstaff" >
+    <rect x="720.00" y="120.00" width="200.00" height="160.00" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <g class="element-icon">
+      <g transform="translate(800.00, 130.00) scale(0.4000)" fill="#000000" stroke="none"><circle cx="50" cy="25" r="15" fill="currentColor"/><path d="M 25 80 Q 25 45 50 45 Q 75 45 75 80 Z" fill="currentColor"/></g>
+    </g>
+<text data-field="label" x="820.00" y="215.50" fill="#000000" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Customer Service Staff</text>
+    <text data-field="description" x="820.00" y="230.50" fill="#000000" text-anchor="middle" font-size="11" font-family="Arial, sans-serif"><tspan x="820.00" y="230.50">Customer service staff within the</tspan><tspan x="820.00" y="245.50">bank.</tspan></text>
+  </g>
+<g class="node person" data-id="bostaff" >
+    <rect x="980.00" y="120.00" width="200.00" height="160.00" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <g class="element-icon">
+      <g transform="translate(1060.00, 130.00) scale(0.4000)" fill="#000000" stroke="none"><circle cx="50" cy="25" r="15" fill="currentColor"/><path d="M 25 80 Q 25 45 50 45 Q 75 45 75 80 Z" fill="currentColor"/></g>
+    </g>
+<text data-field="label" x="1080.00" y="215.50" fill="#000000" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Back Office Staff</text>
+    <text data-field="description" x="1080.00" y="230.50" fill="#000000" text-anchor="middle" font-size="11" font-family="Arial, sans-serif"><tspan x="1080.00" y="230.50">Administration and support staff</tspan><tspan x="1080.00" y="245.50">within the bank.</tspan></text>
+  </g>
+<g class="node" data-id="atm" >
+    <rect x="400.00" y="130.00" width="260.00" height="140.00" rx="8" ry="8" fill="#FFFFFF" stroke="#0000CC" stroke-width="3" />
+<text data-field="label" x="530.00" y="192.00" fill="#0000CC" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">ATM</text>
+    <text data-field="description" x="530.00" y="208.00" fill="#0000CC" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="530.00" y="208.00">Allows customers to withdraw cash and</tspan><tspan x="530.00" y="224.00">check bank account balances.</tspan></text>
+  </g>
+<g class="node" data-id="ibs" >
+    <rect x="80.00" y="130.00" width="260.00" height="140.00" rx="8" ry="8" fill="#FFFFFF" stroke="#0000CC" stroke-width="3" />
+<text data-field="label" x="210.00" y="184.00" fill="#0000CC" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Internet Banking System</text>
+    <text data-field="description" x="210.00" y="200.00" fill="#0000CC" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="210.00" y="200.00">Allows customers to view information about</tspan><tspan x="210.00" y="216.00">their bank accounts and make payments via</tspan><tspan x="210.00" y="232.00">the web.</tspan></text>
+  </g>
+<g class="node" data-id="core" >
+    <rect x="545.00" y="360.00" width="260.00" height="140.00" rx="8" ry="8" fill="#FFFFFF" stroke="#0000CC" stroke-width="3" />
+<text data-field="label" x="675.00" y="414.00" fill="#0000CC" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Core Banking System</text>
+    <text data-field="description" x="675.00" y="430.00" fill="#0000CC" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="675.00" y="430.00">Handles core banking functions including</tspan><tspan x="675.00" y="446.00">customer information, bank account</tspan><tspan x="675.00" y="462.00">management, transactions, etc.</tspan></text>
+  </g>
+<g class="node" data-id="email" >
+    <rect x="398.75" y="680.00" width="260.00" height="140.00" rx="8" ry="8" fill="#FFFFFF" stroke="#666666" stroke-width="3" />
+<text data-field="label" x="528.75" y="742.00" fill="#666666" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold"><tspan x="528.75" y="742.00">Amazon Web Services Simple</tspan><tspan x="528.75" y="758.00">Email Service</tspan></text>
+    <text data-field="description" x="528.75" y="774.00" fill="#666666" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Cloud-based email service provider.</text>
+  </g>
+<g class="node person" data-id="customer" >
+    <rect x="530.00" y="920.00" width="200.00" height="160.00" rx="8" ry="8" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <g class="element-icon">
+      <g transform="translate(610.00, 930.00) scale(0.4000)" fill="#000000" stroke="none"><circle cx="50" cy="25" r="15" fill="currentColor"/><path d="M 25 80 Q 25 45 50 45 Q 75 45 75 80 Z" fill="currentColor"/></g>
+    </g>
+<text data-field="label" x="630.00" y="1008.00" fill="#000000" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold"><tspan x="630.00" y="1008.00">Personal Banking</tspan><tspan x="630.00" y="1023.00">Customer</tspan></text>
+    <text data-field="description" x="630.00" y="1038.00" fill="#000000" text-anchor="middle" font-size="11" font-family="Arial, sans-serif"><tspan x="630.00" y="1038.00">A customer of the bank with one or</tspan><tspan x="630.00" y="1053.00">more personal bank accounts.</tspan></text>
+  </g>
+    </g>
+    <g class="edges">
+<g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M730.00,1000.00 L862.50,1000.00 L862.50,320.00 L820.00,320.00 L820.00,280.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M730.00,1000.00 L862.50,1000.00 L862.50,320.00 L820.00,320.00 L820.00,280.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="862.50" y="650.50" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Asks questions to</text>
+    <text data-field="relationship-technology" x="862.50" y="663.50" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[Telephone]</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M530.00,1000.00 L369.38,1000.00 L369.38,200.00 L400.00,200.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M530.00,1000.00 L369.38,1000.00 L369.38,200.00 L400.00,200.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="369.38" y="594.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Withdraws cash using</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M530.00,1000.00 L210.00,1000.00 L210.00,270.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M530.00,1000.00 L210.00,1000.00 L210.00,270.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="210.00" y="629.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Views account balances and makes payments using</text>
+  </g>
+<g class="edge" data-id="rel-3">
+    <path class="edge-hit-area" d="M528.75,820.00 L630.00,920.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M528.75,820.00 L630.00,920.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="579.38" y="864.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Sends e-mails to</text>
+  </g>
+<g class="edge" data-id="rel-4">
+    <path class="edge-hit-area" d="M210.00,270.00 L528.75,680.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M210.00,270.00 L528.75,680.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="369.38" y="469.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Sends e-mails to customers using</text>
+  </g>
+<g class="edge" data-id="rel-5">
+    <path class="edge-hit-area" d="M210.00,270.00 L675.00,360.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M210.00,270.00 L675.00,360.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="442.50" y="309.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Gets bank account information from and makes payments using</text>
+  </g>
+<g class="edge" data-id="rel-6">
+    <path class="edge-hit-area" d="M530.00,270.00 L675.00,360.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M530.00,270.00 L675.00,360.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="602.50" y="284.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Makes transactions using</text>
+  </g>
+<g class="edge" data-id="rel-7">
+    <path class="edge-hit-area" d="M820.00,280.00 L675.00,360.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M820.00,280.00 L675.00,360.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="747.50" y="314.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Support customers using</text>
+  </g>
+<g class="edge" data-id="rel-8">
+    <path class="edge-hit-area" d="M1080.00,280.00 L675.00,360.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M1080.00,280.00 L675.00,360.00" fill="none" stroke="#000000" stroke-width="3" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="877.50" y="289.00" fill="#000000" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Investigate and troubleshoot problems using</text>
+  </g>
+    </g>
+  </g>
+</svg>

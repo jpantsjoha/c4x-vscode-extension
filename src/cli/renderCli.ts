@@ -57,6 +57,7 @@ file is "-" or omitted. Writes the SVG to standard output, or to the one file
 named with --output; findings and a summary go to standard error.
 
 Options:
+  --animate[=on|off]     SVG playback (default on, overrides the source directive)
   --theme <${[...RENDER_THEMES.keys()].join('|')}>
                          Theme to draw (default: ${DEFAULT_RENDER_THEME})
   --format <svg|png>     Output format (default: svg). png is reserved: this
@@ -75,6 +76,7 @@ ${MAX_RENDER_RELATIONSHIPS} relationships, or whose SVG exceeds 2 MiB, are not d
 
 interface RenderArgs {
     readonly input?: string;
+    readonly animate?: boolean;
     readonly theme?: string;
     readonly format: RenderFormat;
     readonly view?: number;
@@ -87,6 +89,7 @@ class UsageError extends Error {}
 
 function parseRenderArgs(argv: readonly string[]): RenderArgs {
     let input: string | undefined;
+    let animate: boolean | undefined;
     let theme: string | undefined;
     let format: RenderFormat = 'svg';
     let view: number | undefined;
@@ -118,6 +121,10 @@ function parseRenderArgs(argv: readonly string[]): RenderArgs {
         const inline = equals === -1 ? undefined : arg.slice(equals + 1);
         let value: string;
         switch (flag) {
+            case '--animate':
+                if (inline !== undefined && inline !== 'on' && inline !== 'off') { throw new UsageError('--animate expects on or off'); }
+                animate = inline !== 'off';
+                break;
             case '--theme':
                 [value, index] = valueOf(flag, inline, index);
                 if (!RENDER_THEMES.has(value)) { throw new UsageError(`--theme must be one of ${[...RENDER_THEMES.keys()].join(', ')}`); }
@@ -150,7 +157,7 @@ function parseRenderArgs(argv: readonly string[]): RenderArgs {
                 throw new UsageError(`unknown option ${flag}`);
         }
     }
-    return { input, theme, format, view, output, help, version };
+    return { input, animate, theme, format, view, output, help, version };
 }
 
 /** One finding as `line:column severity ruleId message hint`, escaped so diagram text cannot forge a line. */
@@ -203,7 +210,7 @@ export function runRender(argv: readonly string[], io: RenderIo): number {
 
     let outcome;
     try {
-        outcome = io.render(source, { theme: args.theme, format: args.format, view: args.view, lint: normalizeLintOptions(true, undefined) });
+        outcome = io.render(source, { animate: args.animate, theme: args.theme, format: args.format, view: args.view, lint: normalizeLintOptions(true, undefined) });
     } catch (error) {
         say(error instanceof LintEngineError ? error.message : 'unexpected failure in the C4X engine');
         return RENDER_EXIT_USAGE;

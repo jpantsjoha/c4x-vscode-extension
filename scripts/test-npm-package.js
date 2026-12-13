@@ -120,8 +120,13 @@ async function main() {
 
     const sample = path.join(project, 'sample.c4x');
     fs.writeFileSync(sample, SAMPLE);
+    const animated = path.join(project, 'flow.c4x');
+    fs.writeFileSync(animated, SAMPLE + 'flow visit "Visit" user -> app\n');
+    assert.match(run(process.execPath, [script('c4x'), 'render', '--animate', animated], { cwd: project }).stdout, /<animateMotion/);
+    assert.doesNotMatch(run(process.execPath, [script('c4x'), 'render', '--animate=off', animated], { cwd: project }).stdout, /<animateMotion/);
     const rendered = run(process.execPath, [script('c4x'), 'render', sample], { cwd: project });
     assert.match(rendered.stdout, /^(<\?xml[^>]*>\s*)?<svg[\s\S]*<\/svg>\s*$/, 'c4x render wrote an SVG');
+    assert.match(rendered.stdout, /<animateMotion/, 'the installed package follows arrows by default');
     assert.ok(rendered.stdout.includes('User') && rendered.stdout.includes('App'), 'the SVG carries the sample labels');
     console.log(`ok  c4x render: ${rendered.stdout.length} bytes of SVG`);
 

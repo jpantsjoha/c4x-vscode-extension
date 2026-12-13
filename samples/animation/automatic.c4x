@@ -1,0 +1,9 @@
+%%{ c4: container }%%
+graph LR
+    Container(web, "Storefront", "Web", "Takes an order", $x="40", $y="60")
+    Container(api, "Order service", "Go", "Validates each order", $x="460", $y="60")
+    ContainerDb(db, "Order store", "SQL", "Keeps the order history", $x="880", $y="60")
+    web -->|Submits order| api
+    api -->|Saves order| db
+    db -->|Returns receipt| api
+    api -->|Confirms order| web

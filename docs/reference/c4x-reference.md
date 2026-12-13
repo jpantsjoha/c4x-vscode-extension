@@ -23,6 +23,7 @@ The notes next to the generator, `scripts/c4x-reference/annotations.ts`, hold th
 ## Statements
 
 - **Comment**: `%% text`. A comment. Runs to the end of the line. C4X comments start with `%%`; `//` and `#` are not comments.
+- **Flow**: `flow id "Name" $mode="loop" a -> (b & c) -> a`. A named flow for Markdown preview and animated SVG and HTML exports. Playback defaults on. Disable with animate: off in the directive or --animate=off.
 - **Title**: `title Text`. A title line. Parsed and dropped: it does not appear in the drawing.
 - **ClassDef**: `classDef name styles`. A Mermaid class definition. Parsed and ignored (C4X-L115). Use `elementStyle`.
 - **ClassAssignment**: `class id1, id2 TagName`. Adds a tag to elements by id. The tag then matches `elementStyle` rules.
@@ -539,6 +540,13 @@ region -->|Contains the| cluster
 - C4X-SYNTAX (error): The source does not parse. Always an error.
 - C4X-MODEL (error): The source parses but cannot be built into a model: an unknown element type, a repeated id, a relationship that names an unknown id, or `$code` on a kind other than Container and Component. Always an error.
 - C4X-LIMIT (error): The source parses but exceeds an input limit (see Input limits in the C4X reference): too many elements or relationships, a text field longer than 4,096 characters, or more than 256 entries in one attribute list, tag list or elementStyle. Always an error.
+- C4X-L117 (error): Missing flow relationship.
+- C4X-L118 (error): Unknown flow element.
+- C4X-L119 (error): Invalid flow dependency or duplicate id.
+- C4X-L120 (info): Explicit animation without relationships.
+- C4X-L121 (warning): Low token contrast.
+- C4X-L122 (info): Static fallback above 150 automatic arrows or concurrent tokens.
+- C4X-L123 (error): Invalid option, branch or too many hops.
 
 ## Known limitations
 
@@ -662,11 +670,13 @@ Every rule of `src/parser/c4x.pegjs`, with actions removed. The drift test fails
 
 ```text
 Start = _ directive:Directive? _ GraphKeyword _ direction:Direction _ statements:StatementList _
-Directive = "%%{" _ "c4:" _ view:Identifier _ "}%%"
+Directive = "%%{" _ "c4:" _ view:Identifier _ animate:(&"," "," _ "animate:" _ value:("on" / "off") _)? "}%%"
 GraphKeyword = "graph"
 Direction = "TB" / "BT" / "LR" / "RL"
 StatementList = head:Statement tail:(_ Statement)* / _
-Statement = Comment / Title / ClassDef / ClassAssignment / ElementStyle / Subgraph / DeploymentNode / BoundaryBlock / ElementCall / Element / Relationship
+Statement = Comment / Flow / Title / ClassDef / ClassAssignment / ElementStyle / Subgraph / DeploymentNode / BoundaryBlock / ElementCall / Element / Relationship
+Flow = &"flow" "flow" __ id:Identifier __ name:QuotedString options:(__ "$" key:Identifier "=" value:QuotedString)* __ first:Identifier rest:(_ "->" _ group:FlowGroup)+
+FlowGroup = "(" _ first:Identifier rest:(_ "&" _ id:Identifier)+ _ ")" / id:Identifier
 Title = "title" _ [^\n]*
 BoundaryBlock = NestEnter node:BoundaryBlockBody NestLeave / NestUndo
 BoundaryBlockBody = type:BoundaryType _ "(" _ id:Identifier _ "," _ label:QuotedString _ ")" _ NestOpen _ elements:SubgraphElementList _ "}"

@@ -1,0 +1,11 @@
+%%{ c4: container, animate: on }%%
+graph LR
+    Container(api, "API", "Go", "Serves requests")
+    ContainerDb(db, "Database", "SQL", "Stores orders")
+    Container(cache, "Cache", "Redis", "Caches recent orders")
+    api -->|Reads orders| db
+    api -->|Checks cache| cache
+    flow lookup "Lookup" $color="#3B5BDB"
+        api -> (db & cache) -> api
+    flow warm "Warm cache" $color="#A04070" $dot="s" $mode="once"
+        cache -> api

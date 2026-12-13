@@ -493,3 +493,18 @@ Sources: the [C4 diagram review checklist](https://c4model.com/diagrams/checklis
 ## Outside VS Code
 
 The same rules run from the command line, a Git hook, CI or an AI agent through `c4x-lint` and the MCP `lint_c4x` tool. See [C4X lint outside VS Code](C4X-LINT-CLI.md).
+
+## Flow diagnostics (unreleased)
+
+The model checks flows even when playback is off. Like style diagnostics,
+these have fixed severities. Flow errors prevent headless rendering.
+
+| ID | Severity | How to resolve |
+| --- | --- | --- |
+| C4X-L117 | Error | Declare a relationship for the missing hop in either direction. |
+| C4X-L118 | Error | Use the id of an existing element. |
+| C4X-L119 | Error | Give flows unique ids and remove cyclic starts or unknown flow and stage references. |
+| C4X-L120 | Info | Add relationships or remove the explicit animation request. |
+| C4X-L121 | Warning | Choose a token colour with at least 3:1 contrast on white and #1E1E1E. |
+| C4X-L122 | Info | Stay within 150 automatic arrows or 150 concurrent named tokens to restore motion. |
+| C4X-L123 | Error | Correct the option, rejoin a fork at one node or split more than 1000 hops. |

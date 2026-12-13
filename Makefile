@@ -92,7 +92,7 @@ test-live: ## [Test] Live Gemini generation gate (needs GEMINI_API_KEY; skips wi
 	@echo "🌐 Live generation gate (real Gemini API calls)..."
 	pnpm run test:live
 
-check-full: check test coverage coverage-all test-e2e test-perf test-vsix-smoke test-live package cve-scan ## [Check] Release gate: check plus every tier, live Gemini, package and audit
+check-full: check test coverage coverage-all test-e2e test-perf test-animation-preview test-vsix-smoke test-live package cve-scan ## [Check] Release gate: check plus every tier, live Gemini, package and audit
 	@echo "✅ Full checks passed!"
 
 # A release-level invocation cannot claim success by skipping the live check.
@@ -143,9 +143,14 @@ test-e2e: ## [Test] Playwright browser suite against the real preview client
 	@echo "🌐 Running end-to-end tests..."
 	pnpm run test:e2e
 
+.PHONY: test-animation-preview
+test-animation-preview: build ## [Test] Real VS Code Strict Markdown animation and edit continuity
+	node scripts/test-animation-preview.cjs --perf
+
 test-perf: ## [Test] Performance budgets
 	@echo "⚡ Running performance benchmarks..."
 	pnpm run bench
+	node ./node_modules/@playwright/test/cli.js test animation.spec.ts --grep "150 relationships"
 
 test-vsix-smoke: ## [Test] Package, install into a clean profile, activate, render
 	@echo "📦 Running clean packaged-VSIX smoke test..."
@@ -203,6 +208,7 @@ verify-docs: ## [Check] Markdown lint, C4X examples, links and section READMEs, 
 	@echo "🔗 Checking links and section READMEs..."
 	node scripts/check-links.js
 	@echo "🐍 Running strict C4X syntax check..."
+	python3 -B scripts/test_flow_syntax.py
 	python3 scripts/check_c4x_syntax.py $$(find . -name "*.md" -not -path "*/node_modules/*" -not -path "*/.git/*" -not -path "*/_agents/*" -not -path "*/.claude/*" -not -path "*/.tmp/*")
 
 # Clean build artifacts

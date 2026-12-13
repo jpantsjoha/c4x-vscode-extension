@@ -10,7 +10,7 @@ import { themeManager } from '../themes/ThemeManager';
 
 export async function exportSvgCommand(): Promise<void> {
     // Get current SVG from preview panel
-    const svg = PreviewPanel.getCurrentExportSvg?.();
+    const svg = await PreviewPanel.getVectorExportSvg();
 
     if (!svg) {
         const action = await vscode.window.showErrorMessage(

@@ -54,7 +54,7 @@ export class PdfExporter {
 
             // Show instructions and open in browser
             const action = await vscode.window.showInformationMessage(
-                'Opening in browser. Use Print dialog (Cmd/Ctrl+P) and select "Save as PDF"',
+                'PDF is static. Opening in browser. Use Print dialog (Cmd/Ctrl+P) and select "Save as PDF"',
                 'Open in Browser',
                 'Cancel'
             );

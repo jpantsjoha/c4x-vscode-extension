@@ -22,6 +22,10 @@ Key features:
 - Diagram generation from code with Gemini, or with a chat model already in VS Code (`c4x.ai.provider`).
 - An MCP server (`validate_c4x`, `lint_c4x`, `render_c4x`), an agent skill and plugins for Claude Code, Codex, Gemini CLI and Antigravity.
 
+| Development feature | SVG and HTML | Preview, PNG and PDF |
+| --- | --- | --- |
+| Flow playback | On by default for native diagrams | Static |
+
 ## 3. Release stage and where to see it
 
 Stage: public. The extension is published on two registries.
@@ -47,16 +51,16 @@ Dates are from [CHANGELOG.md](./CHANGELOG.md) and the Git tags.
 
 ## 5. How it works
 
-A diagram is text. A Peggy grammar parses it into a model, a layout engine places the elements, and a renderer draws SVG. The preview, the exports, the CLI and the MCP server all call the same renderer, so a diagram looks the same everywhere. Edits made by dragging go through a write-back layer that changes the source text, so the text stays the single source of truth and the diff stays reviewable. This answers the problem in section 1: the diagram lives in the repository, changes with the code and shows in the pull request.
+A diagram is text. A Peggy grammar parses it into a model, a layout engine places the elements, and a renderer draws SVG. The preview, the exports, the CLI and the MCP server all call the same renderer, with motion enabled by default for native SVG and HTML exports in the development build. Edits made by dragging go through a write-back layer that changes the source text, so the text stays the single source of truth and the diff stays reviewable. This answers the problem in section 1: the diagram lives in the repository, changes with the code and shows in the pull request.
 
 ```mermaid
 flowchart LR
   src[".c4x file or Markdown fence"] --> parser["Parser"]
   plant["PlantUML / Structurizr import"] --> parser
-  parser --> model["Model builder"]
+  parser --> model["Model builder and flows"]
   model --> lint["Lint rules"]
   model --> layout["Dagre layout"]
-  layout --> render["SVG renderer and themes"]
+  layout --> render["SvgBuilder and optional export motion"]
   render --> preview["Preview and visual editor"]
   render --> export["Exports: SVG PNG PDF HTML"]
   render --> cli["c4x CLI and MCP server"]
@@ -100,3 +104,7 @@ flowchart LR
 ## 7. More
 
 [run_instruction.md](./run_instruction.md) (build, run, test) · [DEPENDENCIES.md](./DEPENDENCIES.md) · [CHANGELOG.md](./CHANGELOG.md) · [NOTICE.md](./NOTICE.md) · [docs index](./docs/README.md) · [SECURITY.md](./SECURITY.md) · [CONTRIBUTING.md](./CONTRIBUTING.md)
+
+## Unreleased export pipeline (C4X-ANIM)
+
+Native parser → model with flows → automatic layout with animation spacing → SvgBuilder with optional motion → Markdown preview, SVG and HTML. The visual editor, PNG and PDF stay static. See [ADR-003](docs/adr/003-markdown-playback.md).

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 850 1432" role="img">
+  <rect x="0" y="0" width="850" height="1432" fill="#FFFFFF" />
+  
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+      </defs>
+  
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+<g class="boundary" data-id="internet-banking-system-boundary-0" data-label-position="bottom-left" data-label-reserve="48" data-label-min-width="185">
+    <rect x="176.30" y="33.42" width="623.70" height="753.43"
+          rx="8" ry="8"
+          fill="none"
+          stroke="#1168BD"
+          stroke-width="1"
+          opacity="1" />
+    <text x="186.30" y="760.85"
+          fill="#1168BD"
+          font-size="14"
+          font-family="Arial, sans-serif"
+          font-weight="bold">Internet Banking System</text>
+    <text class="boundary-type" x="186.30" y="776.85"
+          fill="#1168BD"
+          font-size="12"
+          font-family="Arial, sans-serif">[Software System]</text>
+  </g>
+    </g>
+    <g class="nodes">
+<g class="node" data-id="static" data-shape="folder" data-type-label="Container" >
+    <path d="M 370.00 223.42 L 370.00 107.42 L 377.20 107.42 L 377.20 97.42 A 4.00 4.00 0 0 1 381.20 93.42 L 450.00 93.42 A 4.00 4.00 0 0 1 454.00 97.42 L 454.00 107.42 L 610.00 107.42 L 610.00 223.42 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="490.00" y="157.42" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Static Content</text>
+    <text data-field="technology" x="490.00" y="173.42" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Directory]</text>
+    <text data-field="description" x="490.00" y="189.42" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">HTML, CSS, JavaScript, etc.</text>
+  </g>
+<g class="node" data-id="ui" data-shape="webBrowser" data-type-label="Container" >
+    <rect x="370.00" y="253.12" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <g class="shape-detail"><rect data-paint="stroke" x="370.00" y="253.12" width="240.00" height="18.00" rx="6" ry="6" fill="#1168BD" stroke="none" /><circle data-paint="fill" cx="381.70" cy="262.12" r="3.60" fill="#FFFFFF" stroke="none" /><circle data-paint="fill" cx="394.30" cy="262.12" r="3.60" fill="#FFFFFF" stroke="none" /><circle data-paint="fill" cx="406.90" cy="262.12" r="3.60" fill="#FFFFFF" stroke="none" /><rect data-paint="fill" x="416.80" y="258.07" width="186.00" height="8.10" rx="4.05" ry="4.05" fill="#FFFFFF" stroke="none" /></g>
+<text data-field="label" x="490.00" y="301.12" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">UI</text>
+    <text data-field="technology" x="490.00" y="317.12" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: JavaScript and Angular]</text>
+    <text data-field="description" x="490.00" y="333.12" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="490.00" y="333.12">Single-page app that provides Internet</tspan><tspan x="490.00" y="349.12">banking functionality to customers via</tspan><tspan x="490.00" y="365.12">their web browser.</tspan></text>
+  </g>
+<g class="node" data-id="backend" data-shape="terminal" data-type-label="Container" >
+    <rect x="370.00" y="412.71" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <g class="shape-detail"><path data-paint="line" d="M 382.00 422.71 L 390.00 428.71 L 382.00 434.71 M 394.00 436.71 L 406.00 436.71" fill="none" stroke="#1168BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g>
+<text data-field="label" x="490.00" y="473.71" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Backend</text>
+    <text data-field="technology" x="490.00" y="489.71" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Java and Spring Boot]</text>
+    <text data-field="description" x="490.00" y="505.71" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="490.00" y="505.71">Provides Internet banking functionality</tspan><tspan x="490.00" y="521.71">via a JSON/HTTPS API.</tspan></text>
+  </g>
+<g class="node" data-id="statements" data-shape="bucket" data-type-label="Container" >
+    <path d="M 216.30 626.85 L 240.30 734.85 A 96.00 12.00 0 0 0 432.30 734.85 L 456.30 626.85 A 120.00 12.00 0 0 0 216.30 626.85 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <path d="M 216.30 626.85 A 120.00 12.00 0 0 0 456.30 626.85" fill="none" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="336.30" y="662.85" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Statement Store</text>
+    <text data-field="technology" x="336.30" y="678.85" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic"><tspan x="336.30" y="678.85">[Container: Amazon Web</tspan><tspan x="336.30" y="694.85">Services S3 Bucket]</tspan></text>
+    <text data-field="description" x="336.30" y="710.85" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="336.30" y="710.85">Bank account statements</tspan><tspan x="336.30" y="726.85">rendered as PDF files.</tspan></text>
+  </g>
+<g class="node database" data-id="db" data-type-label="Container" >
+    <path d="M 520.00 584.21 L 520.00 690.21 A 120.00 12 0 0 0 760.00 690.21 L 760.00 584.21 A 120.00 12 0 0 0 520.00 584.21 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <path d="M 520.00 584.21 A 120.00 12 0 0 1 760.00 584.21" fill="none" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="640.00" y="621.21" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Database</text>
+    <text data-field="technology" x="640.00" y="637.21" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: MySQL Database Schema]</text>
+    <text data-field="description" x="640.00" y="653.21" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="640.00" y="653.21">User account information, access logs,</tspan><tspan x="640.00" y="669.21">etc.</tspan></text>
+  </g>
+<g class="node" data-id="customer" data-shape="person" data-type-label="Person" >
+    <rect x="475.00" y="1283.60" width="200.00" height="98.40" rx="36.00" ry="36.00" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+    <circle cx="575.00" cy="1257.20" r="35.20" fill="#FFFFFF" stroke="#297E06" stroke-width="2" />
+<text data-field="label" x="575.00" y="1324.80" fill="#297E06" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold"><title>Personal Banking Customer</title><tspan x="575.00" y="1324.80">Personal Banking…</tspan></text>
+    <text data-field="technology" x="575.00" y="1340.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Person]</text>
+    <text data-field="description" x="575.00" y="1356.80" fill="#297E06" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><title>A customer of the bank with one or more personal bank accounts.</title><tspan x="575.00" y="1356.80">A customer of the bank wit…</tspan></text>
+  </g>
+<g class="node" data-id="core" data-type-label="Software System" >
+    <rect x="40.00" y="1002.00" width="260.00" height="140.00" rx="6" ry="6" fill="#FFFFFF" stroke="#BF101D" stroke-width="2" />
+<text data-field="label" x="170.00" y="1048.00" fill="#BF101D" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Core Banking System</text>
+    <text data-field="technology" x="170.00" y="1064.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Software System]</text>
+    <text data-field="description" x="170.00" y="1080.00" fill="#BF101D" text-anchor="middle" font-size="12" font-family="Arial, sans-serif"><tspan x="170.00" y="1080.00">Handles core banking functions including</tspan><tspan x="170.00" y="1096.00">customer information, bank account</tspan><tspan x="170.00" y="1112.00">management, transactions, etc.</tspan></text>
+  </g>
+<g class="node" data-id="email" data-type-label="Software System" >
+    <rect x="360.00" y="1002.00" width="260.00" height="140.00" rx="6" ry="6" fill="#FFFFFF" stroke="#ED8609" stroke-width="2" />
+<text data-field="label" x="490.00" y="1056.00" fill="#B35F00" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold"><tspan x="490.00" y="1056.00">Amazon Web Services Simple</tspan><tspan x="490.00" y="1072.00">Email Service</tspan></text>
+    <text data-field="technology" x="490.00" y="1088.00" fill="#B35F00" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Software System]</text>
+    <text data-field="description" x="490.00" y="1104.00" fill="#B35F00" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Cloud-based email service provider.</text>
+  </g>
+    </g>
+    <g class="edges">
+<g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M670.40,1302.00 L784.00,1302.00 L784.00,158.42 L610.00,158.42" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M670.40,1302.00 L784.00,1302.00 L784.00,158.42 L610.00,158.42" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="784.00" y="724.21" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Loads the UI from</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M670.40,1302.00 L784.00,1302.00 L784.00,318.12 L610.00,318.12" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M670.40,1302.00 L784.00,1302.00 L784.00,318.12 L610.00,318.12" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="680.80" y="804.06" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Views account balances and makes payments using</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M490.00,223.42 L490.00,253.12" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M490.00,223.42 L490.00,253.12" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="490.00" y="234.77" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Delivers the UI to</text>
+    <text data-field="relationship-technology" x="490.00" y="247.77" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-3">
+    <path class="edge-hit-area" d="M490.00,383.12 L490.00,412.71" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M490.00,383.12 L490.00,412.71" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="490.00" y="394.41" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Makes API calls to</text>
+    <text data-field="relationship-technology" x="490.00" y="407.41" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[JSON/HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-4">
+    <path class="edge-hit-area" d="M490.00,542.71 L336.30,614.85" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M490.00,542.71 L336.30,614.85" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="413.15" y="569.28" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reads from and writes to</text>
+    <text data-field="relationship-technology" x="413.15" y="582.28" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[AWS S3 API/HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-5">
+    <path class="edge-hit-area" d="M490.00,542.71 L640.00,572.21" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M490.00,542.71 L640.00,572.21" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="595.00" y="553.96" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Reads from and writes to</text>
+    <text data-field="relationship-technology" x="595.00" y="566.96" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[MySQL protocol/TLS]</text>
+  </g>
+<g class="edge" data-id="rel-6">
+    <path class="edge-hit-area" d="M370.00,477.71 L170.00,477.71 L170.00,1002.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M370.00,477.71 L170.00,477.71 L170.00,1002.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="170.00" y="835.21" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Makes API calls to</text>
+    <text data-field="relationship-technology" x="170.00" y="848.21" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[XML/HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-7">
+    <path class="edge-hit-area" d="M490.00,542.71 L490.00,1002.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M490.00,542.71 L490.00,1002.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="490.00" y="762.85" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Sends e-mails to customers using</text>
+    <text data-field="relationship-technology" x="490.00" y="775.85" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="11" font-style="italic" font-family="Arial, sans-serif">[JSON/HTTPS]</text>
+  </g>
+<g class="edge" data-id="rel-8">
+    <path class="edge-hit-area" d="M490.00,1142.00 L575.00,1222.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M490.00,1142.00 L575.00,1222.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <text x="532.50" y="1176.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Sends e-mails to</text>
+  </g>
+    </g>
+  </g>
+</svg>

@@ -152,6 +152,8 @@ export interface RawBoundary {
 }
 
 export interface ParseResult {
+    animate?: boolean;
+    flows?: (import('../model/flows').Flow & { loc?: PegLocation })[];
     viewType: C4ViewType;
     direction: 'TB' | 'BT' | 'LR' | 'RL';
     /** True when the user wrote an explicit `graph TB|LR|…` directive */

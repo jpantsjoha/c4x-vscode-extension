@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="220" viewBox="0 0 1150 220" role="img">
+  <rect x="0" y="0" width="1150" height="220" fill="#FFFFFF" />
+  
+      <defs>
+        <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+          <feOffset in="blur" dx="3" dy="3" result="offsetBlur"/>
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.3"/>
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <marker id="c4x-arrow-uses" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-async" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+        <marker id="c4x-arrow-sync" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L10,3.5 L0,7 z" fill="#444444" fill-opacity="1" />
+        </marker>
+      </defs>
+  
+  <g class="diagram-content" transform="translate(0, 0)">
+    <g class="boundaries">
+
+    </g>
+    <g class="nodes">
+<g class="node" data-id="web" data-type-label="Container" >
+    <rect x="40.00" y="60.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="160.00" y="117.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Storefront</text>
+    <text data-field="technology" x="160.00" y="133.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Web]</text>
+    <text data-field="description" x="160.00" y="149.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Takes an order</text>
+  </g>
+<g class="node" data-id="api" data-type-label="Container" >
+    <rect x="460.00" y="60.00" width="240.00" height="130.00" rx="6" ry="6" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="580.00" y="117.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Order service</text>
+    <text data-field="technology" x="580.00" y="133.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: Go]</text>
+    <text data-field="description" x="580.00" y="149.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Validates each order</text>
+  </g>
+<g class="node database" data-id="db" data-type-label="Container" >
+    <path d="M 880.00 72.00 L 880.00 178.00 A 120.00 12 0 0 0 1120.00 178.00 L 1120.00 72.00 A 120.00 12 0 0 0 880.00 72.00 Z" fill="#FFFFFF" stroke="#1168BD" stroke-width="2" />
+    <path d="M 880.00 72.00 A 120.00 12 0 0 1 1120.00 72.00" fill="none" stroke="#1168BD" stroke-width="2" />
+<text data-field="label" x="1000.00" y="117.00" fill="#1168BD" text-anchor="middle" font-size="14" font-family="Arial, sans-serif" font-weight="bold">Order store</text>
+    <text data-field="technology" x="1000.00" y="133.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif" font-style="italic">[Container: SQL]</text>
+    <text data-field="description" x="1000.00" y="149.00" fill="#1168BD" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Keeps the order history</text>
+  </g>
+    </g>
+    <g class="edges">
+<style>@media (prefers-reduced-motion:reduce){.c4x-token{display:none}}@media (prefers-reduced-motion:no-preference){.c4x-flow-playing .c4x-flow-static{display:none}}</style><g class="c4x-flow-playing"><g class="edge" data-id="rel-0">
+    <path class="edge-hit-area" d="M280.00,135.00 L460.00,135.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M280.00,135.00 L460.00,135.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M280.00,135.00 L460.00,135.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Arrow direction · 1</title>
+<animate attributeName="opacity" begin="0ms" dur="5000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;1" values="1;0;0"/>
+<path d="M280.00,135.00 L460.00,135.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M280.00,135.00 L460.00,135.00" begin="0ms" dur="5000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.2;1" keyPoints="0;1;1"/></circle></g><text x="370.00" y="129.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Submits order</text>
+  </g>
+<g class="edge" data-id="rel-1">
+    <path class="edge-hit-area" d="M700.00,135.00 L880.00,135.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M700.00,135.00 L880.00,135.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M700.00,135.00 L880.00,135.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Arrow direction · 2</title>
+<animate attributeName="opacity" begin="1000ms" dur="5000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;1" values="1;0;0"/>
+<path d="M700.00,135.00 L880.00,135.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M700.00,135.00 L880.00,135.00" begin="1000ms" dur="5000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.2;1" keyPoints="0;1;1"/></circle></g><text x="790.00" y="129.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Saves order</text>
+  </g>
+<g class="edge" data-id="rel-2">
+    <path class="edge-hit-area" d="M880.00,115.00 L700.00,115.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M880.00,115.00 L700.00,115.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M880.00,115.00 L700.00,115.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Arrow direction · 3</title>
+<animate attributeName="opacity" begin="2000ms" dur="5000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;1" values="1;0;0"/>
+<path d="M880.00,115.00 L700.00,115.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M880.00,115.00 L700.00,115.00" begin="2000ms" dur="5000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.2;1" keyPoints="0;1;1"/></circle></g><text x="790.00" y="109.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Returns receipt</text>
+  </g>
+<g class="edge" data-id="rel-3">
+    <path class="edge-hit-area" d="M460.00,115.00 L280.00,115.00" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke" />
+    <path d="M460.00,115.00 L280.00,115.00" fill="none" stroke="#444444" stroke-width="2" marker-end="url(#c4x-arrow-uses)" stroke-dasharray="8,4" />
+    <path class="c4x-flow-static" pointer-events="none" d="M460.00,115.00 L280.00,115.00" stroke="#444444" stroke-width="5" fill="none" opacity=".65"/><g class="c4x-token" pointer-events="none" opacity="0"><title>Arrow direction · 4</title>
+<animate attributeName="opacity" begin="3000ms" dur="5000ms" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.2;1" values="1;0;0"/>
+<path d="M460.00,115.00 L280.00,115.00" stroke="#444444" stroke-width="5" opacity=".55" fill="none"/>
+<circle r="6" fill="#444444"><animateMotion path="M460.00,115.00 L280.00,115.00" begin="3000ms" dur="5000ms" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.2;1" keyPoints="0;1;1"/></circle></g><text x="370.00" y="109.00" fill="#444444" stroke="#FFFFFF" stroke-width="2" paint-order="stroke" text-anchor="middle" font-size="12" font-family="Arial, sans-serif">Confirms order</text>
+  </g></g>
+    </g>
+  </g>
+</svg>

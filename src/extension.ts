@@ -194,7 +194,10 @@ export function activate(context: vscode.ExtensionContext) {
     } : {}),
     extendMarkdownIt(md: import('markdown-it')) {
       try {
-        return c4xPlugin(md, { editLinkScheme: vscode.env.uriScheme });
+        return c4xPlugin(md, {
+          editLinkScheme: vscode.env.uriScheme,
+          previewDocument: uri => vscode.workspace.textDocuments.find(doc => doc.uri.toString() === uri),
+        });
       } catch (error) {
         console.error('[C4X] Failed to extend Markdown-It:', error);
         // Return unmodified instance to prevent breaking markdown preview

@@ -195,6 +195,8 @@ How an entry is labelled:
 | Setting | Default | Effect |
 |---|---|---|
 | `c4x.legend.show` | `true` | Show the key overlay in the preview. |
+| `c4x.animation.enabled` | `true` | Follow arrows in Markdown preview, SVG, Copy SVG and HTML. Fence overrides diagram, which overrides workspace. Refresh Markdown preview after changing settings. |
+| `c4x.animation.spacing` | `auto` | Increase automatic node and rank spacing by 20%. Choose `none` or a multiplier from 1 to 3. Saved positions are preserved. |
 | `c4x.export.includeKey` | `false` | Add the key below the diagram in SVG, PNG, PDF and HTML exports, Copy SVG and the Markdown preview. Read when each export runs, so a change applies to the next export. |
 
 ## Architecture conformance
@@ -340,3 +342,27 @@ See the maintainer capability matrix and Known Limitations (`docs/features/`, no
 - Reload the Markdown preview after correcting syntax.
 
 For additional cases, see [Troubleshooting](TROUBLESHOOTING.md) and the [FAQ](FAQ.md).
+
+## Animate a data flow
+
+In the development build, open the [order example](../samples/animation/automatic.c4x)
+and export SVG from the preview. Open the saved file in a browser. The token
+travels from the storefront to the order service and store. The receipt and
+confirmation travel back on their own arrows. This works without a flow
+declaration. Use `graph LR` for a left-to-right layout.
+
+![Outbound order and return receipt](../samples/animation/automatic.gif)
+
+Paste the example into a C4X fence and open Markdown preview to see the
+same motion. While you fix an incomplete edit, the last valid diagram can
+remain visible beside the error. The visual editor stays static for dragging
+and selecting. Use `animate: off` in the diagram directive or `animate=off`
+on a fence for static Markdown preview and HTML. To control
+the sequence, [name a flow](c4x-syntax.md#animated-exports-unreleased)
+or follow this [dynamic example](../samples/animation/briefing.c4x).
+
+![Three steps from the harness to the model](../samples/animation/briefing.gif)
+
+Embed a committed SVG as an image on GitHub. A raw C4X fence will not play.
+Use the [GIF](../samples/animation/briefing.gif) or [MP4](../samples/animation/briefing.mp4)
+in Google Slides and check playback in Present mode. PNG and PDF are static.

@@ -64,7 +64,14 @@ export const LAYOUT_SPACING_PRESETS: Readonly<Record<LayoutSpacingPreset, Layout
  * defaulting to `balanced` when the VS Code configuration API is unavailable
  * (standalone unit tests and scripts) or the configured value is unrecognised.
  */
-export function resolveLayoutSpacing(): LayoutSpacing {
+export function animationSpacing(base: LayoutSpacing, value: unknown = 'auto'): LayoutSpacing {
+  const factor = value === 'none' ? 1 :
+    typeof value === 'number' && value >= 1 && value <= 3 ? value : 1.2;
+  return { nodesep: base.nodesep * factor, ranksep: base.ranksep * factor };
+}
+
+export function resolveLayoutSpacing(animated = false): LayoutSpacing {
+  let multiplier: unknown;
   let preset: string | undefined;
   try {
     // Keep this layout module usable by standalone unit tests and scripts, where
@@ -73,11 +80,14 @@ export function resolveLayoutSpacing(): LayoutSpacing {
     const vscode = require('vscode') as {
       workspace?: { getConfiguration?(section?: string): { get<T>(key: string): T | undefined } };
     };
-    preset = vscode.workspace?.getConfiguration?.('c4x')?.get<string>('layout.spacing');
+    const config = vscode.workspace?.getConfiguration?.('c4x');
+    preset = config?.get<string>('layout.spacing');
+    if (animated) { multiplier = config?.get('animation.spacing'); }
   } catch {
     // No VS Code runtime to read configuration from: use the default preset.
   }
-  return LAYOUT_SPACING_PRESETS[preset as LayoutSpacingPreset] ?? LAYOUT_SPACING_PRESETS.balanced;
+  const base = LAYOUT_SPACING_PRESETS[preset as LayoutSpacingPreset] ?? LAYOUT_SPACING_PRESETS.balanced;
+  return animated ? animationSpacing(base, multiplier) : base;
 }
 
 /**

@@ -5,7 +5,7 @@ From 1.9.0 an AI coding agent, a script or a CI job can draw a C4X diagram as SV
 - **`render_c4x`**, a tool on the C4X MCP server (`mcp/c4x-mcp-server.bundle.cjs`), for agents;
 - **`c4x render`**, a command in the single-file bundle `cli/c4x.cjs`, for shells, hooks and CI.
 
-Both call the parser, model builder, lint rules, layout and SVG renderer the extension's preview uses, so the picture is the preview's picture. A test renders every snapshot fixture, in every theme, through the extension's code path, the MCP bundle and the CLI bundle, and fails if the three disagree.
+Both call the parser, model builder, lint rules, layout and SVG renderer the extension's preview uses, with the same arrow playback as Markdown preview and SVG export. A test renders every snapshot fixture, in every theme, through the extension's code path, the MCP bundle and the CLI bundle, and fails if the three disagree.
 
 ## Example
 
@@ -31,7 +31,7 @@ Then draw it in the `c4-model` theme:
 
 ```sh
 node cli/c4x.cjs render --theme c4-model web-shop.c4x -o web-shop.svg
-# c4x render: drawn in the c4-model theme: 8051 bytes, 0 findings
+# The exported SVG follows arrows automatically.
 ```
 
 ![The web shop container view drawn by c4x render in the c4-model theme](images/render/web-shop-container-c4-model.png)
@@ -41,12 +41,13 @@ An agent gets the same SVG from `render_c4x` with `{ "code": "<the source above>
 ## `c4x render`
 
 ```text
-c4x render [--theme <name>] [--format svg|png] [--view <n>] [-o <file>] [file.c4x | -]
+c4x render [--animate[=on|off]] [--theme <name>] [--format svg|png] [--view <n>] [-o <file>] [file.c4x | -]
 ```
 
 | Option | Meaning |
 |---|---|
 | `file.c4x` | The diagram to draw. `-`, or no file, reads standard input. |
+| `--animate`, `--animate=on`, `--animate=off` | Unreleased. Override source playback for [flows](c4x-syntax.md#animated-exports-unreleased). On by default. Use `--animate=off` for the original static bytes. |
 | `--theme` | `classic` (the default, as in the extension), `c4-model`, `c4-standard`, `modern`, `muted` or `high-contrast`. `auto` follows the editor's colours, so it is not offered. |
 | `--format` | `svg` (the default). `png` is reserved: this version writes the SVG and says PNG is not available. |
 | `--view` | 0-based view to draw. A C4X source has one view, `0`. |
@@ -68,6 +69,7 @@ The SVG goes to standard output, or to the one file named with `-o`. Nothing els
 | Input | Meaning |
 |---|---|
 | `code` (required) | The C4X source: the body of a `.c4x` file or of a `c4x` fence. |
+| `animate` | Optional boolean, equivalent to the CLI on/off override. |
 | `theme` | As `--theme` above. |
 | `view` | As `--view` above. |
 | `format` | As `--format` above. |

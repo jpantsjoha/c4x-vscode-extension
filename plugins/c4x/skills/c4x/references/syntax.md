@@ -204,6 +204,13 @@ What each finding says and how to fix it:
 - C4X-SYNTAX (error): The source does not parse. Always an error.
 - C4X-MODEL (error): The source parses but cannot be built into a model: an unknown element type, a repeated id, a relationship that names an unknown id, or `$code` on a kind other than Container and Component. Always an error.
 - C4X-LIMIT (error): The source parses but exceeds an input limit (see Input limits in the C4X reference): too many elements or relationships, a text field longer than 4,096 characters, or more than 256 entries in one attribute list, tag list or elementStyle. Always an error.
+- C4X-L117 (error): Missing flow relationship.
+- C4X-L118 (error): Unknown flow element.
+- C4X-L119 (error): Invalid flow dependency or duplicate id.
+- C4X-L120 (info): Explicit animation without relationships.
+- C4X-L121 (warning): Low token contrast.
+- C4X-L122 (info): Static fallback above 150 automatic arrows or concurrent tokens.
+- C4X-L123 (error): Invalid option, branch or too many hops.
 
 ## Rules for writing C4X
 

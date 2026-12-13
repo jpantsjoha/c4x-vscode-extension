@@ -77,3 +77,6 @@ playwright-report/
 # Written at the root of the extension-host test workspace by test/suite/sidecar-save.test.ts and
 # removed afterwards; an interrupted run must not leave it to be committed.
 /.c4x-layout.json
+
+# Snapshot baselines must travel with the test suite.
+!src/__tests__/snapshots/golden/**/*.svg

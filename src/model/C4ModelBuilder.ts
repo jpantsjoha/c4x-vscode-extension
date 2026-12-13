@@ -1,3 +1,4 @@
+import { AUTOMATIC_EDGE_LIMIT, resolveFlows } from './flows';
 import { C4XParseError, ParseResult, RawElement, RawRelationship, RawBoundary } from '../parser';
 import {
     C4Element,
@@ -67,6 +68,8 @@ export class C4ModelBuilder {
 
         const view: C4View = {
             type: parseResult.viewType,
+            ...(parseResult.animate !== undefined ? { animate: parseResult.animate } : {}),
+            ...(parseResult.flows ? { flows: parseResult.flows } : {}),
             // Only propagate direction when the user explicitly wrote a graph directive.
             // Undefined signals the layout engine to auto-detect based on element count.
             direction: parseResult.hasExplicitDirection ? parseResult.direction : undefined,
@@ -92,6 +95,9 @@ export class C4ModelBuilder {
             isKnownSprite: this.options.isKnownSprite ?? isBundledSpriteId,
             elements,
         });
+        if (view.flows || view.animate || view.relationships.length > AUTOMATIC_EDGE_LIMIT) {
+            diagnostics.push(...resolveFlows(view).diagnostics);
+        }
         for (const classDef of parseResult.classDefinitions ?? []) {
             diagnostics.push({
                 code: STYLE_DIAGNOSTIC_CODES.classDefNoEffect,

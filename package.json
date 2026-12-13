@@ -424,6 +424,19 @@
           "default": true,
           "description": "Show the diagram legend overlay in the preview (default). The legend floats over the canvas — drag it or use arrow keys to reposition — and lists only the element types present in the current diagram. Set to false to hide it entirely."
         },
+        "c4x.animation.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Follow C4X arrows in Markdown preview, SVG and HTML. Diagram and fence settings take priority."
+        },
+        "c4x.animation.spacing": {
+          "anyOf": [
+            { "type": "string", "enum": ["auto", "none"] },
+            { "type": "number", "minimum": 1, "maximum": 3 }
+          ],
+          "default": "auto",
+          "description": "Automatic layout spacing with motion. Auto adds 20%, none keeps the original spacing, or choose a multiplier from 1 to 3."
+        },
         "c4x.export.includeKey": {
           "type": "boolean",
           "default": false,
@@ -790,6 +803,8 @@
       ]
     },
     "overrides": {
+      "cross-spawn@>=7 <7.1.1": "7.1.1",
+      "ws@>=8 <8.23.0": "8.23.2",
       "@hono/node-server": "1.19.15",
       "express-rate-limit": "8.5.2",
       "fast-uri": "3.1.8",
