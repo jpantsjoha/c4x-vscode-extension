@@ -4,18 +4,47 @@ All notable changes to the "c4x" extension will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.7] - 2026-12-23
+
+### Highlights
+
+- **Diagrams for humans.** This update brings together the changes since 1.9.2. Use C4X to check whether the system your agents built matches the architecture your team agreed on.
+- **What did we build, and is it what we agreed?** Start with the code in a folder, then compare the design with selected project documentation. Follow the evidence before you sign off.
+- **One project, three conversations.** Show stakeholders the system context, trace a request across containers with the team or open a component view with a new engineer.
+
 ### Added
 
-- Markdown preview, native SVG and HTML exports now follow relationship arrows by default. During incomplete edits the Markdown preview can keep the last valid diagram beside the error. The visual editor stays static. Set `c4x.animation.enabled` or `c4x.animation.spacing` to customise playback. Named flows and dynamic steps take priority. Use `--animate=off` or MCP `animate: false` for the previous static output. [Release notes](docs/releases/animation.md).
-
-### Fixed
-
-- Separate overlapping labels on opposing arrows in animated diagrams.
-- Update transitive cross-spawn and ws packages to resolve the critical and high dependency audit findings.
+- Right-click a folder for **Generate HLD (Beta)**. Get a Markdown draft with diagrams, a short evidence summary and links to files and lines.
+- Choose **Enhance HLD with documentation** on a saved C4X code draft. Review the differences, keep the diagrams and save a separate final draft.
+- In **Final HLD Layout**, reorder supported headings, nest subsections, omit optional topics or reset the outline.
+- Generate a C1, C2, C3 or custom diagram from a folder. Start from selected text or insert a diagram from the current folder into Markdown.
+- Choose a supported Antigravity, Codex or Claude Code sign-in, a Gemini API key or an available VS Code chat model for compatible commands. Review the destination before you send.
+- Set the path for a whole diagram, override individual arrows and drag endpoints to another side of a box.
+- Turn playback on or off per diagram. Follow the flow in Markdown preview and animated SVG or HTML exports.
 
 ### Changed
 
-- Docs: 'Diagrams for humans' positioning. The README opens with the new tagline, a lead paragraph, the AI features and the C4 model attribution, and gains a "Why diagrams for humans" section. The extension description and keywords (`ai`, `gemini`, `mcp`) match; the Marketplace and Open VSX listings pick them up with the next release.
+- Gemini defaults to Helium with medium thinking for text. Existing explicit settings take precedence. Hydrogen replaces Flash-Lite as the text fallback.
+- Automatic selection fits large folders to the input budget. Inspect full files and excerpts, review estimated tokens and adjust the selection before sending.
+- The AI Providers view shows sign-in status and preferences. Choose Gemini text and image models separately.
+- [Watch the C4X 2.1 walkthrough](https://youtu.be/01B70Ubxrqw). Follow a request through Drumroll and turn a design assumption into a test.
+- Follow the illustrated onboarding guide and compare the two Atlas drafts without sending your own code.
+
+### Fixed
+
+- Keep bent connectors attached while editing, separate opposite arrows and contain nested deployment nodes.
+- Close the diagram editor after saving or discarding changes. Protect existing files and unsaved documents during generation.
+- For folder diagrams, HLD drafts and documentation enhancement, an eligible Gemini quota or service error can trigger one disclosed retry on Hydrogen with the same key. C4X checks model availability and capacity first. It never switches to a subscription automatically during the retry.
+- Distinguish quota limits, timeouts and oversized requests. Preserve the original HLD when a documentation check fails.
+
+### Security
+
+- Improve credential checks for multiline strings and update build and runtime dependencies. Review the selected files and provider before sending.
+
+### Known limitations
+
+- Enhancement starts with a C4X code draft. It excludes PDFs, Office documents and Git history. Kimi uses manual handoff.
+- Local sign-in can send data to a provider. Assistant tools may access additional files. A generated design still needs human review.
 
 ## [1.9.2] - 2026-11-19
 

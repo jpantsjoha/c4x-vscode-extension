@@ -5,7 +5,7 @@ graph LR
     Container(cache, "Cache", "Redis", "Caches recent orders")
     api -->|Reads orders| db
     api -->|Checks cache| cache
-    flow lookup "Lookup" $color="#3B5BDB"
+    flow lookup "Lookup" $color="#526FDE"
         api -> (db & cache) -> api
-    flow warm "Warm cache" $color="#A04070" $dot="s" $mode="once"
+    flow warm "Warm cache" $color="#BB5387" $dot="s" $mode="once"
         cache -> api

@@ -4,12 +4,14 @@
 > **Can't see the diagrams?**
 > You need the **[C4X VS Code Extension](https://marketplace.visualstudio.com/items?itemName=jpantsjoha.c4x)** to view the live visualizations below. Otherwise, you'll only see the source code.
 
-**Version**: 1.9.2
+**Version**: 1.10.0
 **Last Updated**: 2026-11-16
 
 This document provides a gallery of C4 diagrams created with C4X. These examples demonstrate the core capabilities of the extension, including filled-box C4 styling, auto-scaling text, and support for complex architectures.
 
 All examples use the `.c4x` DSL format unless otherwise noted.
+
+[Try a delivery lookup](../samples/hld/README.md). Start with a short script, pick C1, C2 or C3 and compare the HLD before and after a storage change.
 
 **More examples**:
 - [All C4 View Levels](./EXAMPLES-VIEWS.md) -- C1 through C4 + Dynamic diagrams, relationship types, database variants

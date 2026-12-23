@@ -19,21 +19,21 @@ Run `C4X: Set Gemini API Key` from the Command Palette (`Cmd+Shift+P`). The key 
 
 ### 3. Choose a Model
 
-C4X defaults to `gemini-3.8-flash` with automatic failover to `gemini-3.1-pro-preview`.
+C4X defaults to `gemini-helium` with medium thinking. Folder diagrams and HLD generation use the model shown at confirmation. If a request fails, review the message and choose another model before resending.
 
 ```json
 {
-  "c4x.ai.model": "gemini-3.8-flash"
+  "c4x.ai.model": "gemini-helium"
 }
 ```
 
 | Model | Use case |
 |-------|----------|
-| `gemini-3.8-flash` | **Default**. Newest generally available flash model |
+| `gemini-helium` | **Default**. Medium thinking for diagrams and designs |
 | `gemini-3.7-flash` | Previous generation, still generally available |
 | `gemini-3.6-flash` | Previous default, still generally available |
 | `gemini-3.1-flash-lite` | Budget option |
-| `gemini-3.1-pro-preview` | Best reasoning, used as the automatic failover. A preview model, because no generally available Pro exists in the 3.x line |
+| `gemini-4-hydrogen` | Stable automatic text failover |
 | Any valid Gemini model ID | Accepted immediately, no extension update needed |
 
 Defaults are only ever generally available models. Preview models are retired at
@@ -42,24 +42,16 @@ short notice, so C4X does not ship one as a default.
 ### Choosing from what your key can actually use
 
 Run **`C4X: Select AI Model`** (or **`C4X: Select Gemini Image Model`**). It
-asks the API which models your key can reach and lists them, newest first, with
-preview and retired ones marked. Free-tier and paid keys see different lists,
-which is why this beats typing an id into a setting.
+fetches a fresh list from Google for the Gemini route. Stable models appear
+first. A retired model appears only if it is still listed and selected, so
+you can replace it. Listing a model does not guarantee generation quota.
+If discovery fails, C4X keeps your existing setting.
 
 ### When a model disappears
 
-Google retires models, sometimes at short notice. If the model you are pinned
-to can no longer be reached, C4X uses the newest generally available model in
-the same tier and tells you it did, once per session per substitution, rather
-than failing. The text and image tiers resolve independently, so each announces
-its own swap. Resolution happens twice over:
-before the call, if your key's model list no longer includes the pinned id, and
-during the call, if the API answers "not found" for a model it was still
-listing. A rejected key, an exhausted quota or a dropped connection is not a
-model fault and does not change your model. Set `c4x.ai.modelStrategy` to
-`auto-ga` if you would rather always be on the newest generally available model
-without waiting for an extension update; preview and experimental models are
-never chosen automatically.
+C4X checks the models listed for your key. If Helium is missing, it looks for Hydrogen and then a stable Flash model. It excludes Flash-Lite, previews and rolling aliases from this choice. If discovery is unavailable, C4X keeps the configured model.
+
+The **Prefer selected model** setting keeps a reachable explicit choice. With `auto-ga`, Hydrogen can move to Helium. Numbered Flash models follow stable releases in their own tier. Google supplies names and capabilities, so C4X needs a tested preference order for new names.
 
 What this cannot do is spot a model Google has deprecated but still lists and
 still serves — the model list carries no lifecycle state, so nothing in the API
@@ -68,7 +60,7 @@ own model registry and its release checks, not by discovery.
 
 **Runtime validation**: C4X validates your model ID at activation and warns if unrecognised. If a model's sunset date is within 30 days, you'll see a migration notification.
 
-**Smart fallback (text generation)**: If your chosen text model fails for any other reason, or its healed replacement also fails, C4X tries `gemini-3.1-pro-preview`, or `gemini-3.8-flash` if you were already on the Pro model.
+**Selection-based text generation**. If your chosen text model fails for any other reason, or its healed replacement also fails, C4X tries `gemini-4-hydrogen`, or `gemini-helium` if you were already on Hydrogen.
 
 The image tier has no Pro/Flash failover. After a failed heal, it retries with
 the corrective prompt as before.
@@ -87,7 +79,7 @@ Gemini stays the default. Nothing changes until you switch the setting.
 
 1. Open Settings (user settings) and set **C4X › AI: Provider** (`c4x.ai.provider`) to `vscode-lm`.
 2. Optional: run **`C4X: Select AI Model`**. It lists every chat model VS Code offers C4X, with its vendor and a tier guessed from its name, and saves your choice in `c4x.ai.vscodeLm.model`. The list refreshes if your models change while it is open.
-3. Run **`C4X: Generate Diagram Here (Gemini)`** or **`C4X: Diagram from Selection`** as usual. The commands keep their names; with `vscode-lm` they use your VS Code model and never ask for a Gemini key.
+3. Run **`C4X: Insert Diagram from This Folder…`** or **`C4X: Generate Diagram from Selection…`** as usual. The commands keep their names; with `vscode-lm` they use your VS Code model and never ask for a Gemini key.
 
 This route needs VS Code 1.91 or later, the first Stable release with the Language Model API; the rest of C4X supports VS Code 1.90. On an older version, or an editor built on VS Code that does not offer the API, C4X says which version is needed and sends nothing. `c4x.ai.provider` is a user setting: a workspace's `.vscode/settings.json` cannot switch it.
 
@@ -111,7 +103,7 @@ This route needs VS Code 1.91 or later, the first Stable release with the Langua
 - **From a folder:** the files the folder scan reads, as for Gemini (see [What a folder scan sends](#what-a-folder-scan-sends)).
 - **Workspace guidelines:** by default C4X sends its built-in guidance and reads no guideline file. Turn on `c4x.ai.vscodeLm.sendWorkspaceGuidelines` to send your workspace's `docs/C4X-GENERATION-GUIDELINES.md` (or `GEMINI.md`) and `EXAMPLES.md` in place of the built-in guidance; the confirmation lists them with their sizes.
 
-Gemini generation reads the workspace guideline files into its guidance section, as before.
+For editor commands, Gemini reads workspace guideline files into its guidance section. **Generate Diagram from Folder…** and **Generate HLD (Beta)** in Explorer use built-in guidance for all providers, even when workspace guidelines are enabled.
 
 ### Messages and what to do
 
@@ -128,21 +120,25 @@ Gemini generation reads the workspace guideline files into its guidance section,
 ### Not covered
 
 - Visual (PNG) diagrams always use Gemini.
-- Assistants outside VS Code (Claude Code, Codex and others) generate through the C4X skill and MCP tools instead; C4X does not start another vendor's command-line tool.
+- A signed-in Claude Code subscription is a separate route, with its own consent: see [Generate with your assistant subscription](how-to/generate-with-your-assistant-subscription.md).
 - Which plans let other extensions use which models, and how an organisation turns this route off, are still being checked on real hosts (issue #394).
 
 ---
 
 ## What a folder scan sends
 
-`C4X: Generate Diagram Here (Gemini)` reads files around the current document: up to 20 files of at most 50 KB each, a few folder levels deep depending on the diagram type, skipping tests, build output and dependencies. Whichever provider you use, two kinds of file are never sent:
+[Generate HLD (Beta)](./USER-GUIDE.md#generate-hld-beta) uses the same recursive source selection as folder diagrams and excludes previous HLD drafts. The provider returns structured facts. C4X checks references against the disclosed snapshot, builds the Markdown locally and saves only after validation. A retry sends the same evidence.
+
+[Generate Diagram from Folder…](./USER-GUIDE.md#generate-a-diagram-from-a-folder) and **Generate HLD (Beta)** scan eligible project text recursively. Both use built-in guidance. Review the provider, files and estimated tokens before sending. Each retry requires confirmation. [Scope and cost controls](./USER-GUIDE.md#generate-hld-beta). Project selection looks for immediate children containing package.json, pyproject.toml, go.mod, pom.xml, Cargo.toml, build.gradle or a .csproj file. Separate projects without these markers may go undetected.
+
+`C4X: Insert Diagram from This Folder…` requires a trusted local workspace and reads files around the saved Markdown document. It checks folder and file paths for symbolic links and reads up to 20 files of at most 50 KB each, a few folder levels deep depending on the diagram type, skipping tests, build output and dependencies. Whichever provider you use, two kinds of file are never sent:
 
 - **Guideline documents** named `C4X-GENERATION-GUIDELINES.md`, `GEMINI.md` or `EXAMPLES.md`. Guidance reaches the model only through the guidance section: Gemini reads `docs/C4X-GENERATION-GUIDELINES.md` (or `GEMINI.md`) and `EXAMPLES.md` from the workspace root; the VS Code model route does so only with `c4x.ai.vscodeLm.sendWorkspaceGuidelines` on.
-- **Credentials.** Files named like credential stores are not even read: `.env` and `.env.*`, `*.env`, `.npmrc`, `.netrc`, `.pypirc`, `.pgpass`, `.git-credentials`, `id_rsa` and similar SSH keys, `credentials` files, `secrets.json`/`.yaml`/`.toml`, and `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, `*.ppk`, `*.kdbx`. Any other file is dropped if it contains a private key block or a token in a common provider format (AWS, Google, GitHub, Slack and similar API keys).
+- **Credentials.** Files named like credential stores are not even read: `.env` and `.env.*`, `*.env`, `.npmrc`, `.netrc`, `.pypirc`, `.pgpass`, `.git-credentials`, `id_rsa` and similar SSH keys, `credentials` files, `secrets.json`/`.yaml`/`.toml`, and `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `*.keystore`, `*.ppk`, `*.kdbx`. Any other file is dropped if it contains a private key block or a token in a common provider format (AWS, Google, GitHub, Slack and similar API keys). A source file that assigns a value to a credential-named key (`password`, `api_key`, `token` and similar) is dropped too, unless the line is a single environment lookup such as `process.env["DB_PASSWORD"]`. In JavaScript and TypeScript the filter proves each such line is real code, not text inside a string, comment or markup. In every other source language it cannot, so any such line outside a lookup drops the file, and a Python file with `self.password = password` shows in the excluded list.
 
 Before anything is sent, C4X builds the request once and shows it in a confirmation: every file sent with its size in bytes, the guideline files used, every file left out and why, and the size of the whole request. Only that request is sent; for Gemini, a model replacement or failover resends the same request. Close the dialog to send nothing.
 
-`C4X: Diagram from Selection` shows the same confirmation for its generation request. With Gemini, it first sends the selected text once, before the confirmation, to suggest a diagram type; the VS Code model route skips that step.
+`C4X: Generate Diagram from Selection…` shows the same confirmation for its generation request. Choose the level locally. Cancelling before approval sends no selected text.
 
 ---
 
@@ -153,7 +149,7 @@ Before anything is sent, C4X builds the request once and shows it in a confirmat
 **Best for**: "Visualize the architecture of this codebase."
 
 1. Open a Markdown file in your project.
-2. Right-click -> `C4X: Generate Diagram Here (Gemini)`.
+2. Choose **C4X Diagrams → Insert Diagram from This Folder…**.
 3. Select the C4 level:
 
 | Level | Scan Depth | Best Location | What it captures |
@@ -171,8 +167,10 @@ The AI analyses the file's location and neighbouring files to generate valid C4X
 **Best for**: "Turn this text into a diagram."
 
 1. Select any text (requirements, ASCII art, notes, user stories).
-2. Right-click -> `C4X: Diagram from Selection` (or `Alt+V`).
-3. The AI generates a presentation-ready **PNG diagram**.
+2. Right-click and choose **C4X Diagrams → Generate Diagram from Selection…**.
+3. Choose the level and review the request. In Markdown you get a fenced diagram after the selection. In other editors you get a new Markdown draft.
+
+For a PNG, select text in a saved Markdown file and choose **C4X Diagrams → Generate and Insert PNG with Gemini…**. Review the Google request first. This writes an image and inserts a link. Save the Markdown yourself.
 
 **Multi-framework detection**: The AI auto-detects the best framework:
 - **C4 Model** -- structural architecture (systems, containers, components)
@@ -185,7 +183,7 @@ Override with `[Framework: Sequence]` or `[Framework: Flowchart]` in your select
 
 **Best for**: "Analyse my entire codebase and create a C4 model."
 
-Run `C4X: Generate Diagram Here (Gemini)` from the Command Palette. The AI scans workspace files (.ts, .java, .py, etc.) and generates a complete C4 model.
+Run `C4X: Insert Diagram from This Folder…` from the Command Palette. The AI drafts a view from files around the open Markdown document. Check the result for missing systems and unsupported connections.
 
 ---
 
@@ -373,3 +371,9 @@ Always verify generated diagrams against your actual code.
 | Generation fails silently | Check the Output panel (`View > Output > C4X`) for error details |
 | Layout too crowded | Switch to `spacious` layout preference |
 | AI generates flowchart instead of C4 | Add `[Framework: C4]` to your selection text |
+
+---
+
+## Choose a route
+
+With `c4x.ai.provider` at `auto`, a stored Gemini key (or `GEMINI_API_KEY`) wins. With no key, C4X uses the first signed-in assistant in `c4x.ai.providerOrder`. Force `gemini` to never start an assistant, or `subscription` to use assistants only. Steps and data flow: [how-to guides](how-to/README.md). Gemini data flow: [Generate with your Gemini key](how-to/generate-with-your-gemini-key.md).
