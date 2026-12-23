@@ -1,10 +1,12 @@
 # Quick Start Guide
 
 **Time to Complete**: 5 minutes
-**Version**: 1.8.0
-**Last Updated**: 2026-11-13
+
+[Try the 2.0 folder workflow with sample code](../samples/hld/README.md). Check your installed version for preview features.
 
 Welcome to C4X! This guide will get you creating your first C4 diagram in VS Code in just a few minutes.
+
+**Starting from an existing project?** Open **C4X: Generation Guide** from the Command Palette or read [Generate a diagram or design from a folder](GENERATION-QUICKSTART.md).
 
 ---
 

@@ -1,9 +1,33 @@
 # C4X User Guide
 
-> **Version line**: 1.9.2, released 2026-11-19
-> **Updated**: 2026-11-16
+> This guide covers the 2.0 preview. Check your installed version before trying folder generation.
 
 C4X renders source-controlled C4 diagrams directly in VS Code without Java, Docker, or a rendering server. Since v1.6 C4X includes the source-authoritative Visual C4 Editor; 1.8.0 added C4 notation lint, component-to-code mapping and conformance checks, and the current Gemini SDK.
+
+## Find a setting
+
+Open Settings and search for `@ext:jpantsjoha.c4x`. Expand the extension in the results sidebar. Search for a setting ID directly, such as `@id:c4x.markdown.previewScale`, if the sidebar is narrow.
+
+| Category | What you can change |
+| --- | --- |
+| AI Providers | Generation route, Gemini models, subscription order and editor model |
+| Appearance | Theme, floating legend, Markdown scale, fit and arrow visibility |
+| Layout | Node spacing and where positions are saved |
+| Animation and Export | Motion, exported key and AI-generated PNG styling |
+| Validation | Lint checks and individual rule severity |
+| Advanced Integrations | Assistant permissions, executable paths, workspace guidance and MCP |
+
+Existing settings carry over. Use the gear next to a setting to reset just that preference. Provider preferences apply across profiles. For project-specific lint rules, select **Workspace**.
+
+## Choose a generation provider
+
+Run **C4X: Select AI Provider** in the Command Palette or use the account icon in **C4X AI Providers**. Choosing a signed-in Claude Code or Codex saves subscription mode and moves that assistant to the top of your order. If it is unavailable, C4X can offer the next ready subscription. Choose **Auto** to restore key-first routing. Detected Antigravity and Kimi installations open a starter prompt for manual use. C4X cannot verify their sign-in and leaves your preference unchanged.
+
+For Gemini, use **C4X: Select AI Model** or **C4X: Select Gemini Image Model** to request a fresh list. The settings fields accept manual IDs. A listed model may still have a quota or access limit.
+
+In a trusted workspace, use **C4X: Show AI Providers** to check sign-in. In **Auto**, select **Choose subscription…** before sending to Gemini or after a failed generation. C4X detects eligible signed-in Claude Code, verified Antigravity and Codex CLIs, lists them in your preferred order and asks before sending the same request. Cancel to stop. Sign-in does not guarantee available quota.
+
+Set `c4x.ai.provider` to `subscription` to bypass Gemini, or `gemini` to use only your API key. Set `c4x.ai.providerOrder` to order supported subscription CLIs. Turn off `c4x.ai.allowSubscriptionCLIs` to prevent CLI checks. Gemini text generation defaults to Flash 3.8 with a Gemini 3.5 Flash-Lite fallback. Check [project limits](https://aistudio.google.com/rate-limit) if quota is exhausted.
 
 ## Supported source files
 
@@ -124,6 +148,8 @@ With a `.c4x`, `.dsl`, or `.puml` document active, use any of these entry points
 
 - run **C4X: Open Preview** from the Command Palette;
 - use the editor context/title menu;
+- right-click the file in the Explorer and choose **C4X: Open Preview**;
+- click the preview button in the editor title bar;
 - press `Ctrl+K V` on Windows/Linux or `Cmd+K V` on macOS.
 
 The preview follows the active supported document and schedules a render when the watched document changes or is saved. While the visual editor holds unsaved staged changes, a render would clear them. These wait until you select **Save Changes** or **Discard**, and keep the draft: a theme change, **C4X: Refresh Preview**, saving the text editor or an autosave when the diagram source has not changed, and an edit to a Markdown file outside the diagram's fence. These do not keep the draft as it is: a change to the diagram source itself (the `.c4x`, `.dsl` or `.puml` text, or the fence body) raises the conflict banner, where you choose to reload, view the diff or rebase; Save is refused if the diagram source changed under the draft (a refused Save keeps your edits on screen and tells you why; **Discard** reloads from source); and switching the preview to another document discards the draft. Run **C4X: Refresh Preview** to request a refresh explicitly.
@@ -151,7 +177,7 @@ Open VS Code's built-in Markdown preview. The extension replaces supported C4X f
 | Command | Purpose |
 |---|---|
 | **C4X: Export Markdown to HTML** | Export the active Markdown document with rendered diagrams |
-| **C4X: Export - Preview** | Open a print-oriented document for browser PDF printing |
+| **C4X: Print or Save as PDF…** | Open a print-oriented document for browser PDF printing |
 | **C4X: Export Diagram as PNG** | Export the current rendered diagram as PNG |
 | **C4X: Export SVG** | Save the current SVG |
 | **C4X: Copy SVG To Clipboard** | Copy SVG source |
@@ -277,6 +303,10 @@ result on the `.c4x` lines.
 
 From 1.9.0, on VS Code 1.101 or later, the extension offers a C4X MCP server to VS Code's chat agent with no setup.
 
+<img src="images/mcp-tools-picker-c4x.jpg" width="620" alt="VS Code Chat, Configure Tools: the C4X server lists lint_c4x, render_c4x and validate_c4x" />
+
+In Chat, **Configure Tools** lists the server as **C4X** with its three tools (VS Code 1.145.2, C4X 1.9.2, 2026-11-23). If your workspace also configures a server with the same name in `.mcp.json`, as this repository does, VS Code lists that entry separately.
+
 - **What appears.** One server named `C4X` with three tools: `validate_c4x` (reports syntax errors with line and column), `lint_c4x` (reports C4 notation findings) and `render_c4x` (draws the diagram as SVG with the preview's own renderer, so the agent can check what it wrote). Open Chat in Agent mode and use the tools picker to see them. The server reads only the text the agent sends it and returns text.
 - **No prompt.** VS Code treats a server an extension provides as trusted, so on the VS Code versions checked (1.101.0, 1.105.0 and 1.128.0) it shows no separate first-start prompt: once the extension is installed, the built-in agent can use the tools. VS Code, not C4X, starts the server, and only when an agent session first needs it. Run **MCP: List Servers** to see its state, stop it or read its output.
 - **What it can do.** The server receives only the text the agent sends it and returns text. It opens no network connection, starts no process and writes no file.
@@ -292,13 +322,60 @@ Other editors and agents use the same server from the file in the repository; se
 
 From 1.9.0 the MCP server and the two command-line tools (`c4x render`, `c4x-lint`) are packaged as the npm package `c4x`, for use in a coding agent or CI without VS Code. The package is not on the registry yet: the maintainer publishes it, and until then it cannot be installed with `npm install`. What it holds and how it is checked: [Install the C4X tools from npm](C4X-NPM.md).
 
+## AI Providers view
+
+The **C4X AI Providers** view in the Explorer shows which route C4X uses to generate diagrams. The top row, "Gemini API key — preferred in Auto", shows whether a key is stored; in Auto mode a stored key takes priority. Below it, one row per assistant subscription (Claude, Codex; Antigravity and Kimi support manual handoff only) shows its status, version and an "(outside tested range)" hint. Tick or clear a row to enable or disable it, drag rows to change the order (or use the Move Up and Move Down buttons), and use the Refresh button to check again. Statuses are checked only when you open the view or press Refresh. The status bar item "C4X AI: ..." shows the current route; click it to open the view.
+
+## C4X Diagrams menu
+
+Right-click inside a supported document or select source text and open **C4X Diagrams**. The Command Palette also provides direct access.
+
+- **Generate Diagram from Selection…** opens an unsaved Markdown draft for code and standalone diagrams. In Markdown it adds an editable diagram after your selection. If the Markdown changes during generation, the result opens separately.
+- **Insert Diagram from This Folder…** uses the saved Markdown file’s directory. **Generate and Insert PNG with Gemini…** requires selected text in saved Markdown and separate approval. It saves a PNG beside the document and leaves the inserted link unsaved.
+- **Open Preview** and **Export Diagram as PNG** render existing diagrams locally. **Print or Save as PDF…** asks before opening temporary HTML in the browser. Choose Save as PDF in the print dialog.
+- Use **Show AI Providers** to check routing. Subscription assistants manage their own models.
+
+## Generate a diagram from a folder
+
+Open **C4X Diagrams → Generation Guide** from an Explorer folder or **C4X: Generation Guide** from the Command Palette. The [quick reference](GENERATION-QUICKSTART.md) ships inside the extension. It works offline. An empty sample also offers this guide. The status bar tells you when a diagram is ready to save or an HLD has been saved.
+
+1. Open a trusted local workspace. In Explorer, right-click a project folder and choose **C4X Diagrams → Generate Diagram from Folder…**. You can also run the same command from the Command Palette and pick a folder.
+2. If C4X finds project manifests in several immediate child folders, choose one project. Choose the whole folder only if the projects belong together. This check uses file names and cannot establish which systems communicate.
+3. Pick a view. For a shop, try the application root with a manifest and payment integration code for **System Context (C1)**. Choose the folder containing the web app and API for **Container Architecture (C2)**. For **Component Diagram (C3)**, try `src/pages` to see how page modules collaborate. Pages alone rarely explain the business context.
+4. Review the provider and file list before sending. Cancel if the scope looks wrong. C4X checks the requested view level and relationship endpoints before opening a named, unsaved Markdown tab. **Save** writes it in the chosen project folder. **Save As** lets you change the name or location.
+
+For a project titled **Order Management**, expect `C1-order-management-system-context.md`, `C2-order-management-containers.md` or `C3-order-management-components.md`. A custom request mentioning “data flow” uses `data-flow-order-management.md`. Other custom requests use `diagram-order-management.md`.
+
+C4X suggests a short name locally from available package metadata. If these give no usable name, the selected folder supplies it. Naming never expands the scan or calls another model. Existing files and open drafts are skipped using suffixes such as `-2`.
+
+To diagram related projects together, select separate folders within one workspace root. C4X applies one input budget across them and suggests their nearest common parent for the draft. Only selected folders are sampled. For example, selecting `shop/web` and `shop/api` suggests `shop/C2-shop-containers.md` for C2. Use separate runs for unrelated projects.
+
+C1, C2, C3 and custom requests share the [HLD scope and cost controls](#generate-hld-beta). Check the file count, token estimate and model. Use **Review files** for individual changes. Approve each request separately. A partial draft includes a coverage note. Existing Markdown insertion commands retain their own sampling rules.
+
+## Generate HLD (Beta)
+
+1. Select one or more folders in a trusted local workspace. Choose **C4X Diagrams → Generate HLD (Beta)** or run **C4X: Generate HLD (Beta)** from the Command Palette.
+2. Pick the application root for a broad design. When several projects are detected, combine them only if they belong to one system. Each selected folder gets its own confirmation and draft.
+3. Check the file count, estimated tokens and destination. **Review files** changes the selection. **Provider and model** changes this run. **Send to model** asks for confirmation. Each retry requires approval.
+4. Open Markdown Preview alongside the saved design. The same project naming rules apply with an `HLD-` prefix. For example, `HLD-order-management.md` is preserved on a second run and the next draft uses `HLD-order-management-2.md`. Diagrams live in editable C4X fences inside the document.
+
+**Scope and cost.** Folder diagrams and HLDs scan each selected subtree for recognised project text, excluding dependencies, tests, hidden paths, ignored entries, prior designs, unsupported formats and suspected credentials. Check **View exclusions** and review files for sensitive data. An excluded directory counts once. Files above 3,000,000 bytes are skipped. If the local evidence exceeds 64 MiB, choose a smaller folder.
+
+In **User Settings → C4X → AI Providers**, **Folder Selection** defaults to **Automatic**. It keeps whole files when they fit and selects relevant excerpts locally on overflow. Markdown, logs, office documents and hidden paths are excluded. For a worked example, [compare two designs](../samples/hld/README.md). Manual selection and local priority stay on device. Model assistance sends relative paths, IDs and sizes to Gemini only after separate approval. Your assistant CLI can have broader access than C4X.
+
+**Folder Token Budget** defaults to 750,000. C4X estimates one token per three UTF-8 bytes including the prompt and reserves 10% of known model input capacity. If an increase would help, you can raise the preference to 1,000,000 and review again. With unknown capacity, the model may still reject the request. Reduce the selection or switch models.
+
+The [example draft](../samples/hld/HLD.md) starts with purpose and scope. C1 identifies people and external systems, C2 shows applications and stores, and C3 examines one container. Missing levels get review questions. An optional business, process, system, data or agent flow needs a connected sequence supported by source text. A folder of pages alone may support only C3.
+
+Check each numbered source and line against the code. C4X checks matching excerpts and parses each diagram. The model can still misinterpret intent, boundaries and timing. Review the draft before printing or sharing. Use a C4X-enabled preview to see diagrams.
+
 ## Gemini-assisted commands
 
 Gemini features are optional and require their documented configuration. They are separate from deterministic local parsing and preview:
 
-- **C4X: Generate Diagram Here (Gemini)**;
-- **C4X: Diagram from Selection**;
-- **C4X: Preview - Visual Diagram (PNG)**.
+- **C4X: Insert Diagram from This Folder…**; with no Gemini key stored it can use a signed-in Claude Code subscription or Codex (Codex can run commands that read local files and send them to OpenAI; the consent dialog says so) (C4X asks before the first use and shows each request; see the README section "Use C4X with your coding assistant");
+- **C4X: Generate Diagram from Selection…**;
+- **C4X: Generate and Insert PNG with Gemini…**.
 
 From 1.9.0 generated source asks for the current notation: `$shape` for data stores, queues, browsers and command-line tools, the technology after each relationship label, and boundary types. Generated images take their colours from the theme you selected (`c4x.theme`). An unknown `$shape` is sent back to the model with the closest valid name.
 
@@ -309,6 +386,8 @@ The first two commands can use a chat model you already have in VS Code instead 
 ## Visual Layout Mode status
 
 The Visual C4 Editor is available since v1.6 and in the current 1.9.2 release. It provides source-controlled drag, keyboard movement, staged native property editing with inline validation, safe identifier rename, relationship creation and editing, boundary editing, lock toggling, reset, native C4X writeback, and deterministic sidecar persistence for foreign formats.
+
+In Markdown, **Edit C4 diagram** opens the selected diagram directly in edit mode. **Save Changes** updates the fence and closes the editor. The preview follows automatically. If the file already contained unsaved edits, press Cmd+S or Ctrl+S to save them together. **Exit edit mode** offers to save or cancel before you discard a draft. To repair repeated coordinates from an older build, move the affected node to its intended position and save.
 
 Follow the maintainer guide "How to edit a C4 diagram visually" (`docs/how-to/`, not in the public repository) for entering edit mode, pointer and keyboard movement, zoom/pan, persistence selection, reset, and recovery. Changes are staged and applied together with **Save Changes**; **Discard** abandons the draft. Source or an explicit versioned sidecar remains authoritative.
 

@@ -15,10 +15,10 @@ for reduced motion displays highlights instead of tokens.
 ## Playback limits
 
 Markdown preview now keeps the last valid diagram through incomplete edits
-in a [bounded cache](../adr/003-markdown-playback.md). The visual editor
+in a bounded cache. The visual editor
 and imported diagrams remain static. Set `c4x.animation.enabled` to false
 to disable automatic playback in VS Code. Use `c4x.animation.spacing` to
-adjust the default 20% extra clearance. Explicit diagram and fence settings
+adjust the default 20% extra clearance. Static budget fallbacks retain the base spacing. Explicit diagram and fence settings
 take priority. CLI and MCP use their own defaults.
 PNG and PDF omit motion. GitHub needs a committed SVG image. For Slides
 use GIF or MP4.

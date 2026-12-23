@@ -110,6 +110,24 @@ make build
 
 ---
 
+## AI generation routes
+
+### Issue: "No signed-in assistant was found."
+
+**Solution**: sign in to Claude Code (run `claude` in a terminal) or Codex (run `codex login`), then run **C4X: Refresh AI Providers**. Or set a Gemini key.
+
+### Issue: A usage or rate limit message (quota)
+
+**Solution**: wait and retry. When another assistant is ready, the error offers **Try next provider**; C4X never switches by itself.
+
+### Issue: `c4x.ai.provider` is "subscription" and C4X will not use my Gemini key
+
+**Solution**: that is the setting. `subscription` never uses a key. Sign in to an assistant, or set the provider to `auto` or `gemini`.
+
+### Issue: The AI Providers view shows "not checked" in an untrusted workspace
+
+**Solution**: C4X checks assistants only in a trusted workspace, and only when `c4x.ai.allowSubscriptionCLIs` is on. Trust the workspace, then run **C4X: Refresh AI Providers**. Steps: [assistant subscription](how-to/generate-with-your-assistant-subscription.md).
+
 ## Other Issues
 
 ### Issue: The extension seems to have crashed or is unresponsive

@@ -131,109 +131,34 @@ To remove a key entirely, run **`C4X: Clear Gemini API Key`**.
 
 ### Q: How do I change the AI model?
 
-A: Open **Settings** (Ctrl/Cmd + ,), search for `c4x.ai.model`, and enter any Gemini model ID your API key supports. This is a free-text field -- you can type any valid model ID.
+A: Run **C4X: Select AI Provider** to choose a route. For Gemini, use **C4X: Select AI Model** for text or **C4X: Select Gemini Image Model** for images. These commands request a fresh list. You can also enter IDs in `c4x.ai.model` and `c4x.ai.imageModel`.
 
-```json
-{
-  "c4x.ai.model": "gemini-3.8-flash"
-}
-```
-
-The default is `gemini-3.8-flash`.
-
-### Q: Which models are supported?
-
-A: C4X works with any Gemini model your API key supports. Here are the recommended options:
-
-| Model | Status | Best For |
-|-------|--------|----------|
-| `gemini-3.8-flash` | **Default** | Newest generally available flash model |
-| `gemini-3.7-flash` | Supported | Previous generation, still generally available |
-| `gemini-3.6-flash` | Supported | Previous default, still generally available |
-| `gemini-3.1-flash-lite` | Supported | Budget option |
-| `gemini-3.1-pro-preview` | Failover | Best reasoning. A preview model: no generally available Pro exists in the 3.x line |
-| `gemini-2.5-pro` | Retires 2026-12-01 | Legacy, migrate before then |
-| `gemini-2.5-flash` | Retires 2026-12-01 | Legacy, migrate before then |
-
-**Removed models** (no longer available):
-- `gemini-3-pro-preview` -- retired 2026-03-09
-- `gemini-3-flash-preview`, `gemini-3.1-flash-image-preview`, `gemini-3-pro-image-preview` -- retired 2026-07-17
-- `gemini-3.1-flash-lite-preview` -- retired 2026-07-09
-
-See [Google AI Models](https://ai.google.dev/gemini-api/docs/models) for all available model IDs.
-
-### Q: What happens if my model is sunset?
-
-A: C4X has **smart fallback** built in. If your configured model fails for any reason (sunset, quota, network error), C4X automatically tries backup models:
-
-1. Your configured model (with up to 3 self-correction retries)
-2. `gemini-3.1-pro-preview` (if your model was different)
-3. `gemini-3.8-flash` (if you were already on `gemini-3.1-pro-preview`)
-
-This happens transparently -- you will see a brief "Trying fallback..." message. If all models fail, you will get a clear error with guidance.
-
-To avoid fallback delays, update your model setting before a sunset date.
-
-### Q: How do I change the image generation model?
-
-A: Open **Settings**, search for `c4x.ai.imageModel`, and enter an image-capable Gemini model ID.
-
-```json
-{
-  "c4x.ai.imageModel": "gemini-3.1-flash-image"
-}
-```
-
-**Available image models:**
-
-| Model | Notes |
-|-------|-------|
-| `gemini-3.1-flash-image` | **Default** -- Nano Banana 2 (fast, 4K output) |
-| `gemini-3.1-flash-lite-image` | Nano Banana 2 Lite (lowest latency and cost) |
-| `gemini-3-pro-image` | Nano Banana Pro (highest quality, opt-in) |
+The default is `gemini-helium`.
 
 ### Q: Do I need a paid Gemini API key?
 
-A: No. The `gemini-3.8-flash` default is available on the free tier, though it is rate-limited. For heavier usage or access to `gemini-3.1-pro-preview`, a paid key removes rate limits and provides better throughput.
-
-- **Free key**: Go to [Google AI Studio](https://aistudio.google.com/apikey) and create one in seconds.
-- **Enterprise key**: Use your Google Cloud Console > APIs & Services > Credentials, with the Generative Language API enabled.
-
-### Q: Does the AI feature cost money?
-A: The C4X extension itself is free. AI features use your own Google Gemini API key. Free-tier keys (from AI Studio) work within rate limits. Paid keys (Vertex AI or paid AI Studio tiers) incur standard Google Cloud charges. `gemini-3.1-pro-preview` costs approximately $2 per 1M input tokens and $12 per 1M output tokens.
+A: Preview and visual editing work without a key. For generation, access, charges and limits depend on the provider and account. Check [Gemini project limits](https://aistudio.google.com/rate-limit) before sending a large request. Paid accounts can also have quotas.
 
 ### Q: Is my code private when using AI?
-A: That depends on your key type:
-- **Enterprise / Vertex AI**: Your data is handled according to your organization's Google Cloud Platform terms (typically **not** used for model training). Recommended for professional work.
-- **Personal / AI Studio**: Google may use your input for model training depending on current terms. **Do not use personal keys with private/sensitive company code.**
+
+A: Review the destination and selected evidence before approval. A Gemini key uses the Gemini Developer API under your project’s terms. A signed-in CLI can send code to its provider and may have wider local access. Use an account approved for your project.
 
 ### Q: My diagram generation is failing. What should I check?
 
-A: Work through these steps:
+A: Run **C4X: Show AI Providers**. For Gemini, use **C4X: Set Gemini API Key** and refresh the model list. A listed model can still be unavailable. Check quota for a rate limit error. For an input size error, review a smaller selection or use Automatic. [Troubleshoot folder generation](GENERATION-QUICKSTART.md#if-you-get-stuck).
 
-1. **Check your API key**: Open Settings, search for `c4x.ai.apiKey`, and verify it is set correctly. You can test your key at [Google AI Studio](https://aistudio.google.com/).
-2. **Check your model**: Ensure `c4x.ai.model` is set to a valid, non-sunset model. Try `gemini-3.8-flash` (the default).
-3. **Check your network**: AI features require an internet connection. Verify you can reach `generativelanguage.googleapis.com`.
-4. **Check rate limits**: Free-tier keys have request limits. If you see 429 errors, wait a minute or upgrade your key.
-5. **Check the Output panel**: Open VS Code's Output panel (View > Output) and select "C4X" from the dropdown for detailed error messages.
+### Q: Can I generate with my Claude Code subscription?
+A: Yes. With no Gemini key set, Generate can run a signed-in Claude Code after one consent; a stored key (or `GEMINI_API_KEY`) wins under `auto`. Force `subscription` to ignore the key. Codex is supported too. Whose terms apply depends on the account the tool is signed into; C4X cannot tell enterprise from personal. See [Generate with your assistant subscription](how-to/generate-with-your-assistant-subscription.md).
 
-### Q: Can I use Claude or OpenAI models?
-A: Not currently. C4X uses Google's `@google/genai` SDK, which talks to Gemini models only. Any valid Gemini model ID your key can reach will work.
+### Q: Can I use OpenAI models?
+A: For folder generation, choose a signed-in Codex CLI through **C4X: Select AI Provider**. The Gemini key field accepts Google credentials only.
 
-### Q: Why do different diagram levels scan different depths?
-A: This is part of **Smart Context Tuning** (v1.3.0):
-- **System Context (C1)**: Scans **1 level deep**. High-level overview -- shallow scan prevents implementation noise.
-- **Container (C2)**: Scans **2 levels deep**. Medium depth to discover services, apps, and databases.
-- **Component (C3)**: Scans **3 levels deep**. Detailed structure requires deep scan for classes, modules, and dependencies.
+### Q: How does folder generation select code?
 
-Higher abstraction = shallower scan, lower abstraction = deeper scan.
+A: Explorer folder generation scans eligible files recursively. Automatic keeps complete files when they fit and selects excerpts for the requested view when needed. Use **Review options** to inspect the scope. The Markdown insertion command has separate sampling rules. [Try it with sample code](../samples/hld/README.md).
 
-### Q: How does the AI decide which diagram type to recommend?
-A: When you use "Diagram from Selection", Gemini analyzes your text before showing the menu:
-- **External Systems** or high-level actors -> suggests **System Context (C1)**.
-- **Classes, Code, or Functions** -> suggests **Component (C3)**.
-
-The recommended option appears at the top with a star.
+### Q: How do I choose a diagram type?
+A: For editable diagrams, choose a level before any selected text goes to a provider. Use C1 for people and systems, C2 for applications and data stores, and C3 for the components within one application. PNG generation uses Gemini to analyse the selection after you approve.
 
 ### Q: Why does my diagram sometimes generate Horizontally (LR) and sometimes Vertically (TB)?
 A: The **Smart Layout Engine** (v1.1.3+) optimizes for readability:
@@ -268,7 +193,7 @@ See the [Visual Diagram Guide](./DIAGRAM-WITH-GEMINI-IMAGE.md) for details.
 ### Q: How do I use Visual Diagram Generation?
 A:
 1. Select text describing your architecture in a markdown file.
-2. Right-click and choose "C4X: Preview - Visual Diagram (PNG)".
+2. Right-click and choose "C4X: Generate and Insert PNG with Gemini…".
 3. The AI generates a PNG and embeds it in your markdown.
 
 The AI automatically detects the C4 level (C1/C2/C3) from your context.
